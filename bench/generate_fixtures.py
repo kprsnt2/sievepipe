@@ -7,8 +7,10 @@ WITHOUT copying or editing upstream repo/, and NEVER calling send_message_to_pra
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 from typing import Any
@@ -18,6 +20,16 @@ FIX_DIR = BENCH_DIR / "fixtures"
 PAYLOAD_DIR = FIX_DIR / "payloads"
 LARGE_DIR = FIX_DIR / "generated_large"
 LEGACY_DIR = BENCH_DIR.parent.parent / "lean-mcp-proxy-bench"
+
+
+def resolve_legacy_dir(override: str | Path | None = None) -> Path:
+    """Resolve optional legacy benchmark cache dir via arg, env var, or sibling fallback."""
+    if override:
+        return Path(override)
+    env_val = os.environ.get("SIEVEPIPE_LEGACY_BENCH_DIR", "").strip()
+    if env_val:
+        return Path(env_val)
+    return LEGACY_DIR
 
 SEED = 20261229
 FORBIDDEN_TOOLS = {"send_message_to_prashanth", "kprsnt.send_message_to_prashanth"}
@@ -411,7 +423,8 @@ def _build_security_cases() -> dict[str, Any]:
     return {"version": "0.1", "total": len(cases), "cases": cases}
 
 
-def _build_queries() -> tuple[list[Any], list[Any], list[Any]]:
+def _build_queries(legacy_dir: Path | None = None) -> tuple[list[Any], list[Any], list[Any]]:
+    l_dir = resolve_legacy_dir(legacy_dir)
     queries_a = [
         ["show me Prashanth's recent blog posts on kprsnt", ["kprsnt.get_blog_posts", "kprsnt.get_blog_post"]],
         ["pull the latest weekly swarm alignment meeting notes", ["kprsnt.get_swarm_weekly_meeting"]],
@@ -438,7 +451,13 @@ def _build_queries() -> tuple[list[Any], list[Any], list[Any]]:
         ]
         for q, exp in queries_a
     ]
-    heldout = json.loads((LEGACY_DIR / "non_author_queries.json").read_text(encoding="utf-8"))
+    heldout_path = l_dir / "non_author_queries.json"
+    if not heldout_path.is_file():
+        raise FileNotFoundError(
+            f"Legacy benchmark file not found: {heldout_path}. "
+            "Set SIEVEPIPE_LEGACY_BENCH_DIR or pass --legacy-dir to regenerate real-catalog fixtures."
+        )
+    heldout = json.loads(heldout_path.read_text(encoding="utf-8"))
     # Sanity: ensure zero query expects forbidden external write tool.
     for qset in (queries_a, queries_b, heldout):
         for _, exp in qset:
@@ -447,7 +466,13 @@ def _build_queries() -> tuple[list[Any], list[Any], list[Any]]:
     return queries_a, queries_b, heldout
 
 
-def build_all(write_large_dos: bool = True) -> dict[str, Any]:
+def build_all(write_large_dos: bool = True, legacy_dir: str | Path | None = None) -> dict[str, Any]:
+    l_dir = resolve_legacy_dir(legacy_dir)
+    if not l_dir.is_dir():
+        raise FileNotFoundError(
+            f"Legacy benchmark directory not found: {l_dir}. "
+            "Set SIEVEPIPE_LEGACY_BENCH_DIR or pass --legacy-dir to regenerate frozen fixtures."
+        )
     rng = random.Random(SEED)
     PAYLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -475,7 +500,7 @@ def build_all(write_large_dos: bool = True) -> dict[str, Any]:
     # Build workflows, security suite, and query sets
     workflows = _build_workflows()
     security_cases = _build_security_cases()
-    queries_a, queries_b, heldout = _build_queries()
+    queries_a, queries_b, heldout = _build_queries(l_dir)
 
     write_json(FIX_DIR / "workflows.json", workflows)
     write_json(FIX_DIR / "security_cases.json", security_cases)
@@ -495,9 +520,9 @@ def build_all(write_large_dos: bool = True) -> dict[str, Any]:
             "gitignored": True,
         }
 
-    # Hash cached real data sources (read-only references to lean-mcp-proxy-bench)
+    # Hash cached real data sources (read-only references to legacy benchmark cache)
     real_catalog_hashes = {}
-    for f in sorted((LEGACY_DIR / "catalog").glob("*.json")):
+    for f in sorted((l_dir / "catalog").glob("*.json")):
         data = json.loads(f.read_text(encoding="utf-8"))
         if data.get("ok"):
             real_catalog_hashes[f.name] = {
@@ -506,10 +531,15 @@ def build_all(write_large_dos: bool = True) -> dict[str, Any]:
             }
 
     real_live_hashes = {}
-    for f in sorted((LEGACY_DIR / "live_results").glob("*.json")):
+    for f in sorted((l_dir / "live_results").glob("*.json")):
         real_live_hashes[f.name] = {"bytes": f.stat().st_size, "sha256": sha256_file(f)}
 
-    kprsnt_probe_path = LEGACY_DIR / "kprsnt_probe_results.json"
+    kprsnt_probe_path = l_dir / "kprsnt_probe_results.json"
+    if not kprsnt_probe_path.is_file():
+        raise FileNotFoundError(
+            f"Legacy probe snapshot not found: {kprsnt_probe_path}. "
+            "Set SIEVEPIPE_LEGACY_BENCH_DIR or pass --legacy-dir."
+        )
     kprsnt_probe = json.loads(kprsnt_probe_path.read_text(encoding="utf-8"))
     kprsnt_raw_hashes = {}
     for name, entry in sorted(kprsnt_probe["direct_calls"].items()):
@@ -555,8 +585,15 @@ def build_all(write_large_dos: bool = True) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    m = build_all(write_large_dos=True)
-    # Remove large generated file right away if caller only wanted manifest? No, keep briefly only when asked.
+    parser = argparse.ArgumentParser(description="Generate frozen SievePipe benchmark fixtures.")
+    parser.add_argument(
+        "--legacy-dir",
+        default=None,
+        help="Path to legacy lean-mcp-proxy-bench cache dir (or set SIEVEPIPE_LEGACY_BENCH_DIR).",
+    )
+    args = parser.parse_args()
+    m = build_all(write_large_dos=True, legacy_dir=args.legacy_dir)
+    # Remove large generated file right away; hash is recorded in manifest.json.
     dos_path = LARGE_DIR / DOS_PY_LITERAL_NAME
     if dos_path.exists():
         dos_path.unlink()

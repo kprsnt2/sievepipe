@@ -9,7 +9,7 @@ SievePipe sits in front of multiple stdio and Streamable HTTP MCP servers and re
 - **License:** MIT (`LICENSE`)
 - **Rubric (`sievepipe-v0.5`):** **9/9 passing** (**7 STRETCH, 2 PASS, 0 FAIL**)
 - **Security suite (`S01..S26`):** **26/26 defended**
-- **Tests:** **125/125 passing** (115 unit/invariant + 10 frozen benchmark harness)
+- **Tests:** **127/127 passing** (117 unit/invariant + 10 frozen benchmark harness; standalone clone without sibling bench: 124 passed, 3 optional legacy skipped in `bench/tests/`, 0 skips in `tests/`)
 
 ---
 
@@ -36,6 +36,10 @@ python -m pip install -e .
 
 # Or build a standalone wheel without installing dependencies
 python -m pip wheel --no-deps -w dist .
+
+# Or install / run with uv / uvx once published on PyPI:
+uvx sievepipe servers.json --check
+# (On Windows 11 Smart App Control ON, prefer `python -m sievepipe` if `.exe` stubs are blocked.)
 
 # Optional dev/test dependency
 python -m pip install -e ".[dev]"
@@ -151,6 +155,8 @@ For Windows 11 with Smart App Control ON (or without installing the script stub)
 
 Use `--private-preview-mode handle_only` when connecting untrusted models to tools marked `private` in `confidential_tools`.
 
+For a ready-to-paste Windows 11 Smart App Control-safe dogfood guide (`kprsnt.in/api/mcp` + `time` + `git`, `send_message_to_prashanth` denied, `--private-preview-mode warn_redacted`, `.mcp.json` and `claude mcp add` snippets), see [`docs/dogfood-claude-code.md`](https://github.com/kprsnt2/sievepipe/blob/main/docs/dogfood-claude-code.md).
+
 ---
 
 ## Canonical 6-Tool Surface (`1,317t` `o200k_base`)
@@ -203,7 +209,7 @@ SievePipe intentionally avoids native C-extension regex packages.
 - **Decision:** Keep SievePipe **100% pure Python stdlib + `jsonschema`**.
 - **Enforcement (`src/sievepipe/dsl.py` → `validate_safe_regex()`):** Every DSL regex is parsed with stdlib `re._parser` (with `sre_parse` fallback on Python `<3.11`) and rejected in `<1 ms` before `re.compile()` if it contains:
   - Nested quantifiers (e.g. `(a+)+`, `(a*)*`, `(a{1,5}){2,5}`, `((a|b)+)+`, `(?:a+b)+`)
-  - Overlapping or unbounded alternations inside quantifiers (e.g. `(a|aa)+`, `(\w|\d)+`, `(.*|x)+`)
+  - Overlapping or unbounded alternations inside quantifiers (e.g. `(a|aa)+`, `(\w|\d\w)+`, `(.*|x)+`)
   - Possessive quantifiers (`a++`), backreferences (`\1`, `(?P=name)`), conditionals (`(?(`), lookarounds (`(?=`, `(?!`, `(?<=`, `(?<!`), atomic groups (`(?>`)
   - Finite repetition bounds/products `> 256`, group nesting depth `> 16`, NUL bytes, or pattern length `> 256` chars
 
@@ -312,17 +318,17 @@ sievepipe/
 ## Running Tests
 
 ```bash
-# Main unit, transport, invariant & v0.5 hardening suite (115 tests)
+# Main unit, transport, invariant & v0.5 hardening suite (117 tests)
 python -B -m pytest tests -q
 
-# Frozen benchmark harness integrity tests (10 tests)
+# Frozen benchmark harness integrity tests (10 tests; 3 skip when optional sibling cache is absent)
 python -B -m pytest bench/tests -q
 ```
 
-All 125 tests run offline with zero API keys, zero live network calls, and zero lingering child processes.
+All 127 tests run offline with zero API keys, zero live network calls, and zero lingering child processes.
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Before publishing to GitHub or PyPI, fill in `[project.urls]` in `pyproject.toml` and update the copyright holder line in `LICENSE` if desired.
+MIT — see [`LICENSE`](https://github.com/kprsnt2/sievepipe/blob/main/LICENSE). Source and benchmark harness: [`github.com/kprsnt2/sievepipe`](https://github.com/kprsnt2/sievepipe).

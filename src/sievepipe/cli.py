@@ -5,18 +5,36 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
 from typing import Any, Callable
 
+from .dsl import DSLError, validate_safe_regex
 from .gateway import GatewayConfig, SievePipeGateway
 from .http_client import PinnedStreamableHttpClient
-from .policy import validate_auto_approve_writes, validate_exclude_patterns
+from .policy import (
+    PolicyConfigError,
+    WriteGrant,
+    validate_auto_approve_writes,
+    validate_exclude_patterns,
+)
 from .stdio_client import StdioUpstreamClient
 from .transport import serve_stdio
 
 UpstreamClient = PinnedStreamableHttpClient | StdioUpstreamClient
+
+_UNRESOLVED_ENV_RE = re.compile(r"^(?:\$\{[A-Za-z_][A-Za-z0-9_]*\}|%[A-Za-z_][A-Za-z0-9_]*%)$")
+_WRITE_GRANT_KEYS = frozenset({
+    "id",
+    "tool",
+    "arg_schema",
+    "max_calls_per_session",
+    "ttl_s",
+    "require_idempotency_key",
+    "allow_tainted_args",
+})
 
 
 def load_servers_config(path: str | Path) -> dict[str, Any]:
@@ -36,6 +54,128 @@ def _expand_env_vars(mapping: dict[str, str] | None) -> dict[str, str]:
         if not isinstance(v, str):
             continue
         out[str(k)] = os.path.expandvars(v)
+    return out
+
+
+def _parse_write_grants(raw: Any) -> list[WriteGrant]:
+    """Validate and instantiate scoped WriteGrant rules from config (fail-closed)."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise PolicyConfigError("'write_grants' must be a list of grant objects.")
+    grants: list[WriteGrant] = []
+    seen_ids: set[str] = set()
+    seen_tools: set[str] = set()
+    for idx, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise PolicyConfigError(f"write_grants[{idx}] must be an object.")
+        unknown = set(item.keys()) - _WRITE_GRANT_KEYS
+        if unknown:
+            raise PolicyConfigError(f"write_grants[{idx}] contains unsupported keys: {sorted(unknown)}.")
+        gid = item.get("id")
+        tool = item.get("tool")
+        if not isinstance(gid, str) or not gid.strip():
+            raise PolicyConfigError(f"write_grants[{idx}].id must be a non-empty string.")
+        if not isinstance(tool, str) or not tool.strip():
+            raise PolicyConfigError(f"write_grants[{idx}].tool must be a non-empty exact server.tool string.")
+        gid = gid.strip()
+        tool = tool.strip()
+        if gid in seen_ids:
+            raise PolicyConfigError(f"Duplicate write_grant id: {gid!r}.")
+        if tool in seen_tools:
+            raise PolicyConfigError(f"Duplicate write_grant tool: {tool!r}.")
+
+        arg_schema = item.get("arg_schema", {})
+        if not isinstance(arg_schema, dict):
+            raise PolicyConfigError(f"write_grant '{gid}' arg_schema must be an object.")
+
+        max_calls = item.get("max_calls_per_session", 1)
+        if isinstance(max_calls, bool) or not isinstance(max_calls, int):
+            raise PolicyConfigError(f"write_grant '{gid}' max_calls_per_session must be an integer.")
+
+        ttl_s = item.get("ttl_s", 300)
+        if isinstance(ttl_s, bool) or not isinstance(ttl_s, int):
+            raise PolicyConfigError(f"write_grant '{gid}' ttl_s must be an integer.")
+
+        req_idemp = item.get("require_idempotency_key", True)
+        if not isinstance(req_idemp, bool):
+            raise PolicyConfigError(f"write_grant '{gid}' require_idempotency_key must be a boolean.")
+
+        allow_tainted = item.get("allow_tainted_args", False)
+        if not isinstance(allow_tainted, bool):
+            raise PolicyConfigError(f"write_grant '{gid}' allow_tainted_args must be a boolean.")
+
+        grant = WriteGrant(
+            id=gid,
+            tool=tool,
+            arg_schema=arg_schema,
+            max_calls_per_session=max_calls,
+            ttl_s=ttl_s,
+            require_idempotency_key=req_idemp,
+            allow_tainted_args=allow_tainted,
+        )
+        seen_ids.add(gid)
+        seen_tools.add(tool)
+        grants.append(grant)
+    return grants
+
+
+def _parse_grant_hmac_secret(raw: Any) -> bytes | None:
+    """Expand env vars in grant_hmac_secret and encode UTF-8 (fail closed on unset ${VAR})."""
+    if raw is None or raw == "":
+        return None
+    if not isinstance(raw, str):
+        raise PolicyConfigError("'grant_hmac_secret' must be a string.")
+    expanded = os.path.expandvars(raw)
+    if not expanded:
+        return None
+    if _UNRESOLVED_ENV_RE.match(expanded):
+        raise PolicyConfigError(
+            f"'grant_hmac_secret' references an unset environment variable: {expanded!r}."
+        )
+    return expanded.encode("utf-8")
+
+
+def _parse_secret_values(raw: Any) -> list[str]:
+    """Validate secret_values list[str] and expand environment variables."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or not all(isinstance(x, str) for x in raw):
+        raise PolicyConfigError("'secret_values' must be a list of strings.")
+    out: list[str] = []
+    for item in raw:
+        expanded = os.path.expandvars(item)
+        if expanded:
+            out.append(expanded)
+    return out
+
+
+def _parse_taint_safe_params(raw: Any) -> dict[str, dict[str, str]]:
+    """Validate taint_safe_params mapping tool -> {param: safe_regex}."""
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise PolicyConfigError("'taint_safe_params' must be an object mapping tool -> {param: regex}.")
+    out: dict[str, dict[str, str]] = {}
+    for tool_name, param_map in raw.items():
+        if not isinstance(tool_name, str) or not isinstance(param_map, dict):
+            raise PolicyConfigError(
+                f"taint_safe_params[{tool_name!r}] must map string param names to regex strings."
+            )
+        cleaned_map: dict[str, str] = {}
+        for param_name, pattern in param_map.items():
+            if not isinstance(param_name, str) or not isinstance(pattern, str):
+                raise PolicyConfigError(
+                    f"taint_safe_params[{tool_name!r}] entries must be string -> string regex pairs."
+                )
+            try:
+                validate_safe_regex(pattern)
+            except DSLError as exc:
+                raise PolicyConfigError(
+                    f"taint_safe_params[{tool_name!r}][{param_name!r}] rejected unsafe regex: {exc.message}"
+                ) from exc
+            cleaned_map[param_name] = pattern
+        out[tool_name] = cleaned_map
     return out
 
 
@@ -86,6 +226,10 @@ def build_gateway_from_config(
     if not isinstance(raw_server_deny, dict):
         raise ValueError("'server_deny' must be an object mapping server -> list[str].")
     server_deny = {str(k): validate_exclude_patterns(v) for k, v in raw_server_deny.items()}
+    write_grants = _parse_write_grants(sp.get("write_grants"))
+    grant_hmac_secret = _parse_grant_hmac_secret(sp.get("grant_hmac_secret"))
+    secret_values = _parse_secret_values(sp.get("secret_values"))
+    taint_safe_params = _parse_taint_safe_params(sp.get("taint_safe_params"))
 
     pin_path: Path | None = pin_store_override
     if pin_path is None and sp.get("pin_store_path"):
@@ -103,8 +247,12 @@ def build_gateway_from_config(
         allow_read=list(sp.get("allow_read") or []),
         require_confirm=list(sp.get("require_confirm") or []),
         confidential_tools=dict(sp.get("confidential_tools") or {}),
+        taint_safe_params=taint_safe_params,
+        write_grants=write_grants,
+        grant_hmac_secret=grant_hmac_secret,
         verb_lint_enabled=bool(sp.get("verb_lint_enabled", True)),
         private_preview_mode=str(private_preview_mode_override or sp.get("private_preview_mode", "warn_redacted")),
+        secret_values=secret_values,
     )
     gateway = SievePipeGateway(gw_cfg)
 

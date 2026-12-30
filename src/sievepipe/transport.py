@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+from collections import deque
 import json
 import secrets
 import sys
-from typing import Any
+from typing import Any, TextIO
 
 from . import __version__
-from .gateway import SievePipeGateway
+from .gateway import ElicitationCallback, SievePipeGateway
 from .guards import validate_gateway_http_request
+
+_VALID_ELICITATION_ACTIONS = frozenset({"accept", "decline", "cancel"})
 
 
 def handle_jsonrpc_message(
@@ -18,6 +21,7 @@ def handle_jsonrpc_message(
     *,
     session_id: str = "stdio",
     client_caps: dict[str, Any] | None = None,
+    elicitation_fn: ElicitationCallback | None = None,
 ) -> dict[str, Any] | None:
     """Process one JSON-RPC 2.0 request/notification dict and return response dict (or None for notification)."""
     method = msg.get("method")
@@ -47,7 +51,13 @@ def handle_jsonrpc_message(
     if method == "tools/call":
         name = params.get("name", "")
         args = params.get("arguments") or {}
-        res = gateway.call_gateway_tool(name, args, session_id=session_id, client_caps=client_caps)
+        res = gateway.call_gateway_tool(
+            name,
+            args,
+            session_id=session_id,
+            client_caps=client_caps,
+            elicitation_fn=elicitation_fn,
+        )
         return {"jsonrpc": "2.0", "id": req_id, "result": res}
 
     return {
@@ -57,24 +67,123 @@ def handle_jsonrpc_message(
     }
 
 
-def serve_stdio(gateway: SievePipeGateway) -> None:
-    """Line-delimited JSON-RPC 2.0 stdio transport."""
+def _build_elicitation_request(req_id: str, prompt: dict[str, Any]) -> dict[str, Any]:
+    verified_header = prompt.get("verified_header") if isinstance(prompt, dict) else {}
+    untrusted_note = prompt.get("untrusted_model_note") if isinstance(prompt, dict) else ""
+    message = json.dumps(verified_header, ensure_ascii=False)
+    if untrusted_note:
+        message = f"{message}\n{untrusted_note}"
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "method": "elicitation/create",
+        "params": {
+            "mode": "form",
+            "message": message,
+            "requestedSchema": {
+                "type": "object",
+                "properties": {
+                    "confirm": {
+                        "type": "boolean",
+                        "title": "Approve this write action?",
+                    }
+                },
+                "required": ["confirm"],
+            },
+        },
+    }
+
+
+def serve_stdio(
+    gateway: SievePipeGateway,
+    *,
+    stdin: TextIO | None = None,
+    stdout: TextIO | None = None,
+) -> None:
+    """Line-delimited JSON-RPC 2.0 stdio transport with bidirectional form elicitation."""
+    in_stream = stdin if stdin is not None else sys.stdin
+    out_stream = stdout if stdout is not None else sys.stdout
     session_id = "stdio_" + secrets.token_hex(8)
-    for line in sys.stdin:
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            msg = json.loads(line)
-        except ValueError as exc:
-            err = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": f"Parse error: {exc}"}}
-            sys.stdout.write(json.dumps(err) + "\n")
-            sys.stdout.flush()
-            continue
-        resp = handle_jsonrpc_message(gateway, msg, session_id=session_id)
+    client_caps: dict[str, Any] | None = None
+    pending_messages: deque[dict[str, Any]] = deque()
+    elicit_seq = 0
+    eof_reached = False
+
+    def _write_json(obj: dict[str, Any]) -> None:
+        out_stream.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        out_stream.flush()
+
+    def _stdio_elicitation(prompt: dict[str, Any]) -> dict[str, Any]:
+        nonlocal elicit_seq, eof_reached
+        elicit_seq += 1
+        req_id = f"sievepipe-elicit-{elicit_seq}"
+        _write_json(_build_elicitation_request(req_id, prompt))
+
+        while True:
+            raw_line = in_stream.readline()
+            if raw_line == "":
+                eof_reached = True
+                return {"action": "cancel", "reason": "eof"}
+            stripped = raw_line.strip()
+            if not stripped:
+                continue
+            try:
+                incoming = json.loads(stripped)
+            except ValueError:
+                return {"action": "cancel", "reason": "malformed_response"}
+            if not isinstance(incoming, dict):
+                return {"action": "cancel", "reason": "malformed_response"}
+
+            if incoming.get("id") == req_id:
+                if "error" in incoming:
+                    return {"action": "cancel", "reason": "error_response"}
+                result = incoming.get("result")
+                if not isinstance(result, dict):
+                    return {"action": "cancel", "reason": "invalid_result"}
+                action = result.get("action")
+                if action not in _VALID_ELICITATION_ACTIONS:
+                    return {"action": "cancel", "reason": "invalid_action"}
+                return result
+
+            # Buffer interleaved requests/notifications; ignore mismatched stale responses.
+            if "method" in incoming and "result" not in incoming and "error" not in incoming:
+                pending_messages.append(incoming)
+
+    while True:
+        if pending_messages:
+            msg = pending_messages.popleft()
+        else:
+            if eof_reached:
+                break
+            line = in_stream.readline()
+            if line == "":
+                break
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                msg = json.loads(line)
+            except ValueError as exc:
+                _write_json({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": f"Parse error: {exc}"}})
+                continue
+            if not isinstance(msg, dict):
+                _write_json({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request: expected JSON object."}})
+                continue
+
+        if msg.get("method") == "initialize" and msg.get("id") is not None:
+            params = msg.get("params")
+            caps = params.get("capabilities") if isinstance(params, dict) else None
+            client_caps = caps if isinstance(caps, dict) else None
+
+        resp = handle_jsonrpc_message(
+            gateway,
+            msg,
+            session_id=session_id,
+            client_caps=client_caps,
+            elicitation_fn=_stdio_elicitation,
+        )
         if resp is not None:
-            sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
-            sys.stdout.flush()
+            _write_json(resp)
 
 
 class StreamableHttpGuard:

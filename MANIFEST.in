@@ -1,0 +1,16 @@
+# Explicit source-distribution (sdist) rules for lean PyPI releases.
+# The benchmark harness (`bench/`, ~3.8 MB of frozen payloads & scorecards)
+# and `tests/` (which imports `bench/fixtures/`) stay in the GitHub repo:
+# https://github.com/kprsnt2/sievepipe
+
+include LICENSE README.md CHANGELOG.md SPEC-v0.2.md servers.example.json pyproject.toml
+recursive-include docs *.md
+recursive-include src/sievepipe *.py
+
+prune bench
+prune tests
+prune dist
+prune build
+prune .github
+prune .pytest_cache
+global-exclude __pycache__ *.py[cod] .DS_Store *.pins.json sievepipe-pins.json servers.json .env

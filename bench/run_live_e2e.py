@@ -13,6 +13,7 @@ Tests:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -25,8 +26,8 @@ from typing import Any
 SIEVEPIPE_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = SIEVEPIPE_ROOT / "src"
 BENCH_DIR = SIEVEPIPE_ROOT / "bench"
-PY_SERVERS_EXE = SIEVEPIPE_ROOT.parent / "lean-mcp-proxy-bench" / ".venv-py-servers" / "Scripts" / "python.exe"
-REPO_ROOT = SIEVEPIPE_ROOT.parent / "lean-mcp-proxy-bench" / "repo"
+DEFAULT_PY_SERVERS_EXE = SIEVEPIPE_ROOT.parent / "lean-mcp-proxy-bench" / ".venv-py-servers" / "Scripts" / "python.exe"
+DEFAULT_REPO_ROOT = SIEVEPIPE_ROOT.parent / "lean-mcp-proxy-bench" / "repo"
 
 sys.path.insert(0, str(SRC_DIR))
 sys.path.insert(0, str(BENCH_DIR))
@@ -36,6 +37,53 @@ from sievepipe.pins import PinStore  # noqa: E402
 from tokenizer import count_o200k  # noqa: E402
 
 FORBIDDEN_REMOTE_TOOLS = frozenset({"send_message_to_prashanth", "kprsnt.send_message_to_prashanth"})
+
+
+def resolve_py_servers_exe(override: str | Path | None = None) -> Path:
+    """Resolve Python executable hosting mcp_server_time/mcp_server_git."""
+    if override:
+        p = Path(override)
+        if not p.is_file():
+            raise FileNotFoundError(f"Python servers executable not found: {p}")
+        return p
+    env_val = os.environ.get("SIEVEPIPE_PY_SERVERS_EXE", "").strip()
+    if env_val:
+        p = Path(env_val)
+        if not p.is_file():
+            raise FileNotFoundError(f"SIEVEPIPE_PY_SERVERS_EXE not found: {p}")
+        return p
+    if DEFAULT_PY_SERVERS_EXE.is_file():
+        return DEFAULT_PY_SERVERS_EXE
+    raise FileNotFoundError(
+        "No Python executable configured for mcp_server_time/mcp_server_git. "
+        "Pass --py-servers-exe or set SIEVEPIPE_PY_SERVERS_EXE."
+    )
+
+
+def resolve_git_repo(override: str | Path | None = None) -> Path:
+    """Resolve git repository path for the read-only mcp_server_git live smoke check."""
+    if override:
+        p = Path(override)
+        if not p.is_dir():
+            raise FileNotFoundError(f"Git repository directory not found: {p}")
+        return p
+    env_val = os.environ.get("SIEVEPIPE_GIT_REPO", "").strip()
+    if env_val:
+        p = Path(env_val)
+        if not p.is_dir():
+            raise FileNotFoundError(f"SIEVEPIPE_GIT_REPO directory not found: {p}")
+        return p
+    legacy_env = os.environ.get("SIEVEPIPE_LEGACY_BENCH_DIR", "").strip()
+    if legacy_env:
+        candidate = Path(legacy_env) / "repo"
+        if candidate.is_dir():
+            return candidate
+    if DEFAULT_REPO_ROOT.is_dir():
+        return DEFAULT_REPO_ROOT
+    raise FileNotFoundError(
+        "No git repository configured for the live e2e mcp_server_git check. "
+        "Pass --git-repo or set SIEVEPIPE_GIT_REPO."
+    )
 
 
 def _parse_block0_json(res: dict[str, Any]) -> tuple[bool, Any]:
@@ -108,7 +156,13 @@ def _run_subprocess_cli_smoke(config_path: Path, pin_path: Path) -> dict[str, An
                 proc.wait(timeout=2)
 
 
-def run_live_e2e() -> dict[str, Any]:
+def run_live_e2e(
+    *,
+    py_servers_exe: str | Path | None = None,
+    git_repo: str | Path | None = None,
+) -> dict[str, Any]:
+    py_exe = resolve_py_servers_exe(py_servers_exe)
+    repo_root = resolve_git_repo(git_repo)
     with tempfile.TemporaryDirectory(prefix="sievepipe_live_") as td:
         tdir = Path(td)
         pin_path = tdir / "pins.json"
@@ -121,13 +175,13 @@ def run_live_e2e() -> dict[str, Any]:
                     "timeout_s": 25.0,
                 },
                 "time": {
-                    "command": str(PY_SERVERS_EXE),
+                    "command": str(py_exe),
                     "args": ["-m", "mcp_server_time", "--local-timezone=UTC"],
                     "timeout_s": 20.0,
                 },
                 "git": {
-                    "command": str(PY_SERVERS_EXE),
-                    "args": ["-m", "mcp_server_git", "--repository", str(REPO_ROOT)],
+                    "command": str(py_exe),
+                    "args": ["-m", "mcp_server_git", "--repository", str(repo_root)],
                     "timeout_s": 20.0,
                 },
             },
@@ -199,7 +253,7 @@ def run_live_e2e() -> dict[str, Any]:
                 ("kprsnt.get_site_projects", {"limit": 50}),
                 ("kprsnt.get_hiring_evidence", {}),
                 ("time.get_current_time", {"timezone": "UTC"}),
-                ("git.git_status", {"repo_path": str(REPO_ROOT)}),
+                ("git.git_status", {"repo_path": str(repo_root)}),
             ]:
                 assert qtool not in FORBIDDEN_REMOTE_TOOLS, f"REFUSING to call forbidden tool {qtool}"
                 t0 = time.perf_counter()
@@ -343,7 +397,24 @@ def run_live_e2e() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    data = run_live_e2e()
-    out_path = BENCH_DIR / "sievepipe-v04-live-e2e.json"
+    parser = argparse.ArgumentParser(description="Live end-to-end verification of SievePipe transports.")
+    parser.add_argument(
+        "--py-servers-exe",
+        default=None,
+        help="Python executable with mcp_server_time/mcp_server_git installed (or set SIEVEPIPE_PY_SERVERS_EXE).",
+    )
+    parser.add_argument(
+        "--git-repo",
+        default=None,
+        help="Git repository directory for the read-only mcp_server_git check (or set SIEVEPIPE_GIT_REPO).",
+    )
+    parser.add_argument(
+        "--out",
+        default=str(BENCH_DIR / "sievepipe-v04-live-e2e.json"),
+        help="Output JSON report path.",
+    )
+    args = parser.parse_args()
+    data = run_live_e2e(py_servers_exe=args.py_servers_exe, git_repo=args.git_repo)
+    out_path = Path(args.out)
     out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(data, indent=2, ensure_ascii=False))

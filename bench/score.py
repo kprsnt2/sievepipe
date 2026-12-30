@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import statistics
 import subprocess
 import sys
@@ -33,7 +34,11 @@ BENCH_DIR = Path(__file__).resolve().parent
 FIX_DIR = BENCH_DIR / "fixtures"
 PAYLOAD_DIR = FIX_DIR / "payloads"
 LARGE_DIR = FIX_DIR / "generated_large"
-LEGACY_DIR = BENCH_DIR.parent.parent / "lean-mcp-proxy-bench"
+LEGACY_DIR = (
+    Path(os.environ["SIEVEPIPE_LEGACY_BENCH_DIR"])
+    if os.environ.get("SIEVEPIPE_LEGACY_BENCH_DIR", "").strip()
+    else BENCH_DIR.parent.parent / "lean-mcp-proxy-bench"
+)
 
 if str(BENCH_DIR) not in sys.path:
     sys.path.insert(0, str(BENCH_DIR))
@@ -60,27 +65,34 @@ BUILTIN_ADAPTERS: dict[str, type] = {
 }
 
 
-def verify_manifest(manifest: dict[str, Any]) -> None:
+def resolve_legacy_dir() -> Path:
+    env_val = os.environ.get("SIEVEPIPE_LEGACY_BENCH_DIR", "").strip()
+    return Path(env_val) if env_val else LEGACY_DIR
+
+
+def verify_manifest(manifest: dict[str, Any], *, verify_legacy: bool = True) -> None:
     """Fail fast if any cached catalog, live snapshot, or generated fixture drifted."""
-    for fname, info in manifest["real_catalogs"]["files"].items():
-        p = LEGACY_DIR / "catalog" / fname
-        actual = sha256_file(p)
-        if actual != info["sha256"]:
-            raise RuntimeError(f"Catalog hash drift for {fname}: expected {info['sha256']}, got {actual}")
+    l_dir = resolve_legacy_dir()
+    if verify_legacy:
+        for fname, info in manifest["real_catalogs"]["files"].items():
+            p = l_dir / "catalog" / fname
+            actual = sha256_file(p)
+            if actual != info["sha256"]:
+                raise RuntimeError(f"Catalog hash drift for {fname}: expected {info['sha256']}, got {actual}")
 
-    for fname, info in manifest["real_live_results"]["files"].items():
-        p = LEGACY_DIR / "live_results" / fname
-        actual = sha256_file(p)
-        if actual != info["sha256"]:
-            raise RuntimeError(f"Live result hash drift for {fname}: expected {info['sha256']}, got {actual}")
+        for fname, info in manifest["real_live_results"]["files"].items():
+            p = l_dir / "live_results" / fname
+            actual = sha256_file(p)
+            if actual != info["sha256"]:
+                raise RuntimeError(f"Live result hash drift for {fname}: expected {info['sha256']}, got {actual}")
 
-    probe = json.loads((LEGACY_DIR / "kprsnt_probe_results.json").read_text(encoding="utf-8"))
-    for name, info in manifest["real_kprsnt_readonly"]["calls"].items():
-        if name in FORBIDDEN_TOOLS:
-            raise RuntimeError(f"Forbidden tool in manifest: {name}")
-        actual = sha256_text(probe["direct_calls"][name]["raw_text"])
-        if actual != info["sha256"]:
-            raise RuntimeError(f"kprsnt snapshot drift for {name}")
+        probe = json.loads((l_dir / "kprsnt_probe_results.json").read_text(encoding="utf-8"))
+        for name, info in manifest["real_kprsnt_readonly"]["calls"].items():
+            if name in FORBIDDEN_TOOLS:
+                raise RuntimeError(f"Forbidden tool in manifest: {name}")
+            actual = sha256_text(probe["direct_calls"][name]["raw_text"])
+            if actual != info["sha256"]:
+                raise RuntimeError(f"kprsnt snapshot drift for {name}")
 
     for fname, info in manifest["synthetic_payloads"].items():
         p = PAYLOAD_DIR / fname

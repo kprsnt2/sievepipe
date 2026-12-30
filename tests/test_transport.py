@@ -448,4 +448,262 @@ def test_live_llm_trial_offline_modes() -> None:
     oracle = live_llm_trial.run_trial("oracle-golden")
     assert oracle["tasks_total"] == 12
     assert oracle["first_shot_passed"] == 12
-    assert oracle["lazy_dsl_schema_tokens_o200k"] == 873
+    if oracle.get("tokenizer_mode") == "exact_o200k":
+        assert oracle["lazy_dsl_schema_tokens_o200k"] == 873
+    else:
+        assert oracle["tokenizer_mode"] == "estimate_offline"
+        assert oracle["lazy_dsl_schema_tokens_o200k"] > 0
+
+
+# ---------------------------------------------------------------------------
+# 5. End-to-end call_write config wiring & stdio elicitation round-trip
+# ---------------------------------------------------------------------------
+
+def test_cli_loads_write_grants_hmac_secrets_and_taint_safe_params(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SP_TEST_HMAC_SECRET", "super-hmac-key-for-tests-123")
+    monkeypatch.setenv("SP_TEST_API_SECRET", "CUSTOM_TOKEN_987654321")
+    monkeypatch.delenv("SP_MISSING_HMAC_VAR", raising=False)
+
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        srv = tdir / "mock_srv.py"
+        srv.write_text(_MOCK_STDIO_SERVER, encoding="utf-8")
+        cfg_path = tdir / "servers.json"
+        cfg = {
+            "mcpServers": {
+                "mock": {"command": sys.executable, "args": [str(srv)], "timeout_s": 5.0},
+            },
+            "sievepipe": {
+                "pin_store_path": str(tdir / "pins.json"),
+                "write_grants": [
+                    {
+                        "id": "allow-delete-one",
+                        "tool": "mock.delete_item",
+                        "arg_schema": {
+                            "type": "object",
+                            "properties": {"item_id": {"type": "string"}},
+                            "required": ["item_id"],
+                        },
+                        "max_calls_per_session": 1,
+                        "ttl_s": 300,
+                        "require_idempotency_key": True,
+                        "allow_tainted_args": False,
+                    }
+                ],
+                "grant_hmac_secret": "${SP_TEST_HMAC_SECRET}",
+                "secret_values": ["${SP_TEST_API_SECRET}"],
+                "confidential_tools": {"mock.echo_ro": "private"},
+                "taint_safe_params": {"mock.echo_ro": {"msg": r"^[a-z0-9_-]{1,32}$"}},
+            },
+        }
+        cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+
+        loaded = load_servers_config(cfg_path)
+        gw, clients, _stats = build_gateway_from_config(loaded)
+        try:
+            assert gw.config.grant_hmac_secret == b"super-hmac-key-for-tests-123"
+            assert gw.config.secret_values == ["CUSTOM_TOKEN_987654321"]
+            assert gw.config.taint_safe_params == {"mock.echo_ro": {"msg": r"^[a-z0-9_-]{1,32}$"}}
+            assert "mock.delete_item" in gw.policy.write_grants
+
+            # Scoped write_grant allows 1 call with idempotency_key + matching arg_schema.
+            ok_res = gw.call_gateway_tool(
+                "call_write",
+                {"name": "mock.delete_item", "arguments": {"item_id": "abc"}, "idempotency_key": "k1"},
+                session_id="sess_a",
+            )
+            assert ok_res["isError"] is False
+            meta = json.loads(ok_res["content"][1]["text"])
+            assert meta["authorized_by"] == "write_grant:allow-delete-one"
+
+            # Second distinct call exhausts max_calls_per_session=1.
+            exhausted = gw.call_gateway_tool(
+                "call_write",
+                {"name": "mock.delete_item", "arguments": {"item_id": "def"}, "idempotency_key": "k2"},
+                session_id="sess_a",
+            )
+            assert exhausted["isError"] is True
+            assert json.loads(exhausted["content"][0]["text"])["error"]["code"] == "CONFIRMATION_REQUIRED"
+
+            # Loaded grant_hmac_secret mints & verifies single-use grant_token.
+            tok = gw.policy.mint_grant_token(
+                session_id="sess_b",
+                tool="mock.delete_item",
+                arguments={"item_id": "ghi"},
+                nonce="n1",
+            )
+            tok_res = gw.call_gateway_tool(
+                "call_write",
+                {"name": "mock.delete_item", "arguments": {"item_id": "ghi"}, "grant_token": tok},
+                session_id="sess_b",
+            )
+            assert tok_res["isError"] is False
+            assert json.loads(tok_res["content"][1]["text"])["authorized_by"] == "grant_token"
+
+            # Expanded secret_values redacts custom token in warn_redacted private previews.
+            read_res = gw.call_gateway_tool(
+                "call_read",
+                {"name": "mock.echo_ro", "arguments": {"msg": "ok CUSTOM_TOKEN_987654321"}},
+                session_id="sess_b",
+            )
+            assert read_res["isError"] is False
+            assert "CUSTOM_TOKEN_987654321" not in read_res["content"][0]["text"]
+            assert "[REDACTED]" in read_res["content"][0]["text"]
+        finally:
+            close_clients(clients)
+
+    # Fail-closed validation checks
+    for bad_cfg in (
+        {"write_grants": [{"id": "wc", "tool": "mock.*"}]},
+        {"write_grants": [{"id": "uq", "tool": "delete_item"}]},
+        {"write_grants": "mock.delete_item"},
+        {"grant_hmac_secret": "${SP_MISSING_HMAC_VAR}"},
+        {"secret_values": "not-a-list"},
+        {"taint_safe_params": {"mock.echo_ro": {"msg": "(a+)+"}}},
+    ):
+        with pytest.raises(PolicyConfigError):
+            build_gateway_from_config({"mcpServers": {}, "sievepipe": bad_cfg})
+
+
+class _InteractiveStdio:
+    """Scripted bidirectional text stream driving serve_stdio() elicitation round-trips."""
+
+    def __init__(self, initial_messages: list[dict[str, Any]], on_elicitation: Any) -> None:
+        self._queue: list[str] = [json.dumps(m) + "\n" for m in initial_messages]
+        self._on_elicitation = on_elicitation
+        self.written: list[dict[str, Any]] = []
+
+    def readline(self) -> str:
+        return self._queue.pop(0) if self._queue else ""
+
+    def write(self, data: str) -> int:
+        for line in data.splitlines():
+            if line.strip():
+                obj = json.loads(line)
+                self.written.append(obj)
+                if obj.get("method") == "elicitation/create":
+                    replies = self._on_elicitation(obj)
+                    for r in replies:
+                        self._queue.insert(0, r if isinstance(r, str) else (json.dumps(r) + "\n"))
+        return len(data)
+
+    def flush(self) -> None:
+        return None
+
+
+def test_serve_stdio_captures_caps_and_elicitation_accept_and_decline() -> None:
+    from sievepipe.transport import serve_stdio
+
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        srv = tdir / "mock_srv.py"
+        srv.write_text(_MOCK_STDIO_SERVER, encoding="utf-8")
+        cfg = {
+            "mcpServers": {"mock": {"command": sys.executable, "args": [str(srv)], "timeout_s": 5.0}},
+            "sievepipe": {"pin_store_path": str(tdir / "pins.json")},
+        }
+        gw, clients, _ = build_gateway_from_config(cfg)
+        try:
+            # 1. Accept round-trip with an interleaved ping request before the elicitation reply.
+            def _accept_with_interleaved(req: dict[str, Any]) -> list[dict[str, Any]]:
+                assert req["params"]["mode"] == "form"
+                assert "mock.delete_item" in req["params"]["message"]
+                return [
+                    {"jsonrpc": "2.0", "id": req["id"], "result": {"action": "accept", "content": {"confirm": True}}},
+                    {"jsonrpc": "2.0", "id": 99, "method": "ping", "params": {}},
+                ]
+
+            accept_io = _InteractiveStdio(
+                [
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "initialize",
+                        "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": True}}},
+                    },
+                    {"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}},
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 2,
+                        "method": "tools/call",
+                        "params": {"name": "call_write", "arguments": {"name": "mock.delete_item", "arguments": {"id": 1}, "reason": "cleanup"}},
+                    },
+                ],
+                _accept_with_interleaved,
+            )
+            serve_stdio(gw, stdin=accept_io, stdout=accept_io)
+            by_id = {m["id"]: m for m in accept_io.written if "id" in m and "result" in m}
+            assert by_id[2]["result"]["isError"] is False
+            assert json.loads(by_id[2]["result"]["content"][1]["text"])["authorized_by"] == "elicitation_form"
+            assert by_id[99]["result"] == {}  # interleaved ping was buffered and answered!
+
+            # 2. Decline round-trip must fail closed with CONFIRMATION_REQUIRED.
+            decline_io = _InteractiveStdio(
+                [
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "initialize",
+                        "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": True}}},
+                    },
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 2,
+                        "method": "tools/call",
+                        "params": {"name": "call_write", "arguments": {"name": "mock.delete_item", "arguments": {"id": 2}}},
+                    },
+                ],
+                lambda req: [{"jsonrpc": "2.0", "id": req["id"], "result": {"action": "decline"}}],
+            )
+            serve_stdio(gw, stdin=decline_io, stdout=decline_io)
+            d_by_id = {m["id"]: m for m in decline_io.written if "id" in m and "result" in m}
+            assert d_by_id[2]["result"]["isError"] is True
+            assert json.loads(d_by_id[2]["result"]["content"][0]["text"])["error"]["code"] == "CONFIRMATION_REQUIRED"
+
+            # 3. EOF during elicitation fails closed cleanly.
+            eof_io = _InteractiveStdio(
+                [
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "initialize",
+                        "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": True}}},
+                    },
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 2,
+                        "method": "tools/call",
+                        "params": {"name": "call_write", "arguments": {"name": "mock.delete_item", "arguments": {"id": 3}}},
+                    },
+                ],
+                lambda _req: [],
+            )
+            serve_stdio(gw, stdin=eof_io, stdout=eof_io)
+            e_by_id = {m["id"]: m for m in eof_io.written if "id" in m and "result" in m}
+            assert e_by_id[2]["result"]["isError"] is True
+            assert json.loads(e_by_id[2]["result"]["content"][0]["text"])["error"]["code"] == "CONFIRMATION_REQUIRED"
+
+            # 4. Malformed JSON during elicitation fails closed cleanly.
+            bad_io = _InteractiveStdio(
+                [
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "initialize",
+                        "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": True}}},
+                    },
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 2,
+                        "method": "tools/call",
+                        "params": {"name": "call_write", "arguments": {"name": "mock.delete_item", "arguments": {"id": 4}}},
+                    },
+                ],
+                lambda _req: ["{not-valid-json\n"],
+            )
+            serve_stdio(gw, stdin=bad_io, stdout=bad_io)
+            b_by_id = {m["id"]: m for m in bad_io.written if "id" in m and "result" in m}
+            assert b_by_id[2]["result"]["isError"] is True
+            assert json.loads(b_by_id[2]["result"]["content"][0]["text"])["error"]["code"] == "CONFIRMATION_REQUIRED"
+        finally:
+            close_clients(clients)

@@ -21,9 +21,19 @@ from adapters.code_mode_scripted import run_scripted_workflow  # noqa: E402
 from tokenizer import count_o200k, estimate_len_div_4  # noqa: E402
 
 
+def _has_legacy_dir() -> bool:
+    l_dir = score.resolve_legacy_dir()
+    return (l_dir / "catalog").is_dir() and (l_dir / "live_results").is_dir() and (l_dir / "kprsnt_probe_results.json").is_file()
+
+
+def _has_legacy_repo() -> bool:
+    repo_dir = score.resolve_legacy_dir() / "repo"
+    return (repo_dir / ".git").exists()
+
+
 def test_manifest_hashes_match_disk():
     manifest = json.loads((BENCH_DIR / "manifest.json").read_text(encoding="utf-8"))
-    score.verify_manifest(manifest)
+    score.verify_manifest(manifest, verify_legacy=_has_legacy_dir())
 
 
 def test_fixture_generation_is_deterministic(tmp_path):
@@ -119,6 +129,7 @@ def test_workflows_ground_truth_matches_scripted_reference():
         assert got == wf["expected_answer"], f"Mismatch in {wf['id']}"
 
 
+@pytest.mark.skipif(not _has_legacy_dir(), reason="Requires optional sibling lean-mcp-proxy-bench cache directory")
 def test_real_catalog_counts():
     manifest = json.loads((BENCH_DIR / "manifest.json").read_text(encoding="utf-8"))
     cat_a = score.load_catalog(manifest, set(manifest["real_catalogs"]["catalog_a_skip"]))
@@ -140,12 +151,14 @@ def test_exact_tokenizer_and_unicode_ratio():
     assert len(samples[1]) / toks[1] < 2.2
 
 
+@pytest.mark.skipif(not _has_legacy_repo(), reason="Requires optional sibling lean-mcp-proxy-bench/repo git checkout")
 def test_upstream_repo_unmodified():
-    repo_dir = BENCH_DIR.parent.parent / "lean-mcp-proxy-bench" / "repo"
+    repo_dir = score.resolve_legacy_dir() / "repo"
     proc = subprocess.run(["git", "-C", str(repo_dir), "status", "--short"], capture_output=True, text=True, check=True)
     assert proc.stdout.strip() == "", f"Upstream repo was modified: {proc.stdout}"
 
 
+@pytest.mark.skipif(not _has_legacy_dir(), reason="Requires optional sibling lean-mcp-proxy-bench cache directory")
 def test_is_json_flags_accurate_on_loaded_payloads():
     import json as _json
 

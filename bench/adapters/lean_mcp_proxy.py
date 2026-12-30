@@ -1,27 +1,21 @@
-"""Baseline B: lean-mcp-proxy v0.1.0 (read-only import of projects/lean-mcp-proxy-bench/repo)."""
+"""Baseline B: lean-mcp-proxy v0.1.0 (optional lazy read-only import)."""
 
 from __future__ import annotations
 
 import fnmatch
-import json
+import os
 import statistics
 import sys
 import time
 import tracemalloc
+from pathlib import Path
 from typing import Any
 
 # Prevent writing __pycache__ into the read-only upstream repo!
 sys.dont_write_bytecode = True
 
-from pathlib import Path
-
-REPO_DIR = Path(__file__).resolve().parent.parent.parent.parent / "lean-mcp-proxy-bench" / "repo"
-if str(REPO_DIR) not in sys.path:
-    sys.path.insert(0, str(REPO_DIR))
-
-import mcp_types as types  # noqa: E402
-from lean_mcp_proxy import Proxy  # noqa: E402
-from results import compact, estimate_tokens, shape  # noqa: E402
+DEFAULT_REPO_DIR = Path(__file__).resolve().parent.parent.parent.parent / "lean-mcp-proxy-bench" / "repo"
+REPO_DIR = DEFAULT_REPO_DIR
 
 from tokenizer import count_o200k, count_one  # noqa: E402
 from .base import (  # noqa: E402
@@ -36,6 +30,53 @@ from .base import (  # noqa: E402
     is_valid_json,
     tool_def_str,
 )
+
+# Lazily populated by _ensure_upstream_loaded()
+types: Any = None
+Proxy: Any = None
+compact: Any = None
+estimate_tokens: Any = None
+_upstream_shape: Any = None
+
+
+def resolve_repo_dir() -> Path:
+    env_val = os.environ.get("SIEVEPIPE_LEAN_MCP_PROXY_REPO", "").strip()
+    if env_val:
+        return Path(env_val)
+    legacy_env = os.environ.get("SIEVEPIPE_LEGACY_BENCH_DIR", "").strip()
+    if legacy_env:
+        return Path(legacy_env) / "repo"
+    return DEFAULT_REPO_DIR
+
+
+def _ensure_upstream_loaded() -> None:
+    global types, Proxy, compact, estimate_tokens, _upstream_shape, REPO_DIR
+    if Proxy is not None:
+        return
+    repo_dir = resolve_repo_dir()
+    if repo_dir.is_dir() and str(repo_dir) not in sys.path:
+        sys.path.insert(0, str(repo_dir))
+    REPO_DIR = repo_dir
+    try:
+        import mcp_types as _types
+        from lean_mcp_proxy import Proxy as _Proxy
+        from results import compact as _compact, estimate_tokens as _estimate_tokens, shape as _shape
+    except ImportError as exc:
+        raise ModuleNotFoundError(
+            "Optional legacy baseline 'lean_mcp_proxy' is not available. "
+            "Install it or set SIEVEPIPE_LEAN_MCP_PROXY_REPO to the upstream repo path."
+        ) from exc
+    types = _types
+    Proxy = _Proxy
+    compact = _compact
+    estimate_tokens = _estimate_tokens
+    _upstream_shape = _shape
+
+
+def shape(*args: Any, **kwargs: Any) -> Any:
+    """Lazy wrapper around upstream `results.shape()`."""
+    _ensure_upstream_loaded()
+    return _upstream_shape(*args, **kwargs)
 
 
 def _preview_footer(shown: int, total: int, unit: str, full_text: str) -> str:
@@ -85,6 +126,7 @@ class LeanMcpProxyAdapter:
     description = "Runs the unmodified upstream lean-mcp-proxy v0.1.0 (commit 9d66221) in-process for catalog, shaping, workflow, and empirical security probes."
 
     def __init__(self, names_budget: int = 3000, threshold: int = 2000, ratio: float = 0.1) -> None:
+        _ensure_upstream_loaded()
         self.names_budget = names_budget
         self.threshold = threshold
         self.ratio = ratio

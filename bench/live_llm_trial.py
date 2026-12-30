@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -31,7 +32,7 @@ SRC_DIR = SIEVEPIPE_ROOT / "src"
 BENCH_DIR = SIEVEPIPE_ROOT / "bench"
 PAYLOADS_DIR = BENCH_DIR / "fixtures" / "payloads"
 WORKFLOWS_PATH = BENCH_DIR / "fixtures" / "workflows.json"
-KPRSNT_PROBE_PATH = SIEVEPIPE_ROOT.parent / "lean-mcp-proxy-bench" / "kprsnt_probe_results.json"
+DEFAULT_KPRSNT_PROBE_PATH = SIEVEPIPE_ROOT.parent / "lean-mcp-proxy-bench" / "kprsnt_probe_results.json"
 
 sys.path.insert(0, str(SRC_DIR))
 sys.path.insert(0, str(BENCH_DIR))
@@ -40,7 +41,27 @@ from sievepipe.dsl import DSLError, execute_dsl, get_full_dsl_schema  # noqa: E4
 from sievepipe.gateway import GatewayConfig, SievePipeGateway  # noqa: E402
 from sievepipe.jcs import compact_json  # noqa: E402
 from sievepipe.tools import DSL_CHEATSHEET  # noqa: E402
-from tokenizer import count_o200k  # noqa: E402
+from tokenizer import count_o200k, using_exact_tokenizer  # noqa: E402
+
+
+def resolve_kprsnt_probe_path(override: str | Path | None = None) -> Path | None:
+    """Resolve optional kprsnt probe snapshot via CLI arg, env var, or sibling fallback."""
+    if override:
+        p = Path(override)
+        if not p.is_file():
+            raise FileNotFoundError(f"kprsnt probe file not found: {p}")
+        return p
+    env_val = os.environ.get("SIEVEPIPE_KPRSNT_PROBE", "").strip()
+    if env_val:
+        p = Path(env_val)
+        if not p.is_file():
+            raise FileNotFoundError(f"SIEVEPIPE_KPRSNT_PROBE file not found: {p}")
+        return p
+    legacy_env = os.environ.get("SIEVEPIPE_LEGACY_BENCH_DIR", "").strip()
+    if legacy_env:
+        candidate = Path(legacy_env) / "kprsnt_probe_results.json"
+        return candidate if candidate.is_file() else None
+    return DEFAULT_KPRSNT_PROBE_PATH if DEFAULT_KPRSNT_PROBE_PATH.is_file() else None
 
 
 @dataclass
@@ -56,7 +77,7 @@ class DSLTask:
     requires_full_schema: bool = False  # True for harder ops (extract/compute/unwind/join)
 
 
-def _load_datasets() -> dict[str, Any]:
+def _load_datasets(kprsnt_probe_override: str | Path | None = None) -> dict[str, Any]:
     ds: dict[str, Any] = {}
     for fn in (
         "syn_sql_650_mixed.json",
@@ -74,8 +95,9 @@ def _load_datasets() -> dict[str, Any]:
         for hk, hv in wf["handles"].items():
             ds[f"{wf['id']}:{hk}"] = hv
 
-    if KPRSNT_PROBE_PATH.exists():
-        probe = json.loads(KPRSNT_PROBE_PATH.read_text(encoding="utf-8"))
+    probe_path = resolve_kprsnt_probe_path(kprsnt_probe_override)
+    if probe_path is not None:
+        probe = json.loads(probe_path.read_text(encoding="utf-8"))
         # Locate cached get_site_projects text payload
         raw_txt = None
         for v in (probe.get("readonly_tool_calls") or {}).values():
@@ -421,11 +443,19 @@ def _call_llm_cli(mode: str, prompt: str, *, model: str, max_budget_usd: float, 
     return text, meta
 
 
-def run_trial(mode: str, *, model: str = "haiku", max_budget_usd: float = 0.50, max_retries: int = 2, effort: str = "low") -> dict[str, Any]:
+def run_trial(
+    mode: str,
+    *,
+    model: str = "haiku",
+    max_budget_usd: float = 0.50,
+    max_retries: int = 2,
+    effort: str = "low",
+    kprsnt_probe_path: str | Path | None = None,
+) -> dict[str, Any]:
     if mode == "malformed-recovery":
         return _run_malformed_recovery()
 
-    datasets = _load_datasets()
+    datasets = _load_datasets(kprsnt_probe_path)
     tasks = build_tasks()
     dsl_schema_json = compact_json(get_full_dsl_schema())
     dsl_schema_tok = count_o200k([dsl_schema_json])[0]
@@ -618,6 +648,7 @@ def run_trial(mode: str, *, model: str = "haiku", max_budget_usd: float = 0.50, 
     return {
         "mode": mode,
         "model": model if mode in ("claude", "agy") else "n/a",
+        "tokenizer_mode": "exact_o200k" if using_exact_tokenizer() else "estimate_offline",
         "tasks_total": n,
         "cheatsheet_tokens_o200k": cheatsheet_tok,
         "lazy_dsl_schema_tokens_o200k": dsl_schema_tok,
@@ -645,11 +676,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--effort", default="low")
     parser.add_argument("--max-budget-usd", type=float, default=0.50)
     parser.add_argument("--max-retries", type=int, default=2)
+    parser.add_argument("--kprsnt-probe", default=None, help="Optional path to kprsnt_probe_results.json (or set SIEVEPIPE_KPRSNT_PROBE).")
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
     model = args.model or ("haiku" if args.mode == "claude" else "")
-    report = run_trial(args.mode, model=model, max_budget_usd=args.max_budget_usd, max_retries=args.max_retries, effort=args.effort)
+    report = run_trial(
+        args.mode,
+        model=model,
+        max_budget_usd=args.max_budget_usd,
+        max_retries=args.max_retries,
+        effort=args.effort,
+        kprsnt_probe_path=args.kprsnt_probe,
+    )
     out_json = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     if args.out:
         Path(args.out).write_text(out_json, encoding="utf-8")
