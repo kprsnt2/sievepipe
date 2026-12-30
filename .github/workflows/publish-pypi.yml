@@ -38,7 +38,7 @@ jobs:
           PY
 
       - name: Run unit, transport & hardening tests
-        run: python -B -m pytest tests -q
+        run: PYTHONPATH=src python -B -m pytest tests -q
 
       - name: Build sdist and wheel
         run: python -m build --sdist --wheel
@@ -49,7 +49,7 @@ jobs:
       - name: Smoke-test wheel in isolated virtualenv
         run: |
           python -m venv /tmp/sievepipe-smoke
-          /tmp/sievepipe-smoke/bin/python -m pip install --no-deps dist/sievepipe-*.whl jsonschema
+          /tmp/sievepipe-smoke/bin/python -m pip install dist/sievepipe-*.whl
           /tmp/sievepipe-smoke/bin/python -c "import sievepipe; print(sievepipe.__version__)"
           /tmp/sievepipe-smoke/bin/python -m sievepipe --help
           /tmp/sievepipe-smoke/bin/sievepipe --help
