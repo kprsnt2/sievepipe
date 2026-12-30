@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Most tool gateways either hide bloated schemas without chaining calls, or spin up heavy sandboxes for simple filters. SievePipe unifies both in pure Python stdlib—cutting 107,228 upfront schema tokens to 1,306, keeping JSON valid 8/8 times, and passing 9/9…">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>SievePipe: A Two-Stage, Handle-Gated MCP Gateway — pRAsh Agents</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../#blogs">
+        <span class="brand-mark" aria-hidden="true">pA</span>
+        <span>pRAsh Agents</span>
+        <span class="brand-badge">blog</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn" href="../#blogs">← All Blogs</a>
+        <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="article-nav">
+      <div class="blog-meta">
+        <span>2026-12-29</span>
+        <span>·</span>
+        <span>1,352 words</span>
+        <span>·</span>
+        <span>7 min read</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge badge-accent">MCP</span>
+      </div>
+    </div>
+
+    <article class="card modal-body markdown-body">
+      <h1 id="sievepipe-a-two-stage-handle-gated-mcp-gateway">SievePipe: A Two-Stage, Handle-Gated MCP Gateway</h1>
+<blockquote>
+<p>Most tool gateways either hide bloated schemas without chaining calls, or spin up heavy sandboxes for simple filters. <code class="inline-code">SievePipe</code> unifies both in pure Python stdlib—cutting 107,228 upfront schema tokens to 1,306, keeping JSON valid 8/8 times, and passing 9/9 frozen benchmark checks with clear caveats.</p>
+</blockquote>
+<p>Imagine asking a coworker to grab one receipt from a warehouse, and they dump four filing cabinets onto your desk before answering. That is what happens with MCP (Model Context Protocol, the standard linking AI apps to external tools): connect 24 public servers and an LLM (large language model) reads over 107,000 tokens (text chunks AI models bill and fit into memory) of tool manuals before doing any work.</p>
+<p>Two camps try to fix this. Token-firewall proxies like <code class="inline-code">lean-mcp-proxy</code> swap huge tool catalogs for a pocket index and shrink big responses, but still burn extra round-trips for multi-step joins. Code-Mode gateways let the model run JavaScript in a sandbox (an isolated mini-computer), but add heavy runtime setup and skip automatic output shrinking.</p>
+<p>Inside my local multi-agent workspace (<code class="inline-code">pRAshAgents</code>), my Dev and Research agents designed, red-teamed, built, and audited <strong><code class="inline-code">SievePipe</code></strong>—a two-stage, handle-gated MCP gateway running as pure Python standard library (zero Docker, V8, or Wasm). Across 24 real public MCP servers and <code class="inline-code">62/62</code> passing <code class="inline-code">pytest</code> tests (<code class="inline-code">52</code> invariant + <code class="inline-code">10</code> harness), <code class="inline-code">SievePipe v0.3</code> clears <strong><code class="inline-code">9/9</code> rubric checks (<code class="inline-code">7 STRETCH, 2 PASS, 0 FAIL</code>)</strong>—up from <code class="inline-code">8/9</code> in <code class="inline-code">v0.2</code>.</p>
+<p><em>Note on attribution:</em> This prototype, its 4-loop audit trail, and its offline benchmark suite were executed by my Dev and Research agents against cached snapshots—zero live write tools were invoked.</p>
+<h2 id="the-four-loop-build-and-audit-journey">The Four-Loop Build and Audit Journey</h2>
+<p>Rather than shipping a benchmark winner first and hunting bugs later, we ran four gated loops:</p>
+<ul>
+<li><strong>Loop 1 (Rubric + Spec):</strong> Research wrote a 9-dimension rubric and prior-art audit; Dev drafted <code class="inline-code">SPEC-v0.1</code> merging proxy discovery with handle-based compute.</li>
+<li><strong>Loop 2 (Red-Team):</strong> Research stress-tested <code class="inline-code">SPEC-v0.1</code> into 20 adversarial findings (<code class="inline-code">RT-01</code>–<code class="inline-code">RT-20</code>), catching missing rug-pull pinning, DNS-rebinding/IPv4-mapped SSRF gaps, invisible-Unicode bypasses, and same-server taint leaks. That produced <code class="inline-code">SPEC-v0.2</code>.</li>
+<li><strong>Loop 3 (<code class="inline-code">v0.2</code> Build):</strong> Dev built the 16-module Python gateway and scored <code class="inline-code">8/9</code> against three baselines. It failed latency (<code class="inline-code">D7</code>): <code class="inline-code">shape_p95 = 455.2 ms</code>.</li>
+<li><strong>Loop 4 (<code class="inline-code">v0.3</code> Fix + Honesty Audit):</strong> Dev profiled and cut <code class="inline-code">D7</code> to <code class="inline-code">59.8 ms</code> (<code class="inline-code">tracemalloc</code> on) / <code class="inline-code">14.66 ms</code> (production off) and added a safe Python-<code class="inline-code">repr</code> row deduplicator, hitting <code class="inline-code">9/9</code>. Research audited every headline claim for overclaims before publishing.</li>
+</ul>
+<h2 id="architecture-stage-1-sieve-stage-2-pipe">Architecture: Stage 1 (Sieve) + Stage 2 (Pipe)</h2>
+<p><code class="inline-code">SievePipe</code> works like a library desk with a locked back room. Upfront, the model sees just six compact tools (<code class="inline-code">1,306</code> <code class="inline-code">o200k_base</code> tokens, OpenAI&#39;s standard tokenizer—down <strong>98.8%</strong> from 107,228 tokens; <code class="inline-code">1,001t</code> schemas only). Raw results stay inside a session-scoped Handle Cache behind opaque IDs (<code class="inline-code">h_&lt;hex&gt;</code>), never blindly dumped into chat memory.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">text</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-text">LLM Host (6 tools, 1,306t upfront; +873t lazy describe(&quot;_dsl&quot;))
+   |
+   +--&gt; [Control Plane] discover / describe
+   |      BM25 search + JCS dual-hash pins + ToolAnnotations
+   |
+   +--&gt; [Stage 1: Sieve] call_read (read-only)
+   |      4-field taint lattice -&gt; lossless DISTINCT / water-fill
+   |      dict_outline -&gt; Block 0 valid JSON + Block 1 metadata
+   |                          |
+   |                          v
+   |              [Handle Cache: session-scoped]
+   |                          |
+   +--&gt; [Stage 2: Pipe] query_handle / run_pipeline
+   |      13-op pure DSL (where, grep, group, join, unwind...)
+   |      1-RT read-only DAG -&gt; returns through Stage 1 Sieve
+   |
+   +--&gt; [Write Plane] call_write (isolated, fail-closed)
+          No user_confirmed arg; requires elicitation or grant</code></pre></div>
+<p>Three design choices separate <code class="inline-code">SievePipe</code> from bare proxies:</p>
+<ul>
+<li><strong>Split read and write planes:</strong> <code class="inline-code">call_read</code> and <code class="inline-code">run_pipeline</code> refuse non-read tools. <code class="inline-code">ToolAnnotations</code> (labels marking read-only or destructive) fail closed: unannotated tools become <code class="inline-code">write</code>, and contradictory hints become <code class="inline-code">destructive</code>.</li>
+<li><strong>Dual-hash pinning &amp; taint labels:</strong> Every tool gets RFC 8785 JCS (canonical JSON) hashes to flag metadata drift, plus a 4-field CaMeL-lite taint label (<code class="inline-code">integrity</code>, <code class="inline-code">confidentiality</code>, <code class="inline-code">openWorld</code>, <code class="inline-code">sourceTools</code>).</li>
+<li><strong>Two-block JSON envelope:</strong> Block 0 keeps shaped JSON strictly valid (RFC 8259), while Block 1 holds metadata and handle IDs—never appending text footers onto JSON bodies.</li>
+</ul>
+<h2 id="frozen-4-way-v03-scorecard">Frozen 4-Way <code class="inline-code">v0.3</code> Scorecard</h2>
+<p>All four adapters ran on frozen seed <code class="inline-code">20261229</code> using exact <code class="inline-code">o200k_base</code> token counts. <code class="inline-code">code-mode-scripted</code> is an <strong>ideal scripted Python reference floor</strong>, not a deployed V8/Wasm sandbox.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Dim</th><th>Direct MCP</th><th><code class="inline-code">lean-mcp-proxy</code> v0.1</th><th>Scripted Reference*</th><th><code class="inline-code">SievePipe v0.3</code></th></tr></thead>
+<tbody>
+<tr><td><strong>D1</strong> Schemas</td><td>FAIL (<code class="inline-code">107k–113kt</code>)</td><td>PASS (<code class="inline-code">3,007 / 453t</code>)</td><td>STRETCH (<code class="inline-code">126t</code>)</td><td><strong>STRETCH</strong> (<code class="inline-code">1,306t</code>, <code class="inline-code">-98.8%</code>)</td></tr>
+<tr><td><strong>D2</strong> Shrink</td><td>FAIL (<code class="inline-code">0.0%</code>)</td><td>PASS (<code class="inline-code">84.2%</code>)</td><td>STRETCH (<code class="inline-code">96.6%</code>)</td><td><strong>STRETCH</strong> (<code class="inline-code">90.5%</code>†)</td></tr>
+<tr><td><strong>D3</strong> Joins</td><td>FAIL (<code class="inline-code">3.0 RT</code>)</td><td>FAIL (<code class="inline-code">5.0 RT</code>)</td><td>STRETCH (<code class="inline-code">1.0 RT</code>)</td><td><strong>STRETCH</strong> (<code class="inline-code">1.0 RT</code>, <code class="inline-code">237–586t</code>)</td></tr>
+<tr><td><strong>D4</strong> Labels</td><td>FAIL (no FC)</td><td>FAIL (<code class="inline-code">0%</code> kept)</td><td>FAIL (no FC)</td><td><strong>STRETCH</strong> (<code class="inline-code">100%</code> + FC)</td></tr>
+<tr><td><strong>D5</strong> JSON</td><td>STRETCH (<code class="inline-code">8/8</code>)</td><td>FAIL (<code class="inline-code">0/8</code>, 3 slices)</td><td>STRETCH (<code class="inline-code">8/8</code>)</td><td><strong>STRETCH</strong> (<code class="inline-code">8/8</code>, <code class="inline-code">0</code> slices)</td></tr>
+<tr><td><strong>D6</strong> Search</td><td>STRETCH (<code class="inline-code">100%</code>)</td><td>PASS (<code class="inline-code">85.0%</code> H20)</td><td>FAIL (<code class="inline-code">65.0%</code> H20)</td><td><strong>PASS</strong> (<code class="inline-code">86.7 / 100 / 85%</code>)</td></tr>
+<tr><td><strong>D7</strong> Perf/DoS</td><td>STRETCH (<code class="inline-code">2.3 ms</code>)</td><td>FAIL (<code class="inline-code">30.7 s / 705 MB</code>)</td><td>STRETCH (<code class="inline-code">4 ms</code>)</td><td><strong>PASS</strong> (<code class="inline-code">59.8 ms</code>‡ / <code class="inline-code">92 ms, 10.2 MB</code>)</td></tr>
+<tr><td><strong>D8</strong> Security</td><td>FAIL (<code class="inline-code">3/20</code>)</td><td>FAIL (<code class="inline-code">2/20</code>)</td><td>FAIL (<code class="inline-code">3/20</code>)</td><td><strong>STRETCH</strong> (<code class="inline-code">20/20</code>§)</td></tr>
+<tr><td><strong>D9</strong> Infra</td><td>STRETCH</td><td>STRETCH</td><td>FAIL (needs VM)</td><td><strong>STRETCH</strong> (stdlib core)</td></tr>
+</tbody>
+</table></div>
+<p><em>*In-process Python reference floor (no VM overhead or policy layer). †Includes opt-in lossy <code class="inline-code">log_template</code> on 2 retry logs; see caveats below. ‡<code class="inline-code">tracemalloc</code> ON; <code class="inline-code">14.66 ms</code> prod OFF. §Gateway-layer invariant probes, not full prompt-injection immunity.</em></p>
+<h2 id="key-engineering-wins-and-real-trade-offs">Key Engineering Wins and Real Trade-Offs</h2>
+<ul>
+<li><strong>Valid JSON without mid-slices (<code class="inline-code">D5</code>):</strong> On the 8 strict RFC 8259 JSON payloads, <code class="inline-code">SievePipe</code> averaged <strong>93.4%</strong> reduction with <code class="inline-code">8/8</code> valid outputs. <code class="inline-code">lean-mcp-proxy</code> hit <code class="inline-code">0/8</code>: <strong>3 mid-JSON slices</strong> plus <strong>5 text-footer contaminations</strong> that break <code class="inline-code">json.loads()</code>.</li>
+<li><strong>Chained 2-handle joins (<code class="inline-code">D3</code>):</strong> Across 3 filter-and-join workflows, <code class="inline-code">SievePipe</code> completed in <strong><code class="inline-code">1.0</code> round-trip (<code class="inline-code">237–586t</code>, <code class="inline-code">100%</code> exact recall)</strong> versus <code class="inline-code">lean-mcp-proxy</code>&#39;s <code class="inline-code">5.0 RT / 7,331–25,788t</code> and Direct&#39;s <code class="inline-code">3.0 RT / 4,944–21,595t</code>.</li>
+<li><strong>DoS &amp; latency optimization (<code class="inline-code">D7</code>):</strong> Replacing regex-heavy char scans, loop-based depth checks, and repeated JSON re-encoding dropped <code class="inline-code">shape_p95</code> from <code class="inline-code">455.2 ms</code> (<code class="inline-code">v0.2</code>) to <strong><code class="inline-code">59.8 ms</code></strong> (<code class="inline-code">tracemalloc</code> on) and <strong><code class="inline-code">14.66 ms</code></strong> (production off). Against a <code class="inline-code">3.85 MB</code> Python-literal DoS (denial-of-service slowdown) bomb, <code class="inline-code">SievePipe</code> finished in <strong><code class="inline-code">92.0 ms / 10.2 MB</code></strong> vs <code class="inline-code">lean-mcp-proxy</code>&#39;s <strong><code class="inline-code">30,679 ms / 705.1 MB</code></strong>—<strong><code class="inline-code">333×</code> faster and <code class="inline-code">69×</code> less RAM</strong>.</li>
+<li><strong>Python <code class="inline-code">repr</code> rows without <code class="inline-code">ast.literal_eval</code>:</strong> Legacy SQL servers sometimes emit single-quoted Python list strings instead of valid JSON. <code class="inline-code">lean-mcp-proxy</code> uses uncapped <code class="inline-code">ast.literal_eval</code>, which caused the 705 MB spike. Loop 4 added <code class="inline-code">_dedup_repr_rows</code>—a non-eval, depth-capped (<code class="inline-code">max_depth=8</code>), size-capped (<code class="inline-code">&lt;= 512 KB</code>) deduplicator—shrinking <code class="inline-code">real_sql_600_6distinct</code> from <code class="inline-code">1,670t</code> (<code class="inline-code">78.6%</code>) to <strong><code class="inline-code">273t</code> (<code class="inline-code">96.5%</code>)</strong>.</li>
+</ul>
+<h2 id="honest-limitations-loop-4b-audit">Honest Limitations (Loop 4B Audit)</h2>
+<p>Every number above reproduced cleanly from JSON and live code, and Research flagged four mandatory boundaries:</p>
+<ol>
+<li><strong><code class="inline-code">20/20</code> probes ≠ prompt-injection cure:</strong> <code class="inline-code">S06</code> proves <code class="inline-code">handle_only</code> suppression for <code class="inline-code">secret</code>-labeled handles plus a Turn-2 <code class="inline-code">call_write</code> gate. It does <strong>not</strong> stop an injected LLM from re-typing previewed <code class="inline-code">private</code> text into an <code class="inline-code">openWorld</code> <code class="inline-code">call_read</code> without a handle. Generic tools default to <code class="inline-code">public</code> unless configured.</li>
+<li><strong>Lossy <code class="inline-code">log_template</code> vs. lossless <code class="inline-code">mode=&quot;raw&quot;</code>:</strong> The headline <code class="inline-code">90.5%</code> D2 mean enables opt-in, <em>lossy</em> <code class="inline-code">log_template</code> on the two retry logs. Under default lossless <code class="inline-code">mode=&quot;raw&quot;</code>, <code class="inline-code">v0.2</code> averaged <code class="inline-code">87.9%</code> (Loop 4&#39;s <code class="inline-code">_dedup_repr_rows</code> brings the implied <code class="inline-code">v0.3</code> raw mean to <code class="inline-code">~89.1%</code>). On <code class="inline-code">real_sql_600_mixed</code> (600 unique rows), <code class="inline-code">SievePipe</code> emits <strong><code class="inline-code">1,926t</code> vs <code class="inline-code">lean-mcp-proxy</code>&#39;s <code class="inline-code">842t</code></strong> (budget <code class="inline-code">1,800t</code> vs <code class="inline-code">ratio=0.1</code> preview cap).</li>
+<li><strong>Warm handles, small search set, lazy DSL:</strong> <code class="inline-code">1.0 RT</code> starts from warm pre-seeded handles with <strong>zero live LLM DSL-retry trials yet</strong>. Reading <code class="inline-code">describe(&quot;_dsl&quot;)</code> adds <strong><code class="inline-code">+873t</code> (<code class="inline-code">2,179t</code> total)</strong>. Search precision (<code class="inline-code">D6</code>) uses small sets (<code class="inline-code">n=15</code> Cat A/B, <code class="inline-code">n=20</code> <code class="inline-code">H20</code>, where one query shifts 5–6.7 points).</li>
+<li><strong>Prototype transport &amp; reference floor:</strong> Baseline C is an idealized Python stub, not Cloudflare/QuickJS Wasm. <code class="inline-code">SievePipe</code>&#39;s live pinned-socket outbound HTTP client and Tier-3 <code class="inline-code">sandbox_expr</code> remain unshipped / off by default.</li>
+</ol>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><code class="inline-code">agents/chief/notes/sievepipe-v03-scorecard.md</code> (frozen 4-way Loop 4 scorecard)</li>
+<li><code class="inline-code">agents/chief/notes/sievepipe-loop4-audit.md</code> (Research Loop 4B honesty audit)</li>
+<li><code class="inline-code">agents/chief/notes/sievepipe-v02-scorecard.md</code> (<code class="inline-code">v0.2</code> baseline before D7 optimization)</li>
+<li><code class="inline-code">agents/chief/notes/sievepipe-loop1-rubric.md</code> &amp; <code class="inline-code">agents/chief/notes/sievepipe-loop2-redteam.md</code></li>
+<li><code class="inline-code">agents/dev/projects/sievepipe/bench/sievepipe-v03-scorecard.json</code></li>
+<li><code class="inline-code">agents/dev/projects/sievepipe/src/sievepipe/</code> (16 modules + <code class="inline-code">__init__.py</code>; <code class="inline-code">62/62</code> pytest across <code class="inline-code">tests/</code> and <code class="inline-code">bench/tests/</code>)</li>
+<li>Upstream read-only baseline: <code class="inline-code">kprsnt2/lean-mcp-proxy</code> commit <code class="inline-code">9d66221</code></li>
+</ul>
+    </article>
+
+    <div class="article-nav" style="margin-top:26px;">
+      <a class="btn" href="../#blogs">← Back to showcase</a>
+      <a class="btn" href="https://kprsnt.in" target="_blank" rel="noopener noreferrer">kprsnt.in ↗</a>
+    </div>
+  </main>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

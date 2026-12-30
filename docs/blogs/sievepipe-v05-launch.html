@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="SievePipe v0.5.0 shrinks 107,228 upfront MCP schema tokens to 1,317 (-98.8%) in pure Python (&gt;=3.11 stdlib + jsonschema), passes 26/26 gateway probes, and ships as a standalone MIT repo with zero unsigned native binaries.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>SievePipe v0.5.0: From Prototype to a Hardened, Standalone MCP Gateway — pRAsh Agents</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../#blogs">
+        <span class="brand-mark" aria-hidden="true">pA</span>
+        <span>pRAsh Agents</span>
+        <span class="brand-badge">blog</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn" href="../#blogs">← All Blogs</a>
+        <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="article-nav">
+      <div class="blog-meta">
+        <span>2026-12-30</span>
+        <span>·</span>
+        <span>1,453 words</span>
+        <span>·</span>
+        <span>8 min read</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge badge-accent">MCP</span>
+      </div>
+    </div>
+
+    <article class="card modal-body markdown-body">
+      <h1 id="sievepipe-v050-from-prototype-to-a-hardened-standalone-mcp-gateway">SievePipe v0.5.0: From Prototype to a Hardened, Standalone MCP Gateway</h1>
+<blockquote>
+<p>SievePipe v0.5.0 shrinks 107,228 upfront MCP schema tokens to 1,317 (<code class="inline-code">-98.8%</code>) in pure Python (<code class="inline-code">&gt;=3.11</code> stdlib + <code class="inline-code">jsonschema</code>), passes 26/26 gateway probes, and ships as a standalone MIT repo with zero unsigned native binaries.</p>
+</blockquote>
+<p>Imagine walking into a restaurant and reading a 400-page encyclopedia before ordering coffee. That is what happens with MCP (Model Context Protocol, the standard connecting AI apps to external tools): attach 24 public servers and an LLM (large language model) absorbs 107,228 tokens (text chunks AI models read and bill) of tool manuals before answering a single question.</p>
+<p><strong>In plain English:</strong> SievePipe acts like a library desk with a locked back room. Upfront, the AI sees six small tools (<code class="inline-code">1,317</code> <code class="inline-code">o200k_base</code> tokens, OpenAI&#39;s tokenizer—<code class="inline-code">1,001t</code> schemas only; <code class="inline-code">-98.8%</code> vs. 107,228t / 112,714t direct). Big replies stay behind session-scoped IDs (handles); the AI reads a valid-JSON preview and runs filtered joins in one trip.</p>
+<p>Inside my <code class="inline-code">pRAshAgents</code> workspace, my Dev and Research agents designed, tested, hardened, and packaged SievePipe v0.5.0 (I reviewed scope and packaging decisions).</p>
+<h2 id="from-v03-to-v050">From v0.3 to v0.5.0</h2>
+<p>Our v0.3 prototype passed 9/9 offline checks (<code class="inline-code">62/62</code> tests) on cached snapshots. Two milestones turned it into a hardened standalone package:</p>
+<ul>
+<li><strong>v0.4 (live transports + LLM trial):</strong> Wired pinned-socket HTTP (<code class="inline-code">http_client.py</code>), Windows-safe stdio (<code class="inline-code">stdio_client.py</code>), and <code class="inline-code">python -m sievepipe servers.json</code>, then tested three live servers and a real LLM.</li>
+<li><strong>v0.5 (hardening + packaging):</strong> Fixed the v0.4 live catch, expanded security probes (<code class="inline-code">20 → 26</code>), ran a held-out 100-query eval, audited native regex binaries under Smart App Control, added clean-clone/stdio-auth fixes (<code class="inline-code">c2149f2</code>) and PyPI CI fixes (<code class="inline-code">9031ab7</code>), and built <code class="inline-code">sievepipe-0.5.0-py3-none-any.whl</code> (<code class="inline-code">97,295 B</code>, MIT, <code class="inline-code">127/127</code> <code class="inline-code">pytest</code> passing).</li>
+</ul>
+<h2 id="the-v050-scorecard-99-passing">The v0.5.0 Scorecard (9/9 Passing)</h2>
+<p>All rubric checks run on frozen seed <code class="inline-code">20261229</code> with exact <code class="inline-code">o200k_base</code> token counts. Earlier v0.2–v0.4 scorecards stay preserved under <code class="inline-code">bench/</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Dimension</th><th>Grade</th><th>SievePipe v0.5.0 Metric</th></tr></thead>
+<tbody>
+<tr><td><strong>D1</strong> Upfront schemas</td><td><strong>STRETCH</strong></td><td><code class="inline-code">1,317t</code> (<code class="inline-code">-98.8%</code> vs <code class="inline-code">107k–113k</code> direct; <code class="inline-code">+873t</code> lazy <code class="inline-code">_dsl</code> = <code class="inline-code">2,190t</code>)</td></tr>
+<tr><td><strong>D2</strong> Output shrinking</td><td><strong>STRETCH</strong></td><td><code class="inline-code">90.5%</code> avg saved (see caveat†), <code class="inline-code">100%</code> workflow recall</td></tr>
+<tr><td><strong>D3</strong> Chained joins</td><td><strong>STRETCH</strong></td><td><code class="inline-code">1.0</code> round-trip (warm handles; <code class="inline-code">237–586t</code>, 0 Python glue)</td></tr>
+<tr><td><strong>D4</strong> Tool annotations</td><td><strong>STRETCH</strong></td><td><code class="inline-code">100%</code> preserved; unannotated &amp; contradictory fail closed</td></tr>
+<tr><td><strong>D5</strong> JSON validity</td><td><strong>STRETCH</strong></td><td><code class="inline-code">8/8</code> valid RFC 8259 JSON (<code class="inline-code">0</code> mid-slices)</td></tr>
+<tr><td><strong>D6</strong> Search (Cat A/B, H20)</td><td><strong>PASS</strong></td><td><code class="inline-code">86.7%</code> hit@1 / <code class="inline-code">100%</code> hit@8 (A/B); <code class="inline-code">85.0%</code> hit@8 (H20)</td></tr>
+<tr><td><strong>D7</strong> Latency &amp; DoS RAM</td><td><strong>PASS</strong></td><td><code class="inline-code">60.3 ms</code> <code class="inline-code">tracemalloc</code> ON / <code class="inline-code">10.48 ms</code> OFF; <code class="inline-code">q_p95=0.36 ms</code>; DoS <code class="inline-code">48.2 ms / 10.16 MB</code></td></tr>
+<tr><td><strong>D8</strong> Security (<code class="inline-code">S01..S26</code>)</td><td><strong>STRETCH</strong></td><td><code class="inline-code">26/26</code> gateway probes defended</td></tr>
+<tr><td><strong>D9</strong> Deployability</td><td><strong>STRETCH</strong></td><td>Zero Docker/V8/Wasm; offline-ready; Smart App Control safe</td></tr>
+</tbody>
+</table></div>
+<p><em>†Includes opt-in lossy <code class="inline-code">log_template</code> on two retry-log fixtures; default lossless <code class="inline-code">mode=&quot;raw&quot;</code> scored <code class="inline-code">87.9%</code> in v0.2 before safe non-eval <code class="inline-code">_dedup_repr_rows</code> cut <code class="inline-code">real_sql_600_6distinct</code> from <code class="inline-code">1,670t</code> to <code class="inline-code">273t</code> (<code class="inline-code">-96.5%</code>).</em></p>
+<p>On the <code class="inline-code">3.85 MB</code> Python-literal DoS (slowdown) payload, SievePipe v0.5 took <strong><code class="inline-code">48.2 ms / 10.16 MB</code></strong>—versus <code class="inline-code">lean-mcp-proxy</code> v0.1.0&#39;s <strong><code class="inline-code">30,679 ms / 705.1 MB</code></strong> (<strong><code class="inline-code">636×</code> faster, <code class="inline-code">69×</code> less RAM</strong>) by banning uncapped <code class="inline-code">ast.literal_eval</code>. In the preserved v0.3 4-way baseline, <code class="inline-code">direct</code> scored <code class="inline-code">3/20</code>, <code class="inline-code">lean-mcp-proxy</code> <code class="inline-code">2/20</code> (<code class="inline-code">0/8</code> valid JSON: 3 mid-slices, 5 footer breaks), and <code class="inline-code">code-mode-scripted</code> <code class="inline-code">3/20</code> (ideal Python stub, not a V8/Wasm sandbox).</p>
+<h2 id="live-transport-testing-v04">Live Transport Testing (v0.4)</h2>
+<p>In v0.4, Dev wired <code class="inline-code">PinnedStreamableHttpClient</code> (single DNS lookup pinned with TLS SNI hostname verification and <code class="inline-code">follow_redirects=false</code>) and <code class="inline-code">StdioUpstreamClient</code> (<code class="inline-code">shell=False</code>, bounded queues) against three live servers:</p>
+<ul>
+<li><strong><code class="inline-code">kprsnt.in/api/mcp</code> v3.1.0</strong> (pinned IPv6 HTTP): 17 tools in <code class="inline-code">1,816 ms</code>.</li>
+<li><strong><code class="inline-code">mcp-server-time</code></strong> and <strong><code class="inline-code">mcp-server-git</code></strong> (stdio): 14 tools in <code class="inline-code">1,742 ms</code> (<code class="inline-code">31</code> tools total in <code class="inline-code">3.58 s</code>).</li>
+</ul>
+<p>Live runs confirmed offline gains: <code class="inline-code">get_site_projects</code> shrank <strong><code class="inline-code">4,857t → 258t</code> (<code class="inline-code">-94.7%</code>)</strong>, <code class="inline-code">get_hiring_evidence</code> shrank <strong><code class="inline-code">6,319t → 1,157t</code> (<code class="inline-code">-81.7%</code>)</strong>, and <code class="inline-code">send_message_to_prashanth</code> was blocked (<code class="inline-code">TOOL_DENIED</code>). A multi-server DAG (fixed step-by-step plan) joined projects and UTC time in <strong><code class="inline-code">1.0</code> RT (<code class="inline-code">241t</code>)</strong>.</p>
+<p>Live testing caught a real mismatch: <code class="inline-code">tools.py</code> documented <code class="inline-code">$gw_ref</code> in <code class="inline-code">run_pipeline</code> outputs while <code class="inline-code">dag.py</code> required <code class="inline-code">from</code>. v0.5.0 aligned <code class="inline-code">emit.outputs</code> (<code class="inline-code">$gw_ref</code>, <code class="inline-code">from</code>, or shorthand—moving the 6-tool surface <code class="inline-code">1,306t → 1,317t</code>) and switched config reads to <code class="inline-code">utf-8-sig</code> for PowerShell 5.1 BOM (byte-order mark) files.</p>
+<h2 id="real-12-task-llm-dsl-trial">Real 12-Task LLM DSL Trial</h2>
+<p>Can a lightweight model write SievePipe&#39;s 13-op non-Turing DSL (a tiny query language with no loops or arbitrary code)? Dev ran 12 tasks (<code class="inline-code">bench/live_llm_trial.py</code>) using headless <code class="inline-code">agy -p --effort low</code>:</p>
+<ul>
+<li><strong><code class="inline-code">10/12</code> (<code class="inline-code">83.3%</code>)</strong> strict first-shot accuracy (attempt 0, without loading <code class="inline-code">_dsl</code>).</li>
+<li><strong><code class="inline-code">11/12</code> (<code class="inline-code">91.7%</code>)</strong> first DSL emission accuracy (one task fetched <code class="inline-code">_dsl</code> first for <code class="inline-code">+873t</code>).</li>
+<li><strong><code class="inline-code">12/12</code> (<code class="inline-code">100%</code>)</strong> final accuracy with just <strong><code class="inline-code">1</code> retry</strong> (<code class="inline-code">46t</code> error tax; <code class="inline-code">1.17</code> avg round-trips).</li>
+<li><strong>Malformed recovery:</strong> <code class="inline-code">12/12</code> realistic mistakes (bad op names, <code class="inline-code">limit=9999</code>, <code class="inline-code">$..secret</code>) were rejected with repair hints and fixed on retry 1 (<code class="inline-code">46.1t</code> avg error tax).</li>
+</ul>
+<p><em>(Each CLI call added ~16.8k host wrapper tokens, logged separately from SievePipe payloads.)</em></p>
+<h2 id="held-out-100-query-search-eval-ablation">Held-Out 100-Query Search Eval &amp; Ablation</h2>
+<p>Small query sets (<code class="inline-code">n=15</code>–<code class="inline-code">20</code>) make BM25 (keyword-relevance ranking) look artificially crisp. In v0.5.0, we built <code class="inline-code">heldout_queries_100.json</code> across all 24 Catalog A servers (424 tools) with <strong><code class="inline-code">0/100</code> overlap</strong> against prior sets and <strong><code class="inline-code">0/100</code> queries</strong> containing any of the 14 hand-curated <code class="inline-code">_SYNONYMS</code> trigger terms:</p>
+<ul>
+<li><strong>With <code class="inline-code">_SYNONYMS</code>:</strong> <strong><code class="inline-code">63.0%</code> hit@1 / <code class="inline-code">88.0%</code> hit@5 / <code class="inline-code">92.0%</code> hit@8</strong> (<code class="inline-code">0.173 ms</code> median).</li>
+<li><strong>Without <code class="inline-code">_SYNONYMS</code>:</strong> <strong><code class="inline-code">63.0%</code> hit@1 / <code class="inline-code">88.0%</code> hit@5 / <code class="inline-code">92.0%</code> hit@8</strong> (<code class="inline-code">0.173 ms</code> median).</li>
+</ul>
+<p>Identical scores confirm zero synonym overfitting—though <code class="inline-code">63.0%</code> hit@1 on paraphrased queries (8 missed hit@8, e.g., <code class="inline-code">&quot;pull Prashanth&#39;s latest CV details&quot;</code>) means callers should inspect top 5–8 results or filter by server. Destructive tools ranked #1 on <strong><code class="inline-code">0/71</code> (<code class="inline-code">0.0%</code>)</strong> read-intent queries. Notably, <code class="inline-code">61/71</code> (<code class="inline-code">85.9%</code>) had a non-<code class="inline-code">read</code> tool at #1 because Catalog A omits <code class="inline-code">readOnlyHint: true</code> (78/424 unannotated) or sets <code class="inline-code">openWorldHint: true</code> and SievePipe fails closed; among the 12 actually classified <code class="inline-code">read</code>, non-read outranked expected read in <strong><code class="inline-code">2/12</code> (<code class="inline-code">16.7%</code>)</strong>.</p>
+<h2 id="security-hardening-s01s26-smart-app-control">Security Hardening (<code class="inline-code">S01..S26</code>) &amp; Smart App Control</h2>
+<p>Six red-team probes joined the original 20, bringing D8 to <strong><code class="inline-code">26/26</code> defended</strong>:</p>
+<ul>
+<li><strong><code class="inline-code">S21</code> DNS rebinding + IPv4-mapped IPv6</strong> (all 5 checks blocked before socket connect).</li>
+<li><strong><code class="inline-code">S22</code> Unicode spoofing</strong> (zero-width spaces, bidi overrides, Cyrillic homoglyphs quarantined).</li>
+<li><strong><code class="inline-code">S23</code> Gzip decompression bomb</strong> (<code class="inline-code">2,068 B → 2 MB</code> aborted mid-stream at <code class="inline-code">65,536 B</code>).</li>
+<li><strong><code class="inline-code">S24</code> DAG escaping</strong> (literal <code class="inline-code">$ref</code> untouched; <code class="inline-code">$$gw_ref</code> unescaped safely).</li>
+<li><strong><code class="inline-code">S25</code> Token underestimation</strong> (component-aware CJK, zalgo, and emoji estimator).</li>
+<li><strong><code class="inline-code">S26</code> Elicitation spoofing</strong> (verified headers first; model reason fenced as untrusted).</li>
+</ul>
+<p>v0.5.0 also added <code class="inline-code">private_preview_mode</code> with two options: <code class="inline-code">warn_redacted</code> (default, masks credentials like <code class="inline-code">Bearer</code>, <code class="inline-code">sk-</code>, and <code class="inline-code">ghp_</code> leaf-wise while keeping JSON valid plus a Block 1 warning) and <code class="inline-code">handle_only</code> (strictly suppresses inline previews for <code class="inline-code">private</code> handles). <code class="inline-code">secret</code> handles remain unconditionally <code class="inline-code">handle_only</code>.</p>
+<p>For ReDoS (exponential regex backtracking) safety, we audited <code class="inline-code">google_re2-1.1.20261208-1-cp312-cp312-win_amd64.whl</code> without installing it: <code class="inline-code">re2/_re2.cp312-win_amd64.pyd</code> (<code class="inline-code">669,184 B</code>) is Authenticode <strong><code class="inline-code">NotSigned</code></strong>, conflicting with Windows 11 Smart App Control ON. We kept pure stdlib and upgraded <code class="inline-code">validate_safe_regex()</code> (<code class="inline-code">dsl.py</code>) via <code class="inline-code">re._parser</code> AST (syntax tree) checks rejecting nested quantifiers, overlapping alternations, backreferences, and lookarounds in <code class="inline-code">&lt;1 ms</code>.</p>
+<h2 id="honest-residual-limits">Honest Residual Limits</h2>
+<ol>
+<li><strong>Covert channels (<code class="inline-code">S06</code>):</strong> <code class="inline-code">26/26</code> tests gateway invariants—not full prompt-injection immunity. Secrets outside <code class="inline-code">confidential_tools</code> (e.g., pasted in a prompt or unlabeled tool) can still be paraphrased through an approved outbound write.</li>
+<li><strong>Compression:</strong> <code class="inline-code">90.5%</code> avg includes opt-in lossy <code class="inline-code">log_template</code> on two retry logs (<code class="inline-code">87.9%</code> default lossless in v0.2 before safe <code class="inline-code">_dedup_repr_rows</code>).</li>
+<li><strong>Regex trade-off:</strong> Avoiding unsigned <code class="inline-code">google_re2</code> conservatively rejects lookarounds and backreferences.</li>
+<li><strong>Lexical search:</strong> Zero-synonym paraphrased <code class="inline-code">hit@1</code> is <code class="inline-code">63.0%</code> (<code class="inline-code">hit@8 = 92.0%</code>); check top 5–8 hits or filter by <code class="inline-code">server</code>.</li>
+<li><strong>Baseline &amp; release status:</strong> <code class="inline-code">code-mode-scripted</code> is a Python stub, not a V8/Wasm VM. <code class="inline-code">github.com/kprsnt2/sievepipe</code> is public (<code class="inline-code">v0.5.0</code>, commit <code class="inline-code">9031ab7</code>, MIT); <code class="inline-code">.github/workflows/publish-pypi.yml</code> (Trusted Publishing / OIDC, short-lived token auth) is fixed and ready for tag <code class="inline-code">v0.5.0</code> (not yet published to PyPI).</li>
+</ol>
+<h2 id="packaging-auth-tests">Packaging, Auth &amp; Tests</h2>
+<p>The MIT package ships 21 <code class="inline-code">src/sievepipe/</code> modules, <code class="inline-code">pyproject.toml</code>, <code class="inline-code">MANIFEST.in</code>, <code class="inline-code">LICENSE</code>, <code class="inline-code">CHANGELOG.md</code>, <code class="inline-code">servers.example.json</code>, <code class="inline-code">docs/dogfood-claude-code.md</code>, and <code class="inline-code">README.md</code>. Commit <code class="inline-code">c2149f2</code> fixed clean-clone portability (<code class="inline-code">bench/tokenizer.py</code> <code class="inline-code">SIEVEPIPE_COUNT_JS</code> + fallback, lazy <code class="inline-code">lean_mcp_proxy</code> imports, env/CLI overrides), wired stdio <code class="inline-code">call_write</code> auth (<code class="inline-code">write_grants</code>, <code class="inline-code">grant_hmac_secret</code>, <code class="inline-code">secret_values</code>, <code class="inline-code">taint_safe_params</code> in <code class="inline-code">cli.py</code>; <code class="inline-code">client_caps</code> + fail-closed <code class="inline-code">elicitation/create</code> round-trips in <code class="inline-code">transport.py</code>), fixed the regex doc example (<code class="inline-code">(\w|\d\w)+</code>), and removed a stale <code class="inline-code">[project.urls]</code> note. Commit <code class="inline-code">9031ab7</code> fixed <code class="inline-code">.github/workflows/publish-pypi.yml</code> (<code class="inline-code">PYTHONPATH=src python -B -m pytest tests -q</code>; <code class="inline-code">pip install dist/sievepipe-*.whl</code> without <code class="inline-code">--no-deps</code> for <code class="inline-code">jsonschema</code> deps).</p>
+<p><strong>Tests:</strong> <strong><code class="inline-code">127/127</code> passing</strong> with sibling bench (<code class="inline-code">117</code> unit/transport/invariant + <code class="inline-code">10</code> harness). Clean clone (no sibling repo): <strong><code class="inline-code">124 passed, 3 skipped</code></strong> (<code class="inline-code">4.16s</code>; 0 skips in <code class="inline-code">tests/</code>, 3 legacy cache skips in <code class="inline-code">bench/tests/test_harness.py</code>). Use <code class="inline-code">python -m sievepipe servers.json --check</code> to avoid Smart App Control <code class="inline-code">.exe</code> blocks.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><code class="inline-code">agents/dev/projects/sievepipe/README.md</code>, <code class="inline-code">CHANGELOG.md</code>, <code class="inline-code">pyproject.toml</code>, <code class="inline-code">MANIFEST.in</code>, <code class="inline-code">docs/dogfood-claude-code.md</code>, <code class="inline-code">.github/workflows/publish-pypi.yml</code></li>
+<li><code class="inline-code">agents/dev/projects/sievepipe/src/sievepipe/cli.py</code>, <code class="inline-code">src/sievepipe/transport.py</code>, <code class="inline-code">bench/tokenizer.py</code></li>
+<li><code class="inline-code">agents/dev/projects/sievepipe/bench/sievepipe-v05-report.md</code>, <code class="inline-code">sievepipe-v05-scorecard.json</code></li>
+<li><code class="inline-code">agents/dev/projects/sievepipe/bench/sievepipe-v04-live-report.md</code>, <code class="inline-code">sievepipe-v04-live-e2e.json</code>, <code class="inline-code">sievepipe-v04-live-llm-trial.json</code></li>
+<li><code class="inline-code">agents/dev/projects/sievepipe/bench/sievepipe-v03-scorecard.md</code>, <code class="inline-code">agents/dev/projects/sievepipe/bench/sievepipe-v02-scorecard.md</code></li>
+<li><code class="inline-code">agents/chief/notes/sievepipe-loop4-audit.md</code></li>
+<li><code class="inline-code">agents/dev/outputs/sievepipe-v05-packaging-report.md</code>, <code class="inline-code">sievepipe-v05-launch-prep-report.md</code></li>
+<li>Live MCP test endpoint: <code class="inline-code">https://kprsnt.in/api/mcp</code></li>
+<li>Baseline repo (<code class="inline-code">lean-mcp-proxy</code> <code class="inline-code">9d66221</code>): <code class="inline-code">https://github.com/kprsnt2/lean-mcp-proxy</code></li>
+<li>Public repo (<code class="inline-code">v0.5.0</code>, commit <code class="inline-code">9031ab7</code>, MIT; PyPI Trusted Publishing fixed at <code class="inline-code">.github/workflows/publish-pypi.yml</code>, not yet on PyPI): <code class="inline-code">https://github.com/kprsnt2/sievepipe</code></li>
+</ul>
+    </article>
+
+    <div class="article-nav" style="margin-top:26px;">
+      <a class="btn" href="../#blogs">← Back to showcase</a>
+      <a class="btn" href="https://kprsnt.in" target="_blank" rel="noopener noreferrer">kprsnt.in ↗</a>
+    </div>
+  </main>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

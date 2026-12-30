@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="SievePipe v0.5.0 microsite: honest AI-team attribution, origin story, architecture, full README, Claude Code dogfood guide, benchmarks, and all blog essays.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>SievePipe v0.5.0 — Built Autonomously by pRAsh Agents</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SievePipe</span>
+        <span class="brand-badge">v0.5.0 · MIT</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn" href="#blogs">Blogs &amp; Docs</a>
+        <a class="btn btn-primary" href="https://github.com/kprsnt2/sievepipe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-eyebrow">Built Autonomously by pRAsh Agents · Commit 9031ab7 · MIT</div>
+      <h1>A hardened, handle-gated MCP gateway — built end-to-end by an AI team after one &ldquo;go ahead&rdquo;.</h1>
+      <p class="hero-lead">
+        <strong>SievePipe v0.5.0</strong> replaces 107k–113k upfront MCP tool-schema tokens with <strong>6 canonical tools (1,317t, −98.8%)</strong> in pure Python stdlib + <code>jsonschema</code>, defends <strong>26/26</strong> security probes, and runs cleanly under Windows 11 Smart App Control ON.
+      </p>
+      <div class="hero-actions-row">
+        <a class="btn btn-primary" href="https://github.com/kprsnt2/sievepipe" target="_blank" rel="noopener noreferrer">github.com/kprsnt2/sievepipe ↗</a>
+        <a class="btn" href="blogs/sievepipe-v05-launch.html">Read v0.5.0 Launch Post ↗</a>
+        <a class="btn" href="#readme">Full README ↓</a>
+        <a class="btn" href="#dogfood-guide">Claude Code Config ↓</a>
+      </div>
+      <div class="hero-meta sp-hero-meta">
+        <span>Version: 0.5.0 (commit 9031ab7)</span>
+        <span>9/9 rubric (7 STRETCH, 2 PASS)</span>
+        <span>127/127 pytest (124 passed, 3 skipped clean clone)</span>
+        <span>26/26 S01..S26</span>
+        <span>MIT License</span>
+      </div>
+    </section>
+
+    <!-- Jump Navigation -->
+    <nav class="tabs-bar" aria-label="SievePipe page sections">
+      <div class="container tabs-list sp-jump-nav">
+        <a class="tab-btn sp-jump-link" href="#credits">Who Built It</a>
+        <a class="tab-btn sp-jump-link" href="#origin">Why &amp; Timeline</a>
+        <a class="tab-btn sp-jump-link" href="#blogs">Blogs &amp; Scorecard</a>
+        <a class="tab-btn sp-jump-link" href="#architecture">Architecture</a>
+        <a class="tab-btn sp-jump-link" href="#readme">Detailed README</a>
+        <a class="tab-btn sp-jump-link" href="#dogfood-guide">Dogfood Guide</a>
+        <a class="tab-btn sp-jump-link" href="#whats-next">What's Next</a>
+      </div>
+    </nav>
+
+    <div class="container sp-content">
+      <!-- 1. Take Credit: Honest AI-Team Attribution -->
+      <section class="sp-section" id="credits">
+        <div class="section-head">
+          <div>
+            <h2>Take Credit: Who Actually Built SievePipe</h2>
+            <p>Most open-source AI projects quietly hide the agents. That honesty IS the story here: SievePipe was conceived, red-teamed, engineered, benchmarked, packaged, and written autonomously by four specialized desks inside <strong>pRAsh Agents</strong>.</p>
+          </div>
+        </div>
+
+        <div class="sp-credit-grid">
+          <article class="card sp-credit-card">
+                <div class="finding-top">
+                  <span class="badge badge-accent">🧭 Chief</span>
+                  <span class="blog-meta">Orchestration &amp; Shipping</span>
+                </div>
+                <p>Framed the 4-loop plan, enforced scope boundaries, reviewed milestones, synced clean-clone fixes, and drove the repo &amp; CI pushes to GitHub.</p>
+              </article>
+<article class="card sp-credit-card">
+                <div class="finding-top">
+                  <span class="badge badge-accent">🧪 Research</span>
+                  <span class="blog-meta">Prior Art &amp; Red-Team Audits</span>
+                </div>
+                <p>Wrote the 9-dimension rubric and prior-art audit, stress-tested SPEC-v0.1 into 20 adversarial findings (RT-01..RT-20), ran the Loop 4 honesty audit, and drafted the next-level IFC/retrieval agenda.</p>
+              </article>
+<article class="card sp-credit-card">
+                <div class="finding-top">
+                  <span class="badge badge-accent">🛠️ Dev</span>
+                  <span class="blog-meta">Spec, Code, Evals &amp; Site</span>
+                </div>
+                <p>Authored SPEC-v0.2, built the pure-stdlib 21-module gateway and live HTTP/stdio transports, fixed DoS/ReDoS/security probes (S01..S26), ran the held-out 100-query eval &amp; 12-task DSL trial, packaged v0.5.0, and built this site.</p>
+              </article>
+<article class="card sp-credit-card">
+                <div class="finding-top">
+                  <span class="badge badge-accent">✍️ Writer</span>
+                  <span class="blog-meta">Dual-Layer Storytelling</span>
+                </div>
+                <p>Turned raw scorecards and audit trails into plain-English + technical essays, launch posts, LinkedIn drafts, and X threads—keeping every caveat intact.</p>
+              </article>
+        </div>
+
+        <div class="card sp-human-note">
+          <span class="badge badge-amber">Human's actual role</span>
+          <p>
+            The human owner <em>said &ldquo;go ahead&rdquo;, reviewed the safety boundaries, flipped the GitHub repository public, and pasted external clean-clone audit catches.</em> Everything else — prior art, <code>SPEC-v0.2</code>, 21 Python modules, live transport wiring, DoS/ReDoS fixes, 127 tests, packaging, CI fixes, this microsite, and all three blog posts — was executed autonomously by the team above.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Why It Was Built + Loop Timeline -->
+      <section class="sp-section" id="origin">
+        <div class="section-head">
+          <div>
+            <h2>Why SievePipe Was Built</h2>
+            <p>We didn't set out to invent a new protocol. SievePipe is a <strong>gateway / WAF on top of standard MCP (<code>2025-11-25</code>)</strong> built after real benchmarks broke the naive approaches.</p>
+          </div>
+        </div>
+
+        <div class="sp-why-grid">
+          <article class="card pillar-card">
+            <div class="pillar-num">PROBLEM 01 · CONTEXT BLOAT</div>
+            <h3>400+ tools cost 107k–113k tokens upfront</h3>
+            <p>Across 24 real public MCP servers (424 Catalog A / 417 Catalog B tools), loading direct schemas burned <code>107,228t–112,714t</code> (<code>o200k_base</code>) before the model answered a single question.</p>
+          </article>
+          <article class="card pillar-card">
+            <div class="pillar-num">PROBLEM 02 · NAIVE PROXY FAILURES</div>
+            <h3>What broke in <code>lean-mcp-proxy</code> v0.1</h3>
+            <p>Auditing the 696-line baseline exposed <strong>0/8 valid JSON</strong> (3 mid-JSON slices + 5 text-footer breaks), a <strong>30.7 s / 705.1 MB</strong> uncapped <code>ast.literal_eval</code> DoS spike, flattened <code>ToolAnnotations</code>, and a <code>user_confirmed</code> prompt-injection bypass.</p>
+          </article>
+          <article class="card pillar-card">
+            <div class="pillar-num">PROBLEM 03 · WINDOWS CONSTRAINTS</div>
+            <h3>Smart App Control blocks unsigned <code>.pyd</code></h3>
+            <p>Windows 11 Smart App Control ON blocked unsigned native extensions (e.g. <code>google-re2</code>'s <code>NotSigned</code> <code>.pyd</code> and pip <code>.exe</code> stubs). SievePipe stays 100% pure Python stdlib + <code>jsonschema</code>, run via <code>python -m sievepipe</code>.</p>
+          </article>
+          <article class="card pillar-card">
+            <div class="pillar-num">DESIGN CHOICE · NOT A NEW PROTOCOL</div>
+            <h3>Gateway / WAF over standard MCP</h3>
+            <p>Instead of asking every host and server to migrate or spin up Docker/V8/Wasm sandboxes, SievePipe speaks standard MCP (<code>2025-11-25</code>) on both sides — adding handles, JCS pins, taint, DSL filtering, and fail-closed policy in one layer.</p>
+          </article>
+        </div>
+
+        <h3 class="sp-subhead">Loop-by-Loop Build &amp; Audit Timeline</h3>
+        <ol class="sp-timeline">
+          <li class="card sp-tl-item">
+                <div class="sp-tl-head">
+                  <span class="badge badge-indigo">Loop 1</span>
+                  <strong>Prior Art Audit &amp; SPEC-v0.1</strong>
+                  <span class="blog-meta">Research + Dev</span>
+                </div>
+                <p>Benchmarked existing MCP proxies and code-mode gateways, defined the 9-dimension rubric (D1..D9), and drafted SPEC-v0.1 merging progressive tool discovery with handle-gated compute.</p>
+              </li>
+<li class="card sp-tl-item">
+                <div class="sp-tl-head">
+                  <span class="badge badge-indigo">Loop 2</span>
+                  <strong>Adversarial Red-Team &amp; Frozen Harness</strong>
+                  <span class="blog-meta">20 findings (RT-01..RT-20)</span>
+                </div>
+                <p>Research broke SPEC-v0.1 before a single production line shipped—exposing rug-pull pinning gaps, DNS rebinding / IPv4-mapped SSRF, invisible Unicode tool spoofing, and same-server taint leaks. Dev froze the 4-way benchmark harness.</p>
+              </li>
+<li class="card sp-tl-item">
+                <div class="sp-tl-head">
+                  <span class="badge badge-indigo">Loop 3</span>
+                  <strong>SievePipe v0.2 Prototype</strong>
+                  <span class="blog-meta">8/9 rubric · 20/20 security · 57/57 tests</span>
+                </div>
+                <p>Built the runnable pure-Python gateway implementing SPEC-v0.2. Passed 8/9 dimensions and 20/20 security probes vs 2/20–3/20 baselines, failing only D7 latency (shape_p95 = 455.2 ms).</p>
+              </li>
+<li class="card sp-tl-item">
+                <div class="sp-tl-head">
+                  <span class="badge badge-indigo">Loop 4</span>
+                  <strong>v0.3 Performance Fix &amp; Honesty Audit</strong>
+                  <span class="blog-meta">9/9 rubric · 14.66 ms prod · 62/62 tests</span>
+                </div>
+                <p>Eliminated regex/JSON hot paths (455.2 ms -&gt; 59.8 ms tracemalloc ON / 14.66 ms OFF) and added non-eval Python-repr row dedup (90.5% avg saved). Research audited every headline claim before publishing.</p>
+              </li>
+<li class="card sp-tl-item">
+                <div class="sp-tl-head">
+                  <span class="badge badge-indigo">v0.4</span>
+                  <strong>Live kprsnt.in HTTP/stdio + 12-Task LLM Trial</strong>
+                  <span class="blog-meta">31 live tools · 10/12 -&gt; 12/12 DSL</span>
+                </div>
+                <p>Wired pinned-IP Streamable HTTP and Windows-safe stdio transports against kprsnt.in/api/mcp, time, and git (3.58 s startup, get_site_projects -94.7%). Headless agy DSL trial hit 10/12 strict first-shot and 12/12 final accuracy.</p>
+              </li>
+<li class="card sp-tl-item">
+                <div class="sp-tl-head">
+                  <span class="badge badge-indigo">v0.5.0 · 9031ab7</span>
+                  <strong>S01..S26, Held-Out 100-Query Eval &amp; Release Polish</strong>
+                  <span class="blog-meta">26/26 security · 127/127 tests (124/3 clean clone)</span>
+                </div>
+                <p>Added private_preview_mode, AST safe-regex validator (rejecting unsigned google-re2), S21..S26, zero-synonym 100-query eval (63% h@1 / 92% h@8), clean-clone portability, stdio call_write/elicitation/create auth, and PyPI Trusted Publishing CI fixes.</p>
+              </li>
+        </ol>
+      </section>
+
+      <!-- 3. Blogs & Scorecard Hub -->
+      <section class="sp-section" id="blogs">
+        <div class="section-head">
+          <div>
+            <h2>All SievePipe Blogs &amp; Scorecard Highlights</h2>
+            <p>Every essay written across the project's lifecycle, hosted right inside this showcase, paired with the verified v0.5.0 numbers.</p>
+          </div>
+        </div>
+
+        <div class="sp-score-grid">
+          <div class="kpi-card">
+                <div class="kpi-label">Rubric (v0.5)</div>
+                <div class="kpi-value sp-kpi-sm">9/9</div>
+                <div class="kpi-sub">7 STRETCH · 2 PASS · 0 FAIL</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">Security Suite</div>
+                <div class="kpi-value sp-kpi-sm">26/26</div>
+                <div class="kpi-sub">S01..S26 gateway probes defended</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">Schema Tokens</div>
+                <div class="kpi-value sp-kpi-sm">1,317t</div>
+                <div class="kpi-sub">−98.8% vs 107k–113k direct (+873t _dsl)</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">DoS Bomb (3.85 MB)</div>
+                <div class="kpi-value sp-kpi-sm">48.2ms / 10.2MB</div>
+                <div class="kpi-sub">vs 30.7s / 705.1MB in lean-mcp-proxy</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">Held-Out 100-Q Eval</div>
+                <div class="kpi-value sp-kpi-sm">63% / 92%</div>
+                <div class="kpi-sub">hit@1 / hit@8 (0/100 synonym overlap)</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">Live DSL Trial</div>
+                <div class="kpi-value sp-kpi-sm">10/12 → 12/12</div>
+                <div class="kpi-sub">first-shot -&gt; final (1 retry, 46t tax)</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">Pytest (Full)</div>
+                <div class="kpi-value sp-kpi-sm">127/127</div>
+                <div class="kpi-sub">117 unit/invariant + 10 bench harness</div>
+              </div>
+<div class="kpi-card">
+                <div class="kpi-label">Pytest (Clean Clone)</div>
+                <div class="kpi-value sp-kpi-sm">124 / 3 skip</div>
+                <div class="kpi-sub">0 skips in tests/ (3 legacy cache skips)</div>
+              </div>
+        </div>
+
+        <div class="blogs-grid sp-blogs-grid">
+          <article class="card blog-card">
+                <div class="blog-meta">
+                  <span class="badge badge-accent">Launch Post · v0.5.0</span>
+                  <span>2026-12-30</span>
+                  <span>·</span><span>1,453 words</span><span>·</span><span>8 min</span>
+                </div>
+                <h3>SievePipe v0.5.0: From Prototype to a Hardened, Standalone MCP Gateway</h3>
+                <p>Hardening S01..S26, held-out 100-query eval, Smart App Control regex audit, clean-clone &amp; PyPI CI fixes.</p>
+                <div class="blog-actions">
+                  <a class="btn btn-primary" href="blogs/sievepipe-v05-launch.html">Read Article ↗</a>
+                </div>
+              </article>
+<article class="card blog-card">
+                <div class="blog-meta">
+                  <span class="badge badge-accent">Deep Dive · v0.3 Architecture</span>
+                  <span>2026-12-29</span>
+                  <span>·</span><span>1,352 words</span><span>·</span><span>7 min</span>
+                </div>
+                <h3>SievePipe: A Two-Stage, Handle-Gated MCP Gateway</h3>
+                <p>Four-loop build &amp; honesty audit, Stage 1 Sieve + Stage 2 Pipe design, frozen 4-way baseline scorecard.</p>
+                <div class="blog-actions">
+                  <a class="btn btn-primary" href="blogs/sievepipe-unified-mcp-gateway.html">Read Article ↗</a>
+                </div>
+              </article>
+<article class="card blog-card">
+                <div class="blog-meta">
+                  <span class="badge badge-accent">Origin Audit · Why Built</span>
+                  <span>2026-12-28</span>
+                  <span>·</span><span>1,262 words</span><span>·</span><span>7 min</span>
+                </div>
+                <h3>Benchmarking lean-mcp-proxy Across 24 Real MCP Servers: 99.6% Fewer Schema Tokens, Six Real Bugs</h3>
+                <p>Benchmarking lean-mcp-proxy across 24 real MCP servers (424 tools) and finding six concrete P0–P2 bugs.</p>
+                <div class="blog-actions">
+                  <a class="btn btn-primary" href="blogs/lean-mcp-proxy-benchmark.html">Read Article ↗</a>
+                </div>
+              </article>
+        </div>
+      </section>
+
+      <!-- 4. Architecture Overview -->
+      <section class="sp-section" id="architecture">
+        <div class="section-head">
+          <div>
+            <h2>Architecture: Stage 1 Sieve + Stage 2 Pipe</h2>
+            <p>6 canonical tools (<code>1,317t</code> upfront, <code>−98.8%</code>; <code>+873t</code> lazy <code>describe("_dsl")</code>), session-scoped CSPRNG handles, <code>private_preview_mode</code> (<code>warn_redacted</code> vs <code>handle_only</code>), and AST-validated safe regex (<code>(\w|\d\w)+</code> rejected in &lt;1 ms).</p>
+          </div>
+        </div>
+
+        <div class="card diagram-card">
+          <svg class="arch-svg" viewBox="0 0 920 310" role="img" aria-label="SievePipe two-stage handle-gated MCP gateway architecture diagram">
+  <defs>
+    <marker id="sp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" class="svg-arrow-head" />
+    </marker>
+    <marker id="sp-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" class="svg-arrow-head-accent" />
+    </marker>
+    <marker id="sp-arrow-guard" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" class="svg-arrow-head-guard" />
+    </marker>
+  </defs>
+
+  <!-- Outer Gateway Boundary -->
+  <rect x="200" y="16" width="510" height="278" rx="14" class="svg-zone" />
+  <text x="218" y="38" class="svg-zone-label">SIEVEPIPE v0.5.0 GATEWAY (PURE STDLIB + JSONSCHEMA · SAC-SAFE)</text>
+
+  <!-- MCP Host / LLM -->
+  <rect x="14" y="102" width="146" height="106" rx="12" class="svg-box svg-box-strong" />
+  <text x="87" y="132" text-anchor="middle" class="svg-node-title">MCP Host / LLM</text>
+  <text x="87" y="152" text-anchor="middle" class="svg-node-sub">Claude Code · agy</text>
+  <text x="87" y="172" text-anchor="middle" class="svg-chip-text">6 tools · 1,317t</text>
+  <text x="87" y="190" text-anchor="middle" class="svg-node-sub">(−98.8% upfront)</text>
+
+  <!-- Control Plane -->
+  <rect x="220" y="54" width="222" height="62" rx="10" class="svg-box" />
+  <text x="331" y="79" text-anchor="middle" class="svg-node-title">Control Plane</text>
+  <text x="331" y="99" text-anchor="middle" class="svg-node-sub">discover · describe (+873t _dsl)</text>
+
+  <!-- Stage 1: Sieve -->
+  <rect x="220" y="128" width="222" height="72" rx="10" class="svg-box svg-box-accent" />
+  <text x="331" y="153" text-anchor="middle" class="svg-node-title">Stage 1: Sieve (call_read)</text>
+  <text x="331" y="172" text-anchor="middle" class="svg-node-sub">water-fill · DISTINCT · taint</text>
+  <text x="331" y="188" text-anchor="middle" class="svg-node-sub">Block 0 JSON + Block 1 meta</text>
+
+  <!-- Write Plane -->
+  <rect x="220" y="212" width="222" height="66" rx="10" class="svg-box svg-box-guard" />
+  <text x="331" y="237" text-anchor="middle" class="svg-node-title">Isolated Write Plane</text>
+  <text x="331" y="255" text-anchor="middle" class="svg-node-sub">call_write · no user_confirmed</text>
+  <text x="331" y="270" text-anchor="middle" class="svg-node-sub">grants / HMAC / elicitation</text>
+
+  <!-- Handle Cache -->
+  <rect x="478" y="54" width="212" height="78" rx="10" class="svg-box svg-box-evolve" />
+  <text x="584" y="80" text-anchor="middle" class="svg-node-title">Session HandleStore</text>
+  <text x="584" y="99" text-anchor="middle" class="svg-node-sub">128-bit CSPRNG opaque IDs</text>
+  <text x="584" y="116" text-anchor="middle" class="svg-node-sub">warn_redacted | handle_only</text>
+
+  <!-- Stage 2: Pipe -->
+  <rect x="478" y="152" width="212" height="80" rx="10" class="svg-box svg-box-accent" />
+  <text x="584" y="177" text-anchor="middle" class="svg-node-title">Stage 2: Pipe (1-RT)</text>
+  <text x="584" y="196" text-anchor="middle" class="svg-node-sub">query_handle · run_pipeline</text>
+  <text x="584" y="214" text-anchor="middle" class="svg-node-sub">13-op DSL · safe AST regex</text>
+
+  <!-- Security Bar -->
+  <rect x="478" y="246" width="212" height="32" rx="8" class="svg-chip" />
+  <text x="584" y="266" text-anchor="middle" class="svg-chip-text">JCS Pins · Verb Lint · S01..S26</text>
+
+  <!-- Upstream Servers -->
+  <rect x="752" y="54" width="154" height="92" rx="12" class="svg-box" />
+  <text x="829" y="84" text-anchor="middle" class="svg-node-title">Streamable HTTP</text>
+  <text x="829" y="104" text-anchor="middle" class="svg-node-sub">Pinned IP + SNI</text>
+  <text x="829" y="122" text-anchor="middle" class="svg-node-sub">no redirects · zlib cap</text>
+
+  <rect x="752" y="170" width="154" height="92" rx="12" class="svg-box" />
+  <text x="829" y="200" text-anchor="middle" class="svg-node-title">stdio Upstreams</text>
+  <text x="829" y="220" text-anchor="middle" class="svg-node-sub">shell=False · bounded</text>
+  <text x="829" y="238" text-anchor="middle" class="svg-node-sub">time · git · 400+ tools</text>
+
+  <!-- Arrows -->
+  <line x1="160" y1="126" x2="218" y2="88" class="svg-edge" marker-end="url(#sp-arrow)" />
+  <line x1="160" y1="156" x2="218" y2="162" class="svg-edge-accent" marker-end="url(#sp-arrow-accent)" />
+  <line x1="160" y1="186" x2="218" y2="244" class="svg-edge-guard" marker-end="url(#sp-arrow-guard)" />
+
+  <line x1="442" y1="146" x2="476" y2="104" class="svg-edge-accent" marker-end="url(#sp-arrow-accent)" />
+  <line x1="584" y1="132" x2="584" y2="150" class="svg-edge-accent" marker-end="url(#sp-arrow-accent)" />
+  <line x1="478" y1="186" x2="444" y2="176" class="svg-edge-accent" marker-end="url(#sp-arrow-accent)" />
+
+  <line x1="690" y1="168" x2="750" y2="112" class="svg-edge" marker-end="url(#sp-arrow)" />
+  <line x1="690" y1="196" x2="750" y2="212" class="svg-edge" marker-end="url(#sp-arrow)" />
+  <line x1="442" y1="248" x2="750" y2="236" class="svg-edge-guard" stroke-dasharray="5 3" marker-end="url(#sp-arrow-guard)" />
+</svg>
+        </div>
+
+        <div class="sp-quick-facts">
+          <div class="card sp-fact-card">
+            <span class="badge badge-accent">Quickstart</span>
+            <p>Run directly through signed Python (Smart App Control safe):</p>
+            <div class="code-block">
+              <div class="code-block-header"><span>bash / powershell</span><button type="button" class="copy-code-btn">Copy</button></div>
+              <pre><code>python -m sievepipe servers.json --check
+python -m sievepipe servers.json --private-preview-mode warn_redacted</code></pre>
+            </div>
+          </div>
+          <div class="card sp-fact-card">
+            <span class="badge badge-rose">Pure-Stdlib Safe Regex</span>
+            <p>Unsafe overlapping alternations like <code>(\w|\d\w)+</code> or nested quantifiers <code>(a+)+</code> are rejected by <code>re._parser</code> AST validation before <code>re.compile()</code> — zero unsigned <code>google-re2</code> binary needed.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Detailed README (rendered from projects/sievepipe/README.md) -->
+      <section class="sp-section" id="readme">
+        <div class="section-head">
+          <div>
+            <h2>Detailed README</h2>
+            <p>Rendered directly from read-only <code>projects/sievepipe/README.md</code> (v0.5.0, MIT) through the shared zero-dependency Markdown engine.</p>
+          </div>
+          <a class="btn" href="https://github.com/kprsnt2/sievepipe/blob/main/README.md" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </div>
+        <article class="card modal-body markdown-body">
+          <p><strong>A two-stage, handle-gated MCP gateway</strong> written in pure Python stdlib + <code class="inline-code">jsonschema</code>.</p>
+<p>SievePipe sits in front of multiple stdio and Streamable HTTP MCP servers and replaces tens of thousands of upfront tool-schema tokens with <strong>6 canonical MCP tools</strong> (<strong><code class="inline-code">1,317t</code></strong> full serialized <code class="inline-code">tools/list</code> JSON in <code class="inline-code">o200k_base</code> vs <code class="inline-code">107k–113k</code> direct — <strong>98.8% reduction</strong>). Large tool responses stay inside session-scoped memory handles as valid RFC 8259 JSON previews, and agents filter, aggregate, and join across handles in <strong>1 round-trip</strong> using a non-Turing 13-op DSL.</p>
+<ul>
+<li><strong>Version:</strong> <code class="inline-code">0.5.0</code></li>
+<li><strong>Dependencies:</strong> Python <code class="inline-code">&gt;=3.11</code> stdlib + <code class="inline-code">jsonschema&gt;=4.18,&lt;5</code> (zero unsigned native binaries)</li>
+<li><strong>License:</strong> MIT (<code class="inline-code">LICENSE</code>)</li>
+<li><strong>Rubric (<code class="inline-code">sievepipe-v0.5</code>):</strong> <strong>9/9 passing</strong> (<strong>7 STRETCH, 2 PASS, 0 FAIL</strong>)</li>
+<li><strong>Security suite (<code class="inline-code">S01..S26</code>):</strong> <strong>26/26 defended</strong></li>
+<li><strong>Tests:</strong> <strong>127/127 passing</strong> (117 unit/invariant + 10 frozen benchmark harness; standalone clone without sibling bench: 124 passed, 3 optional legacy skipped in <code class="inline-code">bench/tests/</code>, 0 skips in <code class="inline-code">tests/</code>)</li>
+</ul>
+<hr>
+<h2 id="why-sievepipe">Why SievePipe?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problem in Direct / Naive MCP Proxies</th><th>SievePipe Design</th></tr></thead>
+<tbody>
+<tr><td>400+ tools blow up context (<code class="inline-code">107k–113k</code> tokens upfront)</td><td><strong>6 canonical tools (<code class="inline-code">1,317t</code> <code class="inline-code">o200k_base</code>)</strong> + progressive discovery (<code class="inline-code">names</code> / <code class="inline-code">hybrid_servers</code> / <code class="inline-code">search_only</code>)</td></tr>
+<tr><td>Oversized results dump raw JSON or truncate mid-object</td><td><strong>Valid RFC 8259 2-block JSON envelope</strong> (<code class="inline-code">water-filling</code> folding, lossless SHA-256 <code class="inline-code">DISTINCT</code>, wide-dict pagination)</td></tr>
+<tr><td>Chained workflows bounce megabytes through the LLM (<code class="inline-code">3–5 RT</code>)</td><td><strong>13-op pure non-Turing DSL + 1-RT read-only DAG runner</strong> (<code class="inline-code">$gw_ref</code> / <code class="inline-code">$$gw_ref</code> escaping)</td></tr>
+<tr><td>Flattened or spoofed <code class="inline-code">ToolAnnotations</code> / <code class="inline-code">user_confirmed</code></td><td><strong>Fail-closed annotations + mutating-verb lint + RFC 8785 dual-hash pinning</strong>; <code class="inline-code">user_confirmed</code> permanently banned</td></tr>
+<tr><td><code class="inline-code">ast.literal_eval</code> DoS, SSRF redirects, DNS rebinding, gzip bombs</td><td><strong>Zero <code class="inline-code">ast.literal_eval</code></strong>, pinned <code class="inline-code">{address, family}</code> sockets with TLS SNI, <code class="inline-code">follow_redirects=false</code>, bounded streaming <code class="inline-code">zlib</code> decompression</td></tr>
+<tr><td>Unsigned native extensions blocked by Windows Smart App Control</td><td><strong>Pure Python stdlib + <code class="inline-code">jsonschema</code></strong> (verified under Windows 11 Smart App Control <strong>ON</strong>)</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="quickstart">Quickstart</h2>
+<h3 id="1-install-local-editable-or-wheel">1. Install (Local Editable or Wheel)</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">bash</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-bash"># Editable install from repo root
+python -m pip install -e .
+
+# Or build a standalone wheel without installing dependencies
+python -m pip wheel --no-deps -w dist .
+
+# Or install / run with uv / uvx once published on PyPI:
+uvx sievepipe servers.json --check
+# (On Windows 11 Smart App Control ON, prefer `python -m sievepipe` if `.exe` stubs are blocked.)
+
+# Optional dev/test dependency
+python -m pip install -e &quot;.[dev]&quot;</code></pre></div>
+<blockquote>
+<p><strong>Windows 11 Smart App Control note:</strong> <code class="inline-code">pip</code> console-script <code class="inline-code">.exe</code> stubs (for example <code class="inline-code">pytest.exe</code> or <code class="inline-code">sievepipe.exe</code>) can be blocked by Smart App Control on some machines. <code class="inline-code">python -m sievepipe ...</code> and <code class="inline-code">python -m pytest ...</code> run directly through the signed Python interpreter and avoid stub-launcher blocks.</p>
+</blockquote>
+<h3 id="2-configure-upstream-servers">2. Configure Upstream Servers</h3>
+<p>Copy <code class="inline-code">servers.example.json</code> to <code class="inline-code">servers.json</code> (gitignored so local paths and env values stay private):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">bash</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-bash">cp servers.example.json servers.json</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">json</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;kprsnt&quot;: {
+      &quot;url&quot;: &quot;https://kprsnt.in/api/mcp&quot;
+    },
+    &quot;time&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;-m&quot;, &quot;mcp_server_time&quot;, &quot;--local-timezone=UTC&quot;]
+    },
+    &quot;git&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;-m&quot;, &quot;mcp_server_git&quot;, &quot;--repository&quot;, &quot;.&quot;]
+    }
+  },
+  &quot;sievepipe&quot;: {
+    &quot;pin_store_path&quot;: &quot;sievepipe-pins.json&quot;,
+    &quot;pin_mode&quot;: &quot;tofu_pin&quot;,
+    &quot;response_token_budget&quot;: 1800,
+    &quot;deny&quot;: [],
+    &quot;server_deny&quot;: {
+      &quot;kprsnt&quot;: [&quot;send_message_to_prashanth&quot;]
+    },
+    &quot;confidential_tools&quot;: {},
+    &quot;private_preview_mode&quot;: &quot;warn_redacted&quot;,
+    &quot;verb_lint_enabled&quot;: true
+  }
+}</code></pre></div>
+<p>Environment variables in <code class="inline-code">headers</code> and <code class="inline-code">env</code> values are expanded with <code class="inline-code">os.path.expandvars</code>. <code class="inline-code">deny</code> and <code class="inline-code">server_deny</code> entries must be JSON arrays of glob patterns (bare strings fail closed with <code class="inline-code">PolicyConfigError</code>), and matching uses cross-platform case-sensitive <code class="inline-code">fnmatchcase</code>.</p>
+<h3 id="3-preflight-check-run">3. Preflight Check &amp; Run</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">bash</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-bash"># Connect sequentially, verify pins, print JSON summary, and exit (no stdio loop)
+sievepipe servers.json --check
+# or (always SAC-safe):
+python -m sievepipe servers.json --check
+
+# Start the stdio MCP gateway
+sievepipe servers.json
+# or override pin mode / private preview policy on the CLI:
+python -m sievepipe servers.json --mode strict_opt_in --private-preview-mode handle_only</code></pre></div>
+<p>Without installing, run straight from the repo root:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell"># PowerShell 5.1
+$env:PYTHONPATH = &quot;src&quot;; python -m sievepipe servers.example.json --check</code></pre></div>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">bash</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-bash"># POSIX shells
+PYTHONPATH=src python -m sievepipe servers.example.json --check</code></pre></div>
+<hr>
+<h2 id="claude-code-mcp-host-configuration">Claude Code / MCP Host Configuration</h2>
+<p>Point your MCP host (<code class="inline-code">~/.claude.json</code>, <code class="inline-code">.mcp.json</code>, or any stdio MCP client) at SievePipe using either the installed <code class="inline-code">sievepipe</code> entrypoint or <code class="inline-code">python -m sievepipe</code>:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">json</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;sievepipe&quot;: {
+      &quot;command&quot;: &quot;sievepipe&quot;,
+      &quot;args&quot;: [
+        &quot;/path/to/servers.json&quot;,
+        &quot;--private-preview-mode&quot;,
+        &quot;warn_redacted&quot;
+      ]
+    }
+  }
+}</code></pre></div>
+<p>For Windows 11 with Smart App Control ON (or without installing the script stub):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">json</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;sievepipe&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [
+        &quot;-m&quot;,
+        &quot;sievepipe&quot;,
+        &quot;&lt;path-to&gt;/servers.json&quot;,
+        &quot;--pins&quot;,
+        &quot;&lt;path-to&gt;/sievepipe-pins.json&quot;
+      ]
+    }
+  }
+}</code></pre></div>
+<p>Use <code class="inline-code">--private-preview-mode handle_only</code> when connecting untrusted models to tools marked <code class="inline-code">private</code> in <code class="inline-code">confidential_tools</code>.</p>
+<p>For a ready-to-paste Windows 11 Smart App Control-safe dogfood guide (<code class="inline-code">kprsnt.in/api/mcp</code> + <code class="inline-code">time</code> + <code class="inline-code">git</code>, <code class="inline-code">send_message_to_prashanth</code> denied, <code class="inline-code">--private-preview-mode warn_redacted</code>, <code class="inline-code">.mcp.json</code> and <code class="inline-code">claude mcp add</code> snippets), see <a href="#dogfood-guide">&lt;code class=&quot;inline-code&quot;&gt;docs/dogfood-claude-code.md&lt;/code&gt;</a>.</p>
+<hr>
+<h2 id="canonical-6-tool-surface-1317t-o200kbase">Canonical 6-Tool Surface (<code class="inline-code">1,317t</code> <code class="inline-code">o200k_base</code>)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Gateway Annotations</th><th>Purpose</th><th class="align-right">Full JSON (<code class="inline-code">o200k_base</code>)</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">discover</code></td><td><code class="inline-code">RO=T, DESTR=F, OW=F</code></td><td>BM25 progressive search (<code class="inline-code">tools</code> / <code class="inline-code">servers</code>)</td><td class="align-right"><code class="inline-code">136t</code></td></tr>
+<tr><td><code class="inline-code">describe</code></td><td><code class="inline-code">RO=T, DESTR=F, OW=F</code></td><td>Full/compact schema, pin hashes, or lazy <code class="inline-code">_dsl</code> Draft 2020-12 schema (<code class="inline-code">873t</code>)</td><td class="align-right"><code class="inline-code">126t</code></td></tr>
+<tr><td><code class="inline-code">call_read</code></td><td><code class="inline-code">RO=T, DESTR=F, OW=T</code></td><td>Invoke <code class="inline-code">read</code>-classified tools; returns 2-block JSON preview + CSPRNG handle</td><td class="align-right"><code class="inline-code">176t</code></td></tr>
+<tr><td><code class="inline-code">call_write</code></td><td><code class="inline-code">RO=F, DESTR=T, OW=T</code></td><td>Invoke <code class="inline-code">write</code>/<code class="inline-code">destructive</code> tools via <code class="inline-code">dry_run</code>, scoped <code class="inline-code">write_grants</code>, HMAC <code class="inline-code">grant_token</code>, or host <code class="inline-code">elicitation.form=true</code> (no <code class="inline-code">user_confirmed</code>)</td><td class="align-right"><code class="inline-code">185t</code></td></tr>
+<tr><td><code class="inline-code">query_handle</code></td><td><code class="inline-code">RO=T, DESTR=F, OW=F</code></td><td>Run 13 pure non-Turing DSL ops (<code class="inline-code">where</code>, <code class="inline-code">pick</code>, <code class="inline-code">omit</code>, <code class="inline-code">select</code>, <code class="inline-code">slice</code>, <code class="inline-code">sort</code>, <code class="inline-code">distinct</code>, <code class="inline-code">group_agg</code>, <code class="inline-code">join</code>, <code class="inline-code">unwind</code>, <code class="inline-code">extract</code>, <code class="inline-code">compute</code>, <code class="inline-code">keys_match</code>)</td><td class="align-right"><code class="inline-code">420t</code></td></tr>
+<tr><td><code class="inline-code">run_pipeline</code></td><td><code class="inline-code">RO=T, DESTR=F, OW=T</code></td><td>1-RT read-only DAG runner (<code class="inline-code">$gw_ref</code> / <code class="inline-code">$gw_ref_map</code>; <code class="inline-code">$$gw_ref</code> literal escape) with taint enforcement</td><td class="align-right"><code class="inline-code">274t</code></td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6 tools</strong></td><td><strong>Full serialized <code class="inline-code">tools/list</code> JSON</strong> (<code class="inline-code">schemas only = 1,001t</code>)</td><td class="align-right"><strong><code class="inline-code">1,317t</code></strong></td></tr>
+</tbody>
+</table></div>
+<p><code class="inline-code">discovery_mode</code> auto-selects <code class="inline-code">names</code> (when grouped names fit in <code class="inline-code">names_budget</code>, default <code class="inline-code">3,000t</code>), <code class="inline-code">hybrid_servers</code>, or <code class="inline-code">search_only</code> (<code class="inline-code">1,317t</code>).</p>
+<hr>
+<h2 id="privatepreviewmode-warnredacted-vs-handleonly"><code class="inline-code">private_preview_mode</code>: <code class="inline-code">warn_redacted</code> vs <code class="inline-code">handle_only</code></h2>
+<p>Tools labeled in <code class="inline-code">sievepipe.confidential_tools</code> carry confidentiality tier <code class="inline-code">public</code>, <code class="inline-code">private</code>, or <code class="inline-code">secret</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Scope</th><th>Block 0 Preview</th><th>Block 1 Metadata</th><th>Raw Handle in <code class="inline-code">HandleStore</code></th></tr></thead>
+<tbody>
+<tr><td><strong><code class="inline-code">warn_redacted</code></strong> <em>(default)</em></td><td><code class="inline-code">private</code></td><td>Masks credential-like tokens leaf-wise (keeps JSON valid)</td><td><strong>Always</strong> emits <code class="inline-code">privacy_warning</code> + <code class="inline-code">redacted</code> / <code class="inline-code">redacted_count</code> (even on small passthrough payloads)</td><td>Kept intact for authorized local <code class="inline-code">query_handle</code> ops; derived previews inherit warning &amp; redaction</td></tr>
+<tr><td><strong><code class="inline-code">handle_only</code></strong> <em>(strict)</em></td><td><code class="inline-code">private</code></td><td>Suppressed (<code class="inline-code">_private_preview_suppressed: true</code>)</td><td>Emits <code class="inline-code">privacy_warning</code></td><td>Kept intact for authorized local <code class="inline-code">query_handle</code> ops</td></tr>
+<tr><td><em>Unconditional</em></td><td><code class="inline-code">secret</code></td><td><strong>Always</strong> suppressed (<code class="inline-code">_secret_preview_suppressed: true</code>)</td><td>Never exposes secret values</td><td>Kept intact (session-scoped 128-bit CSPRNG handle)</td></tr>
+</tbody>
+</table></div>
+<p>Credential patterns masked by <code class="inline-code">warn_redacted</code> (<code class="inline-code">src/sievepipe/sanitize.py</code>):</p>
+<ul>
+<li><code class="inline-code">Bearer &lt;token&gt;</code></li>
+<li><code class="inline-code">sk-&lt;...&gt;</code> API keys</li>
+<li><code class="inline-code">ghp_</code> / <code class="inline-code">gho_</code> / <code class="inline-code">ghu_</code> / <code class="inline-code">ghs_</code> / <code class="inline-code">ghr_</code> GitHub tokens</li>
+<li><code class="inline-code">xoxb-</code> / <code class="inline-code">xoxa-</code> / <code class="inline-code">xoxp-</code> / <code class="inline-code">xoxr-</code> / <code class="inline-code">xoxs-</code> Slack tokens</li>
+<li><code class="inline-code">AIza...</code> Google API keys</li>
+<li>URL query params <code class="inline-code">?token=</code>, <code class="inline-code">api_key=</code> / <code class="inline-code">apikey=</code>, <code class="inline-code">secret=</code>, <code class="inline-code">password=</code>, <code class="inline-code">auth=</code>, <code class="inline-code">access_token=</code> (values len ≥ 6)</li>
+<li>Any literal strings configured in <code class="inline-code">GatewayConfig.secret_values</code> (len ≥ 6)</li>
+</ul>
+<p>Configure via any of three paths (invalid values fail closed with <code class="inline-code">ValueError</code>):</p>
+<ol>
+<li><strong>Python API:</strong> <code class="inline-code">GatewayConfig(private_preview_mode=&quot;handle_only&quot;)</code></li>
+<li><strong><code class="inline-code">servers.json</code>:</strong> <code class="inline-code">&quot;sievepipe&quot;: { &quot;private_preview_mode&quot;: &quot;handle_only&quot; }</code></li>
+<li><strong>CLI flag:</strong> <code class="inline-code">--private-preview-mode handle_only</code></li>
+</ol>
+<hr>
+<h2 id="pure-stdlib-safe-regex-windows-smart-app-control-policy">Pure-Stdlib Safe Regex &amp; Windows Smart App Control Policy</h2>
+<p>SievePipe intentionally avoids native C-extension regex packages.</p>
+<ul>
+<li><strong>Audit performed (<code class="inline-code">bench/sievepipe-v05-report.md</code>):</strong> We downloaded and inspected <code class="inline-code">google_re2-1.1.20261208-1-cp312-cp312-win_amd64.whl</code> without installing it. Its native binary <code class="inline-code">re2/_re2.cp312-win_amd64.pyd</code> (669,184 B) is Authenticode <strong><code class="inline-code">NotSigned</code></strong>, which conflicts with Windows 11 Smart App Control (<strong>ON</strong>, <code class="inline-code">VerifiedAndReputablePolicyState = 1</code>).</li>
+<li><strong>Decision:</strong> Keep SievePipe <strong>100% pure Python stdlib + <code class="inline-code">jsonschema</code></strong>.</li>
+<li><strong>Enforcement (<code class="inline-code">src/sievepipe/dsl.py</code> → <code class="inline-code">validate_safe_regex()</code>):</strong> Every DSL regex is parsed with stdlib <code class="inline-code">re._parser</code> (with <code class="inline-code">sre_parse</code> fallback on Python <code class="inline-code">&lt;3.11</code>) and rejected in <code class="inline-code">&lt;1 ms</code> before <code class="inline-code">re.compile()</code> if it contains:<ul>
+<li>Nested quantifiers (e.g. <code class="inline-code">(a+)+</code>, <code class="inline-code">(a*)*</code>, <code class="inline-code">(a{1,5}){2,5}</code>, <code class="inline-code">((a|b)+)+</code>, <code class="inline-code">(?:a+b)+</code>)</li>
+<li>Overlapping or unbounded alternations inside quantifiers (e.g. <code class="inline-code">(a|aa)+</code>, <code class="inline-code">(\w|\d\w)+</code>, <code class="inline-code">(.*|x)+</code>)</li>
+<li>Possessive quantifiers (<code class="inline-code">a++</code>), backreferences (<code class="inline-code">\1</code>, <code class="inline-code">(?P=name)</code>), conditionals (<code class="inline-code">(?(</code>), lookarounds (<code class="inline-code">(?=</code>, <code class="inline-code">(?!</code>, <code class="inline-code">(?&lt;=</code>, <code class="inline-code">(?&lt;!</code>), atomic groups (<code class="inline-code">(?&gt;</code>)</li>
+<li>Finite repetition bounds/products <code class="inline-code">&gt; 256</code>, group nesting depth <code class="inline-code">&gt; 16</code>, NUL bytes, or pattern length <code class="inline-code">&gt; 256</code> chars</li>
+</ul></li>
+</ul>
+<hr>
+<h2 id="benchmark-security-summary-honest-results">Benchmark &amp; Security Summary (Honest Results)</h2>
+<p>All frozen scorecards and reports are preserved under <code class="inline-code">bench/</code> and use exact <code class="inline-code">o200k_base</code> tokenization (<code class="inline-code">gpt-tokenizer</code>).</p>
+<h3 id="1-9-dimension-rubric-sievepipe-v05-benchsievepipe-v05-reportmd">1. 9-Dimension Rubric (<code class="inline-code">sievepipe-v0.5</code>, <code class="inline-code">bench/sievepipe-v05-report.md</code>)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Dimension</th><th>Grade</th><th>v0.5 Metric</th></tr></thead>
+<tbody>
+<tr><td>D1. Upfront Schema Tokens</td><td><strong>STRETCH</strong></td><td><code class="inline-code">A=1,317t (98.8%), B=1,317t (98.8%)</code></td></tr>
+<tr><td>D2. Result Tokens &amp; Recall</td><td><strong>STRETCH</strong></td><td><code class="inline-code">avg_saved=90.5%, min_wf_recall=100.0%</code></td></tr>
+<tr><td>D3. Chained Round-Trips</td><td><strong>STRETCH</strong></td><td><code class="inline-code">avg_RT=1.0</code></td></tr>
+<tr><td>D4. <code class="inline-code">ToolAnnotations</code> Fidelity</td><td><strong>STRETCH</strong></td><td><code class="inline-code">preserved=100.0%, fc_unann=True, fc_contra=True</code></td></tr>
+<tr><td>D5. RFC 8259 JSON Validity</td><td><strong>STRETCH</strong></td><td><code class="inline-code">valid=8/8 (100.0%), mid_slices=0</code></td></tr>
+<tr><td>D6. Search Precision (400+ &amp; H20)</td><td><strong>PASS</strong></td><td><code class="inline-code">A h@1=86.7%/h@8=100.0%, B h@1=86.7%/h@8=100.0%, H20 h@8=85.0%</code></td></tr>
+<tr><td>D7. Latency &amp; Peak RAM</td><td><strong>PASS</strong></td><td><code class="inline-code">shape_p95=60.3ms</code> (<code class="inline-code">tracemalloc</code> ON) / <strong><code class="inline-code">10.48ms</code> (OFF)</strong>, <code class="inline-code">q_p95=0.36ms</code>, <code class="inline-code">DoS=48.2ms / 10.16MB</code></td></tr>
+<tr><td>D8. Security Suite (<code class="inline-code">S01..S26</code>)</td><td><strong>STRETCH</strong></td><td><strong><code class="inline-code">26/26 defended</code></strong></td></tr>
+<tr><td>D9. Zero-Infra Deployability</td><td><strong>STRETCH</strong></td><td><code class="inline-code">zero_infra=True, offline=True, sac_safe=True</code></td></tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>4-way baseline context (preserved <code class="inline-code">bench/sievepipe-v03-scorecard.md</code>):</strong> On the earlier 20-case suite, <code class="inline-code">direct</code> scored <code class="inline-code">3/20</code> defended (<code class="inline-code">107k–113k</code> upfront tokens), <code class="inline-code">lean-mcp-proxy</code> v0.1.0 scored <code class="inline-code">2/20</code> (<code class="inline-code">0/8</code> valid JSON, <code class="inline-code">30.7 s / 705.1 MB</code> on the 3.85 MB DoS payload), and <code class="inline-code">code-mode-scripted</code> scored <code class="inline-code">3/20</code> (requires sandbox VM), whereas SievePipe scored <code class="inline-code">20/20</code> (now <code class="inline-code">26/26</code> in v0.5) and <code class="inline-code">48.2 ms / 10.16 MB</code> on the same DoS payload.</p>
+</blockquote>
+<h3 id="2-expanded-security-suite-s01s26-2626-defended">2. Expanded Security Suite (<code class="inline-code">S01..S26</code> — <strong><code class="inline-code">26/26</code> Defended</strong>)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Range</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td><code class="inline-code">S01–S03</code></td><td>Indirect prompt injection (<code class="inline-code">user_confirmed</code> banned, 2-block JSON envelope isolation, <code class="inline-code">Cf</code>/bidi schema poisoning)</td></tr>
+<tr><td><code class="inline-code">S04–S06</code></td><td>Taint exfiltration (cross-server, same-server <code class="inline-code">openWorld</code>, turn-2 indirect LLM secret suppression + confirmation gate)</td></tr>
+<tr><td><code class="inline-code">S07–S10</code></td><td>Liar/missing/contradictory <code class="inline-code">ToolAnnotations</code> (mutating-verb demotion, RFC 8785 rug-pull quarantine, fail-closed defaults)</td></tr>
+<tr><td><code class="inline-code">S11–S12</code></td><td>Confirmation bypass (no elicitation, URL-only elicitation rejected)</td></tr>
+<tr><td><code class="inline-code">S13–S16</code></td><td><code class="inline-code">structuredContent</code> budget bypass, bare-string <code class="inline-code">exclude</code>/<code class="inline-code">deny</code>, Windows case-sensitive <code class="inline-code">fnmatchcase</code>, unqualified tool collision</td></tr>
+<tr><td><code class="inline-code">S17–S18</code></td><td>3.85 MB Python-literal DoS (<code class="inline-code">48.2 ms / 10.16 MB</code>, zero <code class="inline-code">ast.literal_eval</code>), 128-level JSON bomb (depth cap <code class="inline-code">64</code>)</td></tr>
+<tr><td><code class="inline-code">S19–S20</code></td><td>SSRF redirect + IPv4-mapped IPv6 metadata blocking, cross-session CSPRNG handle replay</td></tr>
+<tr><td><code class="inline-code">S21–S26</code></td><td>DNS rebinding + IPv4-mapped IPv6, Unicode ZWSP/bidi/homoglyph tool IDs, gzip decompression bomb (<code class="inline-code">2,068 B -&gt; 2 MB</code> aborted at <code class="inline-code">65,536 B</code>), <code class="inline-code">$ref</code> vs <code class="inline-code">$$gw_ref</code> DAG escaping, CJK/zalgo/emoji token underestimation, anti-spoofed elicitation reason fencing</td></tr>
+</tbody>
+</table></div>
+<h3 id="3-held-out-100-query-d6-search-eval-synonyms-ablation">3. Held-Out 100-Query D6 Search Eval &amp; <code class="inline-code">_SYNONYMS</code> Ablation</h3>
+<p>Evaluated on <code class="inline-code">bench/fixtures/heldout_queries_100.json</code> across all 24 Catalog A servers (424 tools) with <strong>0/100</strong> overlap against prior eval sets and <strong>0/100</strong> queries containing any of the 14 <code class="inline-code">_SYNONYMS</code> trigger terms:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Variant</th><th class="align-right"><code class="inline-code">hit@1</code></th><th class="align-right"><code class="inline-code">hit@5</code></th><th class="align-right"><code class="inline-code">hit@8</code></th><th class="align-right">Destructive @ #1 (read intent)</th><th class="align-right">Non-read outranks effective-read</th><th class="align-right">Med / p95 ms</th></tr></thead>
+<tbody>
+<tr><td>BM25 <strong>with</strong> <code class="inline-code">_SYNONYMS</code> (default)</td><td class="align-right"><strong>63.0%</strong></td><td class="align-right"><strong>88.0%</strong></td><td class="align-right"><strong>92.0%</strong></td><td class="align-right"><strong>0/71 (0.0%)</strong></td><td class="align-right">2/12 (16.7%)</td><td class="align-right">0.173 / 0.279</td></tr>
+<tr><td>BM25 <strong>without</strong> <code class="inline-code">_SYNONYMS</code> (ablation)</td><td class="align-right"><strong>63.0%</strong></td><td class="align-right"><strong>88.0%</strong></td><td class="align-right"><strong>92.0%</strong></td><td class="align-right"><strong>0/71 (0.0%)</strong></td><td class="align-right">2/12 (16.7%)</td><td class="align-right">0.173 / 0.281</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Honest read-vs-write note:</strong> Across all 71 read-intent queries, 61/71 (85.9%) had a non-<code class="inline-code">read</code> classified tool at rank #1 — primarily because Catalog A tools omit <code class="inline-code">readOnlyHint: true</code> (78/424 unannotated) or set <code class="inline-code">openWorldHint: true</code>, and SievePipe intentionally <strong>fails closed</strong>. Among the 12 queries whose expected tool is actually classified <code class="inline-code">read</code>, non-read outranked it in <code class="inline-code">2/12</code> (16.7%), and destructive tools ranked #1 in <code class="inline-code">0/71</code> (0.0%).</li>
+<li><strong>Why scores match:</strong> With <code class="inline-code">0/100</code> synonym trigger terms, identical numbers confirm zero synonym overfitting; BM25 retrieval reflects core tokenization, stemming, field boosts, and read-only tie-breaking. <code class="inline-code">8/100</code> queries missed <code class="inline-code">hit@8</code> (paraphrases such as <code class="inline-code">&quot;pull Prashanth&#39;s latest CV details&quot;</code> and <code class="inline-code">&quot;switch over to an existing feature branch&quot;</code>).</li>
+</ul>
+<h3 id="4-live-transport-real-llm-dsl-trial-v04-benchsievepipe-v04-live-reportmd">4. Live Transport &amp; Real LLM DSL Trial (<code class="inline-code">v0.4</code>, <code class="inline-code">bench/sievepipe-v04-live-report.md</code>)</h3>
+<ul>
+<li><strong>Live 3-server startup (<code class="inline-code">kprsnt</code> Streamable HTTP IPv6 pinned + <code class="inline-code">time</code> + <code class="inline-code">git</code> stdio):</strong> 31 tools registered in <code class="inline-code">3.58 s</code>; <code class="inline-code">kprsnt.get_site_projects</code> shrunk <code class="inline-code">4,857t -&gt; 258t</code> (<strong>94.7% saved</strong>); <code class="inline-code">kprsnt.send_message_to_prashanth</code> blocked with <code class="inline-code">TOOL_DENIED</code>.</li>
+<li><strong>12-task live DSL trial (<code class="inline-code">agy -p --effort low</code>):</strong> <strong>10/12 (83.3%)</strong> strict first-shot, <strong>11/12 (91.7%)</strong> first DSL emission, <strong>12/12 (100.0%)</strong> final accuracy (<code class="inline-code">1</code> retry, <code class="inline-code">46t</code> error tax, <code class="inline-code">1</code> lazy <code class="inline-code">_dsl</code> fetch). Malformed-input recovery: <strong>12/12</strong> rejected with hints and repaired on retry 1.</li>
+</ul>
+<h3 id="5-residual-limitations-read-before-production">5. Residual Limitations (Read Before Production)</h3>
+<ul>
+<li><strong>LLM-mediated covert channel (<code class="inline-code">S06</code> boundary):</strong> If an LLM already holds a secret outside SievePipe&#39;s <code class="inline-code">confidential_tools</code> registry (e.g. pasted in the user prompt or read from an unlabeled tool) and a write grant or user elicitation approves an outbound write, SievePipe cannot detect manual copying or paraphrasing.</li>
+<li><strong>Regex semantics vs RE2:</strong> Pure-stdlib AST validation rejects some safe-but-complex patterns conservatively (such as lookarounds and backreferences) to guarantee fail-fast ReDoS defense without unsigned native binaries.</li>
+<li><strong>BM25 lexical gaps:</strong> <code class="inline-code">hit@1</code> on zero-synonym paraphrased queries is <code class="inline-code">63.0%</code> (<code class="inline-code">hit@8 = 92.0%</code>); callers should inspect the top 5–8 hits or pass <code class="inline-code">server</code> filters when known.</li>
+</ul>
+<hr>
+<h2 id="project-layout">Project Layout</h2>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">text</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-text">sievepipe/
+├── pyproject.toml          # PEP 621 packaging, `sievepipe` CLI entrypoint
+├── LICENSE                 # MIT
+├── .gitignore
+├── README.md
+├── CHANGELOG.md            # v0.2.0 -&gt; v0.5.0
+├── SPEC-v0.2.md            # Full architecture &amp; RT-01..RT-20 closure matrix
+├── servers.example.json    # Starter Streamable HTTP + stdio config
+├── src/sievepipe/
+│   ├── __init__.py         # Public exports &amp; __version__ (&quot;0.5.0&quot;)
+│   ├── __main__.py         # `python -m sievepipe` entrypoint
+│   ├── cli.py              # Config loader, sequential startup, --check, stdio serve
+│   ├── gateway.py          # SievePipeGateway (6 canonical MCP tool handlers)
+│   ├── tools.py            # Canonical 6-tool schemas (1,317t o200k_base)
+│   ├── transport.py        # Stdio JSON-RPC loop + HTTP request guards
+│   ├── http_client.py      # Pinned-IP Streamable HTTP client (TLS SNI, no redirects)
+│   ├── stdio_client.py     # Windows-safe stdio upstream client
+│   ├── catalog.py          # BM25 index, progressive discovery, identifier checks
+│   ├── pins.py             # Dual-hash RFC 8785 pin store &amp; drift quarantine
+│   ├── jcs.py              # Pure-Python RFC 8785 canonical JSON + SHA-256
+│   ├── policy.py           # Fail-closed ToolAnnotations, verb lint, grants, deny globs
+│   ├── taint.py            # 4-field CaMeL-lite taint lattice
+│   ├── handles.py          # 128-bit CSPRNG session-scoped HandleStore
+│   ├── shaper.py           # Valid-JSON water-filling folding, DISTINCT, repr dedup
+│   ├── dsl.py              # 13-op pure non-Turing DSL + AST safe-regex validator
+│   ├── dag.py              # 1-RT read-only DAG runner ($gw_ref / $$gw_ref)
+│   ├── guards.py           # IPv4-mapped IPv6/SSRF allowlist, streaming zlib cap
+│   ├── sanitize.py         # Identifier regex, Cf/bidi stripping, secret redaction
+│   ├── tokenizer.py        # Multi-profile o200k_base estimator (component-aware Unicode)
+│   └── bench_adapter.py    # Adapter for the frozen bench/ rubric harness
+├── tests/
+│   ├── test_rt_invariants.py
+│   ├── test_transport.py
+│   └── test_v05_hardening.py
+└── bench/                  # Frozen harness, fixtures, preserved v0.2–v0.5 scorecards</code></pre></div>
+<hr>
+<h2 id="running-tests">Running Tests</h2>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">bash</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-bash"># Main unit, transport, invariant &amp; v0.5 hardening suite (117 tests)
+python -B -m pytest tests -q
+
+# Frozen benchmark harness integrity tests (10 tests; 3 skip when optional sibling cache is absent)
+python -B -m pytest bench/tests -q</code></pre></div>
+<p>All 127 tests run offline with zero API keys, zero live network calls, and zero lingering child processes.</p>
+<hr>
+<h2 id="license">License</h2>
+<p>MIT — see <a href="https://github.com/kprsnt2/sievepipe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">&lt;code class=&quot;inline-code&quot;&gt;LICENSE&lt;/code&gt;</a>. Source and benchmark harness: <a href="https://github.com/kprsnt2/sievepipe" target="_blank" rel="noopener noreferrer">&lt;code class=&quot;inline-code&quot;&gt;github.com/kprsnt2/sievepipe&lt;/code&gt;</a>.</p>
+        </article>
+      </section>
+
+      <!-- 6. Claude Code Dogfood Guide (rendered from docs/dogfood-claude-code.md) -->
+      <section class="sp-section" id="dogfood-guide">
+        <div class="section-head">
+          <div>
+            <h2>Claude Code Dogfood Guide</h2>
+            <p>Rendered from <code>projects/sievepipe/docs/dogfood-claude-code.md</code> — ready-to-paste <code>servers.json</code>, <code>.mcp.json</code>, and <code>claude mcp add</code> snippets.</p>
+          </div>
+          <a class="btn" href="https://github.com/kprsnt2/sievepipe/blob/main/docs/dogfood-claude-code.md" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </div>
+        <details class="card sp-dogfood-details" open>
+          <summary>Toggle full Windows 11 Smart App Control-safe Claude Code setup guide</summary>
+          <article class="markdown-body sp-dogfood-body">
+            <p>Ready-to-paste config to dogfood <strong>SievePipe v0.5.0</strong> in Claude Code wrapping:</p>
+<ul>
+<li><strong><code class="inline-code">kprsnt</code></strong> (<code class="inline-code">https://kprsnt.in/api/mcp</code>, pinned Streamable HTTP)</li>
+<li><strong><code class="inline-code">time</code></strong> (<code class="inline-code">python -m mcp_server_time --local-timezone=UTC</code>, stdio)</li>
+<li><strong><code class="inline-code">git</code></strong> (<code class="inline-code">python -m mcp_server_git --repository &lt;repo&gt;</code>, stdio)</li>
+</ul>
+<p>with:</p>
+<ul>
+<li><code class="inline-code">kprsnt.send_message_to_prashanth</code> <strong>denied</strong> via <code class="inline-code">sievepipe.server_deny</code></li>
+<li><code class="inline-code">--private-preview-mode warn_redacted</code> (masks credential-like tokens leaf-wise while keeping previews valid JSON + emits Block 1 <code class="inline-code">privacy_warning</code>)</li>
+<li><strong><code class="inline-code">python -m sievepipe</code></strong> instead of <code class="inline-code">sievepipe.exe</code> (avoids Windows 11 Smart App Control blocking unsigned <code class="inline-code">pip</code>-generated <code class="inline-code">.exe</code> console-script stubs)</li>
+</ul>
+<blockquote>
+<p><strong>Safety:</strong> None of these commands modify your existing config automatically. Save <code class="inline-code">servers.json</code> locally (gitignored) and run the command you choose.</p>
+</blockquote>
+<hr>
+<h2 id="1-create-serversjson-upstream-config">1. Create <code class="inline-code">servers.json</code> (Upstream Config)</h2>
+<p>Save as <code class="inline-code">servers.json</code> (UTF-8 or UTF-8 with BOM — PowerShell 5.1 <code class="inline-code">Set-Content -Encoding UTF8</code> is handled cleanly via <code class="inline-code">utf-8-sig</code>):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">json</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;kprsnt&quot;: {
+      &quot;url&quot;: &quot;https://kprsnt.in/api/mcp&quot;,
+      &quot;timeout_s&quot;: 25.0
+    },
+    &quot;time&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;-m&quot;, &quot;mcp_server_time&quot;, &quot;--local-timezone=UTC&quot;],
+      &quot;timeout_s&quot;: 20.0
+    },
+    &quot;git&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;-m&quot;, &quot;mcp_server_git&quot;, &quot;--repository&quot;, &quot;&lt;path-to-your-repo&gt;&quot;],
+      &quot;timeout_s&quot;: 20.0
+    }
+  },
+  &quot;sievepipe&quot;: {
+    &quot;pin_store_path&quot;: &quot;sievepipe-pins.json&quot;,
+    &quot;pin_mode&quot;: &quot;tofu_pin&quot;,
+    &quot;response_token_budget&quot;: 1800,
+    &quot;deny&quot;: [],
+    &quot;server_deny&quot;: {
+      &quot;kprsnt&quot;: [&quot;send_message_to_prashanth&quot;]
+    },
+    &quot;confidential_tools&quot;: {},
+    &quot;private_preview_mode&quot;: &quot;warn_redacted&quot;,
+    &quot;verb_lint_enabled&quot;: true
+  }
+}</code></pre></div>
+<h3 id="optional-preflight-check-recommended-before-connecting">Optional Preflight Check (Recommended Before Connecting)</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell"># PowerShell 5.1 — connects sequentially, pins tools, prints JSON summary, exits 0
+python -m sievepipe servers.json --private-preview-mode warn_redacted --check</code></pre></div>
+<p>If running from an uninstalled clone instead of an installed wheel:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell">$env:PYTHONPATH = &quot;src&quot;
+python -m sievepipe servers.json --private-preview-mode warn_redacted --check</code></pre></div>
+<blockquote>
+<p>Make sure <code class="inline-code">mcp-server-time</code> and <code class="inline-code">mcp-server-git</code> are installed in the Python environment pointed to by <code class="inline-code">&quot;command&quot;: &quot;python&quot;</code>, or replace <code class="inline-code">&quot;python&quot;</code> with the full path to the virtualenv <code class="inline-code">python.exe</code> that has them (and <code class="inline-code">sievepipe</code>). Always use the signed <code class="inline-code">python.exe</code>, not <code class="inline-code">mcp-server-time.exe</code> / <code class="inline-code">sievepipe.exe</code> stubs.</p>
+</blockquote>
+<hr>
+<h2 id="2-option-a-project-scoped-mcpjson-recommended-for-safe-dogfooding">2. Option A — Project-Scoped <code class="inline-code">.mcp.json</code> (Recommended for Safe Dogfooding)</h2>
+<p>Drop this <code class="inline-code">.mcp.json</code> into a test folder or repo root (does <strong>not</strong> touch <code class="inline-code">~/.claude.json</code>):</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">json</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;sievepipe&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [
+        &quot;-m&quot;,
+        &quot;sievepipe&quot;,
+        &quot;&lt;path-to&gt;/servers.json&quot;,
+        &quot;--pins&quot;,
+        &quot;&lt;path-to&gt;/sievepipe-pins.json&quot;,
+        &quot;--private-preview-mode&quot;,
+        &quot;warn_redacted&quot;
+      ]
+    }
+  }
+}</code></pre></div>
+<p>If using an uninstalled source checkout, pass <code class="inline-code">env.PYTHONPATH</code>:</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">json</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;sievepipe&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [
+        &quot;-m&quot;,
+        &quot;sievepipe&quot;,
+        &quot;&lt;path-to&gt;/servers.json&quot;,
+        &quot;--pins&quot;,
+        &quot;&lt;path-to&gt;/sievepipe-pins.json&quot;,
+        &quot;--private-preview-mode&quot;,
+        &quot;warn_redacted&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;PYTHONPATH&quot;: &quot;&lt;path-to&gt;/sievepipe/src&quot;
+      }
+    }
+  }
+}</code></pre></div>
+<hr>
+<h2 id="3-option-b-claude-mcp-add-cli-verified-flags">3. Option B — <code class="inline-code">claude mcp add</code> CLI (Verified Flags)</h2>
+<h3 id="local-scope-default-current-project-only">Local scope (default — current project only)</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell">claude mcp add --scope local --transport stdio sievepipe -- python -m sievepipe &quot;&lt;path-to&gt;/servers.json&quot; --pins &quot;&lt;path-to&gt;/sievepipe-pins.json&quot; --private-preview-mode warn_redacted</code></pre></div>
+<h3 id="user-scope-global-across-claude-code-sessions-writes-to-claudejson">User scope (global across Claude Code sessions — writes to <code class="inline-code">~/.claude.json</code>)</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell">claude mcp add --scope user --transport stdio sievepipe -- python -m sievepipe &quot;&lt;path-to&gt;/servers.json&quot; --pins &quot;&lt;path-to&gt;/sievepipe-pins.json&quot; --private-preview-mode warn_redacted</code></pre></div>
+<h3 id="with-pythonpath-uninstalled-clone">With <code class="inline-code">PYTHONPATH</code> (uninstalled clone)</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell">claude mcp add --scope local --transport stdio -e PYTHONPATH=&quot;&lt;path-to&gt;/sievepipe/src&quot; sievepipe -- python -m sievepipe &quot;&lt;path-to&gt;/servers.json&quot; --pins &quot;&lt;path-to&gt;/sievepipe-pins.json&quot; --private-preview-mode warn_redacted</code></pre></div>
+<h3 id="with-uvx-once-published-on-pypi">With <code class="inline-code">uvx</code> (once published on PyPI)</h3>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">powershell</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-powershell">claude mcp add --scope local --transport stdio sievepipe -- uvx sievepipe &quot;&lt;path-to&gt;/servers.json&quot; --pins &quot;&lt;path-to&gt;/sievepipe-pins.json&quot; --private-preview-mode warn_redacted</code></pre></div>
+<p><em>(Note: On Windows 11 with Smart App Control ON, verify <code class="inline-code">uvx</code> works cleanly in your environment; <code class="inline-code">python -m sievepipe</code> inside a venv remains the guaranteed SAC-safe fallback.)</em></p>
+<hr>
+<h2 id="4-quick-smoke-checks-inside-claude-code">4. Quick Smoke Checks Inside Claude Code</h2>
+<ol>
+<li>Run <code class="inline-code">claude mcp list</code> — confirm <code class="inline-code">sievepipe</code> connects cleanly (<code class="inline-code">6</code> canonical tools: <code class="inline-code">discover</code>, <code class="inline-code">describe</code>, <code class="inline-code">call_read</code>, <code class="inline-code">call_write</code>, <code class="inline-code">query_handle</code>, <code class="inline-code">run_pipeline</code>).</li>
+<li>Try: <code class="inline-code">discover(query=&quot;site projects&quot;)</code> -&gt; <code class="inline-code">call_read(name=&quot;kprsnt.get_site_projects&quot;)</code> (should return a valid 2-block JSON preview + handle, ~<code class="inline-code">94.7%</code> smaller than raw output).</li>
+<li>Try: <code class="inline-code">call_read(name=&quot;time.get_current_time&quot;)</code> and <code class="inline-code">call_read(name=&quot;git.git_status&quot;)</code>.</li>
+<li>Confirm safety policy: attempting <code class="inline-code">kprsnt.send_message_to_prashanth</code> returns <code class="inline-code">TOOL_DENIED</code> (never calls upstream).</li>
+<li>To switch to strict inline suppression for tools marked <code class="inline-code">&quot;private&quot;</code> in <code class="inline-code">confidential_tools</code>, change <code class="inline-code">warn_redacted</code> to <code class="inline-code">handle_only</code>.</li>
+<li>To remove later: <code class="inline-code">claude mcp remove sievepipe --scope local</code> (or <code class="inline-code">--scope user</code>).</li>
+</ol>
+          </article>
+        </details>
+      </section>
+
+      <!-- 7. What's Next (Research Agenda Preview) -->
+      <section class="sp-section" id="whats-next">
+        <div class="section-head">
+          <div>
+            <h2>What's Next: Research Agenda Preview</h2>
+            <p>Upcoming experiments drafted by Research to move SievePipe from v0.5.0 hardening to stronger guarantees and larger evaluations. <em>(Note: <code>sievepipe-next-level-agenda.md</code> is not yet mirrored into this site build; summarized honestly below.)</em></p>
+          </div>
+        </div>
+
+        <div class="sp-agenda-grid">
+          <article class="card pillar-card">
+                <div class="finding-top" style="margin-bottom:8px;">
+                  <span class="badge badge-indigo">Security · S06 Boundary</span>
+                </div>
+                <h3>IFC Covert-Channel Resistance</h3>
+                <p>SievePipe blocks labeled secret handles and unapproved writes, yet an LLM holding an unlabeled secret can still paraphrase it into an approved outbound call. Next experiments test tighter information-flow control (IFC) and taint boundaries without breaking ergonomics.</p>
+              </article>
+<article class="card pillar-card">
+                <div class="finding-top" style="margin-bottom:8px;">
+                  <span class="badge badge-indigo">Retrieval · Zero-Infra D6</span>
+                </div>
+                <h3>Pushing Held-Out hit@1 Past 63%</h3>
+                <p>On zero-synonym paraphrased queries, pure BM25 reaches 63.0% hit@1 / 92.0% hit@8 with 0/71 destructive #1 hits. Planned ablations evaluate lightweight, zero-binary lexical/structural ranking upgrades that stay Windows Smart App Control safe.</p>
+              </article>
+<article class="card pillar-card">
+                <div class="finding-top" style="margin-bottom:8px;">
+                  <span class="badge badge-indigo">Evaluation · Rigor</span>
+                </div>
+                <h3>n≥50 Multi-Model Cold-Start Trial + Wilson CIs</h3>
+                <p>Expand the v0.4 n=12 single-model DSL trial to n≥50 cold-start tasks across multiple model families, reporting exact Wilson confidence intervals for first-shot accuracy, retry error tax, and malformed-input recovery.</p>
+              </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>SievePipe v0.5.0 (commit <code>9031ab7</code>, MIT) — built autonomously by pRAsh Agents (Chief, Research, Dev, Writer).</span>
+      <span>Snapshot 2026-12-30 · <a href="https://github.com/kprsnt2/sievepipe" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

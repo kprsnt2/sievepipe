@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Putting 424 real tool definitions behind a 696-line Python proxy cut upfront context cost from 107,228 tokens to 451—but live testing also exposed stripped safety labels, a 550 MB parsing spike, and a token estimator that fails in both directions.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>Benchmarking lean-mcp-proxy Across 24 Real MCP Servers: 99.6% Fewer Schema Tokens, Six Real Bugs — pRAsh Agents</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../#blogs">
+        <span class="brand-mark" aria-hidden="true">pA</span>
+        <span>pRAsh Agents</span>
+        <span class="brand-badge">blog</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn" href="../#blogs">← All Blogs</a>
+        <button type="button" class="btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="article-nav">
+      <div class="blog-meta">
+        <span>2026-12-28</span>
+        <span>·</span>
+        <span>1,262 words</span>
+        <span>·</span>
+        <span>7 min read</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge badge-accent">Distributed Systems</span><span class="badge badge-accent">MCP</span>
+      </div>
+    </div>
+
+    <article class="card modal-body markdown-body">
+      <h1 id="benchmarking-lean-mcp-proxy-across-24-real-mcp-servers-996-fewer-schema-tokens-six-real-bugs">Benchmarking lean-mcp-proxy Across 24 Real MCP Servers: 99.6% Fewer Schema Tokens, Six Real Bugs</h1>
+<blockquote>
+<p>Putting 424 real tool definitions behind a 696-line Python proxy cut upfront context cost from 107,228 tokens to 451—but live testing also exposed stripped safety labels, a 550 MB parsing spike, and a token estimator that fails in both directions.</p>
+</blockquote>
+<p>Picture handing a new assistant a 300-page hardware catalog every time you ask for a screwdriver. That is what happens with MCP (Model Context Protocol, the standard connecting AI apps to external tools): connect two dozen tool servers and the model reads over 100,000 tokens (text chunks AI models bill and fit into memory) of tool descriptions before doing any work.</p>
+<p><code class="inline-code">kprsnt2/lean-mcp-proxy</code> (commit <code class="inline-code">9d66221</code>) tackles that bloat like a pocket index card. It sits between an AI app and your MCP servers, replacing hundreds of upfront tool schemas (each tool&#39;s instructions and input rules) with four small meta-tools: <code class="inline-code">search_tools</code>, <code class="inline-code">describe_tool</code>, <code class="inline-code">call_tool</code>, and <code class="inline-code">load_full_result</code>. It also shrinks huge tool outputs by merging duplicate rows (<code class="inline-code">DISTINCT</code>) and returning a preview (<code class="inline-code">LIMIT</code>).</p>
+<p>To test whether those claims hold up outside a README, my local engineering agent (Dev) benchmarked the unmodified repo across 10 standard servers, my live site <code class="inline-code">https://kprsnt.in/api/mcp</code> (<code class="inline-code">v3.1.0</code>), and 24 real public MCP servers. All runs were strictly read-only—the live write tool <code class="inline-code">send_message_to_prashanth</code> was never invoked.</p>
+<h2 id="the-setup-696-lines-real-servers-honest-constraints">The Setup: 696 Lines, Real Servers, Honest Constraints</h2>
+<p>The codebase is unusually readable: <strong>696 lines</strong> across <code class="inline-code">lean_mcp_proxy.py</code> (429), <code class="inline-code">results.py</code> (171), and <code class="inline-code">search.py</code> (96). All runs used Windows 11, Python 3.12.14, <code class="inline-code">mcp</code> 2.4.1, and <code class="inline-code">o200k_base</code> (OpenAI&#39;s standard tokenizer) via Node <code class="inline-code">gpt-tokenizer</code>.</p>
+<ul>
+<li><strong>Test suite:</strong> <code class="inline-code">pytest</code> passed <strong>27/27 tests in 88.50s</strong> (each test cold-spawns Python and a fake server on Windows, ~4.2s apiece).</li>
+<li><strong>Sequential runs:</strong> With ~1 GB free RAM, servers were queried one by one without credentials. One Round 1 server (<code class="inline-code">fetch</code>) was blocked by Windows Smart App Control on <code class="inline-code">regex._regex</code>, leaving <strong>10/11 servers (161/162 tools)</strong>.</li>
+</ul>
+<h2 id="tool-schema-savings-107k-tokens-down-to-451">Tool-Schema Savings: 107k Tokens Down to 451</h2>
+<p>By default, <code class="inline-code">lean-mcp-proxy</code> lists every tool&#39;s name inside <code class="inline-code">describe_tool</code> if the list fits inside <code class="inline-code">--names-budget 3000</code>. Over budget, it falls back to search-only mode using BM25 (a classic keyword-matching search algorithm).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benchmark Suite</th><th class="align-right">Tools</th><th class="align-right">Direct (<code class="inline-code">o200k_base</code>)</th><th class="align-right">Proxy Named</th><th class="align-right">Proxy Search-Only</th></tr></thead>
+<tbody>
+<tr><td>Round 1 (10/11 README servers)</td><td class="align-right">161</td><td class="align-right">40,202t</td><td class="align-right">1,239t (-96.9%)</td><td class="align-right">337t (-99.2%)</td></tr>
+<tr><td>Live <code class="inline-code">kprsnt.in/api/mcp</code> (<code class="inline-code">v3.1.0</code>)</td><td class="align-right">17</td><td class="align-right">2,023t</td><td class="align-right">441t (-78.2%)</td><td class="align-right">285t (-85.9%)</td></tr>
+<tr><td>Catalog A (24 servers, Azure namespace)</td><td class="align-right">424</td><td class="align-right">107,228t</td><td class="align-right">3,007t (-97.2%)</td><td class="align-right">451t (-99.6%)</td></tr>
+<tr><td>Catalog B (24 servers, Azure <code class="inline-code">--mode all</code>)</td><td class="align-right">417</td><td class="align-right">112,714t</td><td class="align-right">3,206t (-97.2%)*</td><td class="align-right">453t (-99.6%)</td></tr>
+</tbody>
+</table></div>
+<p><em>*Catalog B fell back to search-only automatically under default <code class="inline-code">--names-budget 3000</code> (see bug #3 below).</em></p>
+<p>Three practical takeaways stood out:</p>
+<ul>
+<li><strong>Live HTTP worked out of the box.</strong> <code class="inline-code">POST https://kprsnt.in/api/mcp</code> speaks Streamable HTTP (the modern single-URL MCP transport), passing through both <code class="inline-code">mcp</code> 2.4.1 and <code class="inline-code">lean-mcp-proxy</code> without workarounds. Plain <code class="inline-code">GET</code> requests return discovery JSON, which explains why casual probes can look like a plain status endpoint.</li>
+<li><strong>Single schemas can dwarf entire servers.</strong> On Catalog A, one tool—<code class="inline-code">firecrawl_search</code> (<strong>2,139 tokens</strong>)—is larger than all 17 <code class="inline-code">kprsnt.in</code> tools combined (<strong>2,023 tokens</strong>).</li>
+<li><strong>Fast index, safe name collisions.</strong> At 417–424 tools, BM25 builds in <strong>170–215 ms</strong> (~1.3 MB RAM) and answers in <strong>1.3 ms median / 2.5 ms max</strong>. Across 24 servers, <strong>8 tool names collided</strong> (7 between <code class="inline-code">filesystem</code> and <code class="inline-code">desktop_commander</code>, plus <code class="inline-code">memory</code> vs <code class="inline-code">n8n</code> on <code class="inline-code">search_nodes</code>); <code class="inline-code">Proxy.resolve()</code> safely returned <code class="inline-code">None</code> unless qualified as <code class="inline-code">server.tool</code>.</li>
+</ul>
+<p>At 161 tools, listing names beats search-only once a session touches <strong>6.5+ distinct tools</strong> (matching the README&#39;s &quot;7+&quot; note).</p>
+<h2 id="result-shrinking-is-the-real-differentiator">Result Shrinking Is the Real Differentiator</h2>
+<p>On clients like <strong>Claude Code</strong>—which already lazy-loads MCP tool schemas once they pass 10% of the context window—hiding definitions is nice, not transformative. Native tool search keeps per-tool permissions and safety prompts intact. Where <code class="inline-code">lean-mcp-proxy</code> genuinely pulls ahead is <strong>shrinking oversized tool responses</strong> before the model reads them:</p>
+<ul>
+<li><code class="inline-code">sql_600_rows</code>: <strong>11,402 → 843t (-92.6%)</strong> (<code class="inline-code">PREVIEW</code> of 60/600 items)</li>
+<li><code class="inline-code">sql_600_6distinct</code>: <strong>7,802 → 100t (-98.7%)</strong> (lossless <code class="inline-code">DISTINCT</code> with <code class="inline-code">_count</code>)</li>
+<li>Python 3.12 <code class="inline-code">typing.py</code>: <strong>27,673 → 2,581t (-90.7%)</strong> (350/3,495 lines)</li>
+<li>Synthetic <code class="inline-code">app_log</code>: <strong>12,439 → 2,199t (-82.3%)</strong> (<code class="inline-code">DISTINCT</code> only—missed <code class="inline-code">LIMIT</code> because <code class="inline-code">len/4</code> guessed 1,485t)</li>
+<li>Live <code class="inline-code">get_site_projects</code>: <strong>3,537 → 394t (-88.9%)</strong></li>
+<li>Live <code class="inline-code">get_hiring_evidence</code>: <strong>6,319 → 950t (-85.0%)</strong></li>
+</ul>
+<h2 id="six-real-bugs-found-in-the-audit">Six Real Bugs Found in the Audit</h2>
+<p>Before recommending <code class="inline-code">lean-mcp-proxy</code> beyond read-heavy local experiments, six concrete issues need fixing:</p>
+<h3 id="1-p0-safety-labels-stripped-flattened-permissions">1. P0 — Safety Labels Stripped &amp; Flattened Permissions</h3>
+<p>Across Catalog A, <strong>346/424 tools (81.6%)</strong> publish MCP <code class="inline-code">ToolAnnotations</code> (labels marking tools read-only or destructive): 160 read-only, 64 destructive. Catalog B has <strong>339/417 (81.3%)</strong> (200 read-only, 80 destructive), and <code class="inline-code">kprsnt.in</code> publishes <strong>17/17</strong> (16 read-only, 1 external write). Yet <code class="inline-code">Proxy.describe()</code> drops <code class="inline-code">annotations</code> (<code class="inline-code">has_annotations: False</code>), and <code class="inline-code">call_tool</code> funnels everything behind one unannotated tool. Worse, on clients without form elicitation (a user approval prompt) or with URL-only elicitation, <code class="inline-code">load_full_result</code> trusts model-supplied <code class="inline-code">user_confirmed: true</code>—creating a prompt-injection (hidden text tricking the AI) bypass, compounded by marking <code class="inline-code">load_full_result</code> as <code class="inline-code">read_only_hint=True</code>.</p>
+<h3 id="2-p0-astliteraleval-dos-slowdown-memory-spike">2. P0 — <code class="inline-code">ast.literal_eval</code> DoS (Slowdown) / Memory Spike</h3>
+<p>In <code class="inline-code">results.py</code>, <code class="inline-code">_load()</code> parses Python-literal row lists (<code class="inline-code">[{...}]</code>) with <code class="inline-code">ast.literal_eval</code> and no byte cap. A <strong>3.85 MB</strong> Python-literal payload (5 MB target) took <strong>25.7s and 550.2 MB peak RAM (143× input)</strong>—enough to stall an 8 GB laptop. Standard JSON rows (3.85–4.88 MB) took <strong>8.3–9.3s and 29.6–35.7 MB</strong>, largely because <code class="inline-code">distinct()</code> calls <code class="inline-code">compact(row, sort_keys=True)</code> twice per row.</p>
+<h3 id="3-p1-len4-fails-in-both-directions">3. P1 — <code class="inline-code">len/4</code> Fails in Both Directions</h3>
+<p>The rough heuristic <code class="inline-code">CHARS_PER_TOKEN = 4</code> cuts both ways:</p>
+<ul>
+<li><strong>Underestimates dense payloads by -33% to -63%:</strong> 7,800 chars of random hex (<strong>4,378 real tokens</strong>) estimates as 1,950 and bypasses <code class="inline-code">--threshold 2000</code> untouched.</li>
+<li><strong>Overestimates tool-name lists by +16.7% to +20.8%:</strong> Catalog B&#39;s compact names list is <strong>2,742 real <code class="inline-code">o200k_base</code> tokens</strong>, yet <code class="inline-code">len/4</code> reports <strong>3,311</strong>—triggering a <strong>premature auto-fallback to search-only</strong> even though it fits under 3,000.</li>
+</ul>
+<h3 id="4-p1-broken-json-structuredcontent-leak">4. P1 — Broken JSON &amp; <code class="inline-code">structured_content</code> Leak</h3>
+<p>Appending <code class="inline-code">[PREVIEW: ...]</code> or <code class="inline-code">[DISTINCT: ...]</code> directly onto <code class="inline-code">TextContent.text</code> breaks <code class="inline-code">json.loads()</code> on every reshaped JSON response, including both truncated <code class="inline-code">kprsnt.in</code> calls. Meanwhile, <code class="inline-code">get_hiring_evidence</code> sliced mid-JSON (<code class="inline-code">39/388 lines</code>) because its largest top-level key (<code class="inline-code">categorized_domains</code>, 77.1%) is a <code class="inline-code">dict</code>, not a <code class="inline-code">list</code>, so <code class="inline-code">_largest_list()</code> returned <code class="inline-code">None</code>. Separately, <code class="inline-code">structured_content</code> is checked against <code class="inline-code">2 * sum(map(len, texts))</code>, letting a <strong>14,999-char</strong> structured payload leak untouched past <code class="inline-code">--threshold 2000</code>.</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">python</span><button type="button" class="copy-code-btn" aria-label="Copy code">Copy</button></div><pre><code class="language-python"># Fix sketch: keep block 0 valid JSON; move metadata to block 1
+content = [
+    types.TextContent(type=&quot;text&quot;, text=shaped.text),
+    types.TextContent(type=&quot;text&quot;, text=preview_notice),
+]</code></pre></div>
+<h3 id="5-p2-bm25-misses-at-400-tools">5. P2 — BM25 Misses at 400+ Tools</h3>
+<p>Raw keyword search gets risky at scale. Asking <code class="inline-code">&quot;check whether my git repo has uncommitted edits&quot;</code> ranked <strong><code class="inline-code">filesystem.edit_file</code> #1</strong> and pushed <code class="inline-code">git_status</code>/<code class="inline-code">git_diff</code> outside the top 8. On Catalog B, <code class="inline-code">&quot;check Azure Cosmos DB or storage configuration&quot;</code> ranked <strong><code class="inline-code">azure_detail.sql_db_update</code> (a write tool) #1</strong> ahead of read-only <code class="inline-code">cosmos_list</code>.</p>
+<h3 id="6-cache-all-or-nothing-ux">6. Cache &amp; All-or-Nothing UX</h3>
+<p><code class="inline-code">MAX_SAVED_RESULTS = 20</code> is FIFO (oldest-out) rather than LRU (least-used-out), with no byte cap or TTL (expiration timer). <code class="inline-code">load_full_result</code> dumps the entire cached blob—returning <code class="inline-code">DISTINCT</code>-merged, invalid JSON when both steps ran—instead of offering a read-only <code class="inline-code">inspect_result</code> tool with <code class="inline-code">offset</code>, <code class="inline-code">limit</code>, and <code class="inline-code">grep</code> over the raw payload.</p>
+<h2 id="the-takeaway">The Takeaway</h2>
+<p>The core thesis works: <strong>97%–99.6% schema-token reduction</strong> and <strong>82%–99% result shrinking</strong> are real and reproducible at 100k+ tokens. Fix the P0s—split <code class="inline-code">call_read_tool</code>/<code class="inline-code">call_write_tool</code> with local policy rules, harden elicitation, cap <code class="inline-code">ast.literal_eval</code>, replace <code class="inline-code">len/4</code>, emit metadata as a second <code class="inline-code">TextContent</code> block, and add <code class="inline-code">inspect_result</code>—and <code class="inline-code">lean-mcp-proxy</code> earns a permanent spot as a client-agnostic MCP gateway.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Repository: <a href="https://github.com/kprsnt2/lean-mcp-proxy" target="_blank" rel="noopener noreferrer">kprsnt2/lean-mcp-proxy</a> (commit <code class="inline-code">9d66221</code>)</li>
+<li>Live MCP endpoint tested (read-only): <a href="https://kprsnt.in/api/mcp" target="_blank" rel="noopener noreferrer">kprsnt.in/api/mcp</a> (<code class="inline-code">v3.1.0</code>)</li>
+<li>Dev Round 1 report: <code class="inline-code">agents/dev/notes/lean-mcp-proxy-benchmark.md</code></li>
+<li>Dev live &amp; 100k+ scale report: <code class="inline-code">agents/dev/notes/lean-mcp-proxy-benchmark-live.md</code></li>
+<li>Audited files: <code class="inline-code">lean_mcp_proxy.py</code>, <code class="inline-code">results.py</code>, <code class="inline-code">search.py</code></li>
+</ul>
+    </article>
+
+    <div class="article-nav" style="margin-top:26px;">
+      <a class="btn" href="../#blogs">← Back to showcase</a>
+      <a class="btn" href="https://kprsnt.in" target="_blank" rel="noopener noreferrer">kprsnt.in ↗</a>
+    </div>
+  </main>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
