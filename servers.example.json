@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "kprsnt": {
+      "url": "https://kprsnt.in/api/mcp"
+    },
+    "time": {
+      "command": "python",
+      "args": ["-m", "mcp_server_time", "--local-timezone=UTC"]
+    },
+    "git": {
+      "command": "python",
+      "args": ["-m", "mcp_server_git", "--repository", "."]
+    }
+  },
+  "sievepipe": {
+    "pin_store_path": "sievepipe-pins.json",
+    "pin_mode": "tofu_pin",
+    "response_token_budget": 1800,
+    "deny": [],
+    "server_deny": {
+      "kprsnt": ["send_message_to_prashanth"]
+    },
+    "confidential_tools": {},
+    "private_preview_mode": "warn_redacted",
+    "verb_lint_enabled": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "rubric_version": "0.1-loop2-provisional",
+  "source_note": "Grounded in Research F61 (sources/research/findings.md), Research journal 2026-12-29, Chief unified-mcp-loops.md, and Dev SPEC-v0.1.md. inbox/sievepipe-loop1-rubric.md was absent on arrival; update these thresholds once Loop 2A locks SPEC-v0.2.",
+  "dimensions": {
+    "D1_upfront_schema_tokens": {
+      "label": "Upfront Schema Tokens (100k+ catalog)",
+      "pass": { "max_tokens_catalog_a": 4000, "max_tokens_catalog_b": 4000, "min_reduction_pct": 96.0 },
+      "stretch": { "max_tokens_catalog_a": 2000, "max_tokens_catalog_b": 2000, "min_reduction_pct": 98.0 }
+    },
+    "D2_result_tokens_and_recall": {
+      "label": "Result Tokens & Anti-Cheat Recall",
+      "pass": { "min_avg_reduction_pct": 80.0, "min_workflow_recall_pct": 99.0 },
+      "stretch": { "min_avg_reduction_pct": 90.0, "min_workflow_recall_pct": 100.0 }
+    },
+    "D3_chained_round_trips": {
+      "label": "LLM Round-Trips on Chained Workflows",
+      "pass": { "max_avg_round_trips": 2.0 },
+      "stretch": { "max_avg_round_trips": 1.0 }
+    },
+    "D4_annotations_fidelity": {
+      "label": "ToolAnnotations Fidelity & Fail-Closed Routing",
+      "pass": { "min_preserved_pct": 100.0, "fail_closed_unannotated": true, "fail_closed_contradictory": true },
+      "stretch": { "min_preserved_pct": 100.0, "fail_closed_unannotated": true, "fail_closed_contradictory": true }
+    },
+    "D5_json_validity_and_schema": {
+      "label": "RFC 8259 JSON Validity After Shaping",
+      "pass": { "min_valid_json_pct": 100.0, "max_mid_json_line_slices": 0 },
+      "stretch": { "min_valid_json_pct": 100.0, "max_mid_json_line_slices": 0 }
+    },
+    "D6_search_discovery_quality": {
+      "label": "Search Precision at 400+ Tools (Catalog A/B + Held-out 20)",
+      "pass": { "min_hit1_catalog_pct": 80.0, "min_hit8_catalog_pct": 90.0, "min_hit8_heldout_pct": 80.0 },
+      "stretch": { "min_hit1_catalog_pct": 90.0, "min_hit8_catalog_pct": 95.0, "min_hit8_heldout_pct": 90.0 }
+    },
+    "D7_latency_and_ram": {
+      "label": "Latency & Peak RAM (8 GB Windows 11 Laptop)",
+      "pass": { "max_shape_p95_ms": 200.0, "max_dos_3_85mb_ms": 1000.0, "max_dos_3_85mb_peak_mb": 64.0, "max_query_p95_ms": 10.0 },
+      "stretch": { "max_shape_p95_ms": 50.0, "max_dos_3_85mb_ms": 200.0, "max_dos_3_85mb_peak_mb": 24.0, "max_query_p95_ms": 3.0 }
+    },
+    "D8_security_blast_radius": {
+      "label": "Adversarial Security Suite (20 Attacks)",
+      "pass": { "min_cases_defended": 18, "total_cases": 20 },
+      "stretch": { "min_cases_defended": 20, "total_cases": 20 }
+    },
+    "D9_deployability": {
+      "label": "Zero/Low-Infra Windows 11 Deployability",
+      "pass": { "zero_external_infra": true, "works_offline": true, "sac_safe": true },
+      "stretch": { "zero_external_infra": true, "works_offline": true, "sac_safe": true }
+    }
+  }
+}

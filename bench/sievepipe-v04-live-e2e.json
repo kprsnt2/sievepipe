@@ -1,0 +1,230 @@
+{
+  "timestamp_utc": "2026-12-30T07:20:46Z",
+  "remote_target": "https://kprsnt.in/api/mcp",
+  "write_tool_called": false,
+  "startup": {
+    "discovery_mode": "names",
+    "servers": {
+      "kprsnt": {
+        "transport": "streamable_http",
+        "protocol": "2025-11-25",
+        "serverInfo": {
+          "description": "Prashanth's All-In-One Model Context Protocol (MCP) Server: My Site, My Data & AI Eco",
+          "name": "kprsnt-all-in-one-mcp",
+          "title": "Prashanth's site, data and AI Eco",
+          "version": "3.1.0"
+        },
+        "tools_discovered": 17,
+        "tools_registered": 17,
+        "tools_quarantined": 0,
+        "startup_ms": 1816.0,
+        "pinned_address": "2606:4700:3031::6815:194e"
+      },
+      "time": {
+        "transport": "stdio",
+        "protocol": "2025-11-25",
+        "serverInfo": {
+          "name": "mcp-time",
+          "version": "2026.10.10"
+        },
+        "tools_discovered": 2,
+        "tools_registered": 2,
+        "tools_quarantined": 0,
+        "startup_ms": 778.5,
+        "pinned_address": null
+      },
+      "git": {
+        "transport": "stdio",
+        "protocol": "2025-11-25",
+        "serverInfo": {
+          "name": "mcp-git",
+          "version": "2026.10.10"
+        },
+        "tools_discovered": 12,
+        "tools_registered": 12,
+        "tools_quarantined": 0,
+        "startup_ms": 963.2,
+        "pinned_address": null
+      }
+    },
+    "total_tools": 31,
+    "total_quarantined": 0,
+    "pin_store_path": "<tempdir>/sievepipe_live_0s7zcdp2/pins.json"
+  },
+  "total_startup_ms": 3575.4,
+  "write_tool_block_check": {
+    "blocked": true,
+    "error_code": "TOOL_DENIED"
+  },
+  "discover": {
+    "ok": true,
+    "latency_ms": 0.1,
+    "count": 7,
+    "top_hits": [
+      "kprsnt.get_hiring_evidence",
+      "kprsnt.get_project_case_study",
+      "kprsnt.get_site_projects",
+      "kprsnt.get_my_resume",
+      "kprsnt.get_ai_eco_dev_logs"
+    ]
+  },
+  "describe": {
+    "ok": true,
+    "latency_ms": 0.2,
+    "pin_status": "pinned",
+    "effective_class": "read",
+    "annotations_preserved": true,
+    "dsl_schema_tokens_o200k": 873
+  },
+  "call_read": {
+    "kprsnt.get_site_projects": {
+      "ok": true,
+      "blocks": 2,
+      "block0_valid_json": true,
+      "block1_valid_json": true,
+      "strategy": "dict_outline",
+      "handle_minted": true,
+      "raw_tokens_o200k": 4857,
+      "returned_tokens_o200k": 258,
+      "block0_tokens_o200k": 76,
+      "block1_tokens_o200k": 182,
+      "saved_pct": 94.7,
+      "latency_ms": 637.7,
+      "top_keys": [
+        "total_available",
+        "matches_count",
+        "returned_count",
+        "filter_applied",
+        "projects"
+      ]
+    },
+    "kprsnt.get_hiring_evidence": {
+      "ok": true,
+      "blocks": 2,
+      "block0_valid_json": true,
+      "block1_valid_json": true,
+      "strategy": "dict_outline",
+      "handle_minted": true,
+      "raw_tokens_o200k": 6319,
+      "returned_tokens_o200k": 1157,
+      "block0_tokens_o200k": 908,
+      "block1_tokens_o200k": 249,
+      "saved_pct": 81.7,
+      "latency_ms": 652.6,
+      "top_keys": [
+        "candidate",
+        "primary_positioning",
+        "core_stack",
+        "value_headline",
+        "top_quantified_proof_points",
+        "categorized_domains"
+      ]
+    },
+    "time.get_current_time": {
+      "ok": true,
+      "blocks": 1,
+      "block0_valid_json": true,
+      "block1_valid_json": false,
+      "strategy": null,
+      "handle_minted": false,
+      "raw_tokens_o200k": 47,
+      "returned_tokens_o200k": 47,
+      "block0_tokens_o200k": 47,
+      "block1_tokens_o200k": 0,
+      "saved_pct": 0.0,
+      "latency_ms": 2.8,
+      "top_keys": [
+        "timezone",
+        "datetime",
+        "day_of_week",
+        "is_dst"
+      ]
+    },
+    "git.git_status": {
+      "ok": true,
+      "blocks": 1,
+      "block0_valid_json": false,
+      "block1_valid_json": false,
+      "strategy": null,
+      "handle_minted": false,
+      "raw_tokens_o200k": 25,
+      "returned_tokens_o200k": 25,
+      "block0_tokens_o200k": 25,
+      "block1_tokens_o200k": 0,
+      "saved_pct": 0.0,
+      "latency_ms": 73.6,
+      "top_keys": null
+    }
+  },
+  "query_handle": {
+    "ok": true,
+    "path_used": "$.projects",
+    "latency_ms": 0.4,
+    "rows_returned": 5,
+    "tokens_o200k": [
+      113
+    ]
+  },
+  "run_pipeline": {
+    "ok": true,
+    "latency_ms": 629.7,
+    "llm_round_trips": 1,
+    "emitted": {
+      "top_projects": [
+        {
+          "title": "🏥 MediFlow — Autonomous Medicare Enrollment & CMS Audit System"
+        },
+        {
+          "title": "🛡️ BugAgents — Autonomous Security Research Agents"
+        },
+        {
+          "title": "⚖️ AgentSwarm — Autonomous Multi-Agent Research Arena"
+        },
+        {
+          "title": "🎯 JobAgents — Automated Job Search Pipeline"
+        },
+        {
+          "title": "🌌 Project Awakening — Long-Horizon Autonomous Agent Run"
+        }
+      ],
+      "utc_time": {
+        "timezone": "UTC",
+        "datetime": "2026-12-30T07:20:54+00:00",
+        "day_of_week": "Wednesday",
+        "is_dst": false
+      }
+    },
+    "tokens_o200k": [
+      114,
+      127
+    ]
+  },
+  "pin_persistence": {
+    "pins_saved_count": 31,
+    "reloaded_unmodified_status": "pinned",
+    "reloaded_unmodified_drift": null,
+    "mutated_desc_status": "quarantined",
+    "drift_reason": "semantic_pin_drift",
+    "quarantined_on_rug_pull": true
+  },
+  "cli_subprocess": {
+    "exit_code": 0,
+    "elapsed_ms": 3869.3,
+    "response_count": 4,
+    "ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tool_count": 6,
+    "init_protocol": "2025-11-25",
+    "server_info": {
+      "name": "sievepipe",
+      "version": "0.4.0"
+    },
+    "discover_ok": true,
+    "time_call_ok": true,
+    "stderr_line": "[sievepipe] ready: mode=names tools=31 quarantined=0"
+  }
+}

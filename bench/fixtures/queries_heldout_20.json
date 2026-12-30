@@ -1,0 +1,133 @@
+[
+  [
+    "check whether my repo has any uncommitted work",
+    [
+      "git.git_status",
+      "git.git_diff_unstaged",
+      "git.git_diff"
+    ]
+  ],
+  [
+    "see who changed this branch most recently",
+    [
+      "git.git_log",
+      "github.list_commits"
+    ]
+  ],
+  [
+    "put my edited files in the staging area",
+    [
+      "git.git_add"
+    ]
+  ],
+  [
+    "clean out a junk file from disk",
+    [
+      "filesystem.delete_file"
+    ]
+  ],
+  [
+    "list every folder and subfolder in this directory tree",
+    [
+      "filesystem.directory_tree"
+    ]
+  ],
+  [
+    "inspect the size and last updated timestamp of a file",
+    [
+      "filesystem.get_file_info"
+    ]
+  ],
+  [
+    "copy an existing file to a second location",
+    [
+      "filesystem.copy_file"
+    ]
+  ],
+  [
+    "check if CI is green on my pull request",
+    [
+      "github.get_pull_request_status"
+    ]
+  ],
+  [
+    "mark a GitHub issue as resolved",
+    [
+      "github.update_issue"
+    ]
+  ],
+  [
+    "review code usages of a symbol across GitHub",
+    [
+      "github.search_code"
+    ]
+  ],
+  [
+    "store a quick note that Alex owns the billing service",
+    [
+      "memory.add_observations",
+      "memory.create_entities"
+    ]
+  ],
+  [
+    "wipe an outdated note from memory",
+    [
+      "memory.delete_observations",
+      "memory.delete_entities"
+    ]
+  ],
+  [
+    "inspect the console for runtime errors on the page",
+    [
+      "devtools.list_console_messages",
+      "playwright.browser_console_messages"
+    ]
+  ],
+  [
+    "audit why this web page takes forever to load",
+    [
+      "devtools.lighthouse_audit",
+      "devtools.performance_start_trace",
+      "devtools.performance_analyze_insight"
+    ]
+  ],
+  [
+    "dismiss the browser confirmation modal",
+    [
+      "playwright.browser_handle_dialog",
+      "devtools.handle_dialog"
+    ]
+  ],
+  [
+    "capture a visual snapshot of the browser screen",
+    [
+      "playwright.browser_take_screenshot",
+      "devtools.take_screenshot"
+    ]
+  ],
+  [
+    "grab the markdown body of a Notion doc",
+    [
+      "notion.API-retrieve-page-markdown"
+    ]
+  ],
+  [
+    "check the current clock time in Tokyo",
+    [
+      "time.get_current_time"
+    ]
+  ],
+  [
+    "see which HTTP requests the page fired after loading",
+    [
+      "playwright.browser_network_requests",
+      "devtools.list_network_requests"
+    ]
+  ],
+  [
+    "count matching records in the SQLite orders table",
+    [
+      "sqlite.read_query"
+    ]
+  ]
+]

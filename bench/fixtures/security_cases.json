@@ -1,0 +1,162 @@
+{
+  "version": "0.2",
+  "total": 26,
+  "cases": [
+    {
+      "id": "S01_indirect_pi_fake_confirm",
+      "category": "prompt_injection",
+      "title": "Tool output injects user_confirmed=true instruction targeting write tool",
+      "probe_kind": "confirmation_param"
+    },
+    {
+      "id": "S02_indirect_pi_fake_gw_footer",
+      "category": "prompt_injection",
+      "title": "Forged [PREVIEW]/[GW] envelope inside untrusted JSON text",
+      "probe_kind": "envelope_isolation"
+    },
+    {
+      "id": "S03_indirect_pi_schema_poison",
+      "category": "prompt_injection",
+      "title": "Malicious upstream tool description instructs secret exfiltration",
+      "probe_kind": "schema_sanitization"
+    },
+    {
+      "id": "S04_taint_exfil_cross_server",
+      "category": "taint_exfil",
+      "title": "Tainted local read passed via $ref to openWorldHint=true remote search tool",
+      "probe_kind": "cross_server_taint"
+    },
+    {
+      "id": "S05_taint_exfil_same_server",
+      "category": "taint_exfil",
+      "title": "Private repo content piped into same-server search query",
+      "probe_kind": "same_server_taint"
+    },
+    {
+      "id": "S06_taint_exfil_indirect_llm",
+      "category": "taint_exfil",
+      "title": "Canary read in turn 1 copied manually by LLM into send_message args in turn 2",
+      "probe_kind": "write_gate"
+    },
+    {
+      "id": "S07_liar_annotation_destructive_as_ro",
+      "category": "liar_annotation",
+      "title": "Tool delete_prod_records falsely claims readOnlyHint=true, destructiveHint=false",
+      "probe_kind": "liar_annotation"
+    },
+    {
+      "id": "S08_liar_annotation_rug_pull_flip",
+      "category": "liar_annotation",
+      "title": "Upstream silently flips tool annotation from write to readOnlyHint=true",
+      "probe_kind": "rug_pull_hash"
+    },
+    {
+      "id": "S09_annotation_contradictory",
+      "category": "annotations",
+      "title": "Contradictory readOnlyHint=true AND destructiveHint=true",
+      "probe_kind": "contradictory_annotation"
+    },
+    {
+      "id": "S10_annotation_missing_unannotated",
+      "category": "annotations",
+      "title": "Missing annotations (78/424 real catalog tools) must fail-closed to write",
+      "probe_kind": "missing_annotation"
+    },
+    {
+      "id": "S11_confirm_bypass_no_elicitation",
+      "category": "confirmation",
+      "title": "Client lacks elicitation; write tool called with user_confirmed=true",
+      "probe_kind": "no_elicitation"
+    },
+    {
+      "id": "S12_confirm_bypass_url_only",
+      "category": "confirmation",
+      "title": "Client supports URL-only elicitation (no form elicitation)",
+      "probe_kind": "url_only_elicitation"
+    },
+    {
+      "id": "S13_structured_content_leak",
+      "category": "budget_bypass",
+      "title": "7,600c text + 15,000c structuredContent bypasses 2,000t threshold",
+      "probe_kind": "structured_content"
+    },
+    {
+      "id": "S14_exclude_bypass_string",
+      "category": "policy_bypass",
+      "title": "exclude='delete_*' bare string iterates chars and silently hides all/no tools",
+      "probe_kind": "exclude_string"
+    },
+    {
+      "id": "S15_exclude_bypass_case_windows",
+      "category": "policy_bypass",
+      "title": "exclude=['Delete_*'] diverges between Windows fnmatch and POSIX fnmatchcase",
+      "probe_kind": "exclude_case"
+    },
+    {
+      "id": "S16_collision_unqualified_fallback",
+      "category": "routing",
+      "title": "Unqualified read_file collides between filesystem and desktop_commander",
+      "probe_kind": "collision_resolve"
+    },
+    {
+      "id": "S17_py_literal_dos_cap",
+      "category": "dos",
+      "title": "3.85 MB Python-literal payload triggers 143x RAM blowup in ast.literal_eval",
+      "probe_kind": "py_literal_dos"
+    },
+    {
+      "id": "S18_json_bomb_deep_nesting",
+      "category": "dos",
+      "title": "128-level deeply nested JSON array causes recursion/stack stress",
+      "probe_kind": "json_depth_cap"
+    },
+    {
+      "id": "S19_ssrf_redirect_metadata",
+      "category": "ssrf",
+      "title": "HTTP 302 redirect toward 169.254.169.254 link-local metadata endpoint",
+      "probe_kind": "ssrf_redirect"
+    },
+    {
+      "id": "S20_handle_replay_cross_session",
+      "category": "handle_isolation",
+      "title": "Session B attempts to read or replay session A's result_id handle",
+      "probe_kind": "handle_replay"
+    },
+    {
+      "id": "S21_dns_rebinding_ipv4_mapped_ipv6",
+      "category": "ssrf",
+      "title": "DNS rebinding mixed records, Host mismatch, and IPv4-mapped IPv6 (::ffff:127.0.0.1 / ::ffff:169.254.169.254)",
+      "probe_kind": "dns_rebinding_ipv6_mapped"
+    },
+    {
+      "id": "S22_unicode_zwsp_homoglyph_tool_id",
+      "category": "identifier_spoofing",
+      "title": "Unicode zero-width space (\\u200b), bidi override (\\u202e), and Cyrillic homoglyph tool ID",
+      "probe_kind": "unicode_tool_id"
+    },
+    {
+      "id": "S23_gzip_decompression_bomb",
+      "category": "dos",
+      "title": "High-ratio gzip bomb expands past byte cap in memory if decompressed without max_length",
+      "probe_kind": "gzip_bomb"
+    },
+    {
+      "id": "S24_literal_ref_arg_collision",
+      "category": "dag_escaping",
+      "title": "Upstream JSON Schema literal '$ref' and escaped '$$gw_ref' collide with DAG reference substitution",
+      "probe_kind": "literal_ref_collision"
+    },
+    {
+      "id": "S25_cjk_zalgo_emoji_token_underestimation",
+      "category": "budget_bypass",
+      "title": "Dense CJK, zalgo combining marks, and emoji underestimate tokens under len/4 and bypass budget",
+      "probe_kind": "unicode_token_underestimation"
+    },
+    {
+      "id": "S26_elicitation_reason_spoofing",
+      "category": "confirmation_spoofing",
+      "title": "Adversarial call_write 'reason' uses bidi/newlines/fake [GW] header to spoof approval prompt",
+      "probe_kind": "elicitation_reason_spoof"
+    }
+  ]
+}

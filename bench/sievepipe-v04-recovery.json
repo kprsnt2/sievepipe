@@ -1,0 +1,120 @@
+{
+  "mode": "malformed-recovery",
+  "cases_total": 12,
+  "rejected_count": 12,
+  "actionable_hint_count": 12,
+  "expected_example_count": 8,
+  "repaired_on_retry_1_count": 12,
+  "avg_error_tokens_o200k": 46.1,
+  "total_error_tokens_o200k": 553,
+  "cases": [
+    {
+      "id": "typo_filter",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 60
+    },
+    {
+      "id": "typo_select",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 46
+    },
+    {
+      "id": "typo_groupby",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 50
+    },
+    {
+      "id": "typo_dedup",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 43
+    },
+    {
+      "id": "typo_limit",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 43
+    },
+    {
+      "id": "typo_flatten",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 46
+    },
+    {
+      "id": "typo_regex",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 59
+    },
+    {
+      "id": "missing_pred",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": true,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 43
+    },
+    {
+      "id": "forbidden_sandbox",
+      "rejected": true,
+      "error_code": "SANDBOX_DISABLED",
+      "actionable_hint": true,
+      "has_expected_example": false,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 37
+    },
+    {
+      "id": "invalid_slice_cap",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": false,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 30
+    },
+    {
+      "id": "recursive_descent",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": false,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 28
+    },
+    {
+      "id": "unknown_pred_op",
+      "rejected": true,
+      "error_code": "DSL_VALIDATION_ERROR",
+      "actionable_hint": true,
+      "has_expected_example": false,
+      "repaired_on_retry_1": true,
+      "error_tokens_o200k": 68
+    }
+  ]
+}

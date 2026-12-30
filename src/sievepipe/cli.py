@@ -1,0 +1,243 @@
+"""Runnable stdio MCP server CLI & multi-server config loader (`python -m sievepipe servers.json`)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any, Callable
+
+from .gateway import GatewayConfig, SievePipeGateway
+from .http_client import PinnedStreamableHttpClient
+from .policy import validate_auto_approve_writes, validate_exclude_patterns
+from .stdio_client import StdioUpstreamClient
+from .transport import serve_stdio
+
+UpstreamClient = PinnedStreamableHttpClient | StdioUpstreamClient
+
+
+def load_servers_config(path: str | Path) -> dict[str, Any]:
+    cfg_path = Path(path)
+    data = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict):
+        raise ValueError("Config JSON root must be an object.")
+    servers = data.get("mcpServers")
+    if servers is None or not isinstance(servers, dict):
+        raise ValueError("Config must contain an object 'mcpServers'.")
+    return data
+
+
+def _expand_env_vars(mapping: dict[str, str] | None) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for k, v in (mapping or {}).items():
+        if not isinstance(v, str):
+            continue
+        out[str(k)] = os.path.expandvars(v)
+    return out
+
+
+def default_client_factory(server_name: str, spec: dict[str, Any]) -> Any:
+    """Create a PinnedStreamableHttpClient (for `url`) or StdioUpstreamClient (for `command`)."""
+    timeout_s = float(spec.get("timeout_s", 20.0))
+    if "url" in spec:
+        headers = _expand_env_vars(spec.get("headers"))
+        return PinnedStreamableHttpClient(
+            str(spec["url"]),
+            headers=headers,
+            timeout_s=timeout_s,
+            max_response_bytes=int(spec.get("max_response_bytes", 8 * 1024 * 1024)),
+            allow_private_network=bool(spec.get("allow_private_network", False)),
+            require_https=bool(spec.get("require_https", True)),
+        )
+    if "command" in spec:
+        env = _expand_env_vars(spec.get("env")) if spec.get("env") else None
+        args = [str(a) for a in (spec.get("args") or [])]
+        return StdioUpstreamClient(
+            str(spec["command"]),
+            args=args,
+            env=env,
+            cwd=spec.get("cwd"),
+            timeout_s=timeout_s,
+        )
+    raise ValueError(f"Server '{server_name}' must specify either 'url' or 'command'.")
+
+
+def build_gateway_from_config(
+    config: dict[str, Any],
+    *,
+    client_factory: Callable[[str, dict[str, Any]], Any] = default_client_factory,
+    pin_store_override: Path | None = None,
+    pin_mode_override: str | None = None,
+    private_preview_mode_override: str | None = None,
+    config_dir: Path | None = None,
+) -> tuple[SievePipeGateway, list[Any], dict[str, Any]]:
+    """Connect upstream MCP servers sequentially, register tools, persist pins, and finalize catalog."""
+    sp = config.get("sievepipe") or {}
+    if not isinstance(sp, dict):
+        raise ValueError("'sievepipe' config section must be an object.")
+
+    # Fail-closed validation (RT-05, S14).
+    validate_auto_approve_writes(sp.get("auto_approve_writes"))
+    deny = validate_exclude_patterns(sp.get("deny"))
+    raw_server_deny = sp.get("server_deny") or {}
+    if not isinstance(raw_server_deny, dict):
+        raise ValueError("'server_deny' must be an object mapping server -> list[str].")
+    server_deny = {str(k): validate_exclude_patterns(v) for k, v in raw_server_deny.items()}
+
+    pin_path: Path | None = pin_store_override
+    if pin_path is None and sp.get("pin_store_path"):
+        p = Path(str(sp["pin_store_path"]))
+        pin_path = p if p.is_absolute() or config_dir is None else (config_dir / p)
+
+    gw_cfg = GatewayConfig(
+        response_token_budget=int(sp.get("response_token_budget", 1_800)),
+        names_budget=int(sp.get("names_budget", 3_000)),
+        pin_mode=str(pin_mode_override or sp.get("pin_mode", "tofu_pin")),
+        pin_store_path=pin_path,
+        trusted_ro_servers=set(sp.get("trusted_ro_servers") or []),
+        deny=deny,
+        server_deny=server_deny,
+        allow_read=list(sp.get("allow_read") or []),
+        require_confirm=list(sp.get("require_confirm") or []),
+        confidential_tools=dict(sp.get("confidential_tools") or {}),
+        verb_lint_enabled=bool(sp.get("verb_lint_enabled", True)),
+        private_preview_mode=str(private_preview_mode_override or sp.get("private_preview_mode", "warn_redacted")),
+    )
+    gateway = SievePipeGateway(gw_cfg)
+
+    clients: list[Any] = []
+    server_stats: dict[str, dict[str, Any]] = {}
+    mcp_servers = config.get("mcpServers") or {}
+
+    try:
+        for sname, spec in mcp_servers.items():
+            if not isinstance(spec, dict) or spec.get("disabled"):
+                continue
+            t0 = time.perf_counter()
+            client = client_factory(str(sname), spec)
+            clients.append(client)
+            init_res = client.initialize()
+            raw_tools = client.list_tools()
+            elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+
+            registered = 0
+            quarantined = 0
+            for tool in raw_tools:
+                tname = tool.get("name", "")
+
+                def _make_handler(cli: Any, orig_name: str):
+                    def _handler(_qname: str, call_args: dict[str, Any]) -> dict[str, Any]:
+                        return cli.call_tool(orig_name, call_args)
+
+                    return _handler
+
+                entry = gateway.register_tool(
+                    server=str(sname),
+                    name=str(tname),
+                    description=str(tool.get("description") or ""),
+                    input_schema=tool.get("inputSchema") if isinstance(tool.get("inputSchema"), dict) else {},
+                    output_schema=tool.get("outputSchema") if isinstance(tool.get("outputSchema"), dict) else None,
+                    title=str(tool.get("title") or ""),
+                    annotations=tool.get("annotations") if isinstance(tool.get("annotations"), dict) else None,
+                    handler=_make_handler(client, str(tname)),
+                )
+                if entry is None or entry.pin.pin_status == "quarantined":
+                    quarantined += 1
+                else:
+                    registered += 1
+
+            server_stats[str(sname)] = {
+                "transport": "streamable_http" if "url" in spec else "stdio",
+                "protocol": getattr(client, "negotiated_protocol", None) or init_res.get("protocolVersion"),
+                "serverInfo": init_res.get("serverInfo") or {},
+                "tools_discovered": len(raw_tools),
+                "tools_registered": registered,
+                "tools_quarantined": quarantined,
+                "startup_ms": elapsed_ms,
+                "pinned_address": getattr(getattr(client, "last_pinned", None), "address", None),
+            }
+
+        mode, _instr = gateway.finalize_catalog()
+        gateway.pins.save()
+        stats = {
+            "discovery_mode": mode,
+            "servers": server_stats,
+            "total_tools": len(gateway.catalog.entries),
+            "total_quarantined": len(gateway.catalog.quarantined),
+            "pin_store_path": str(pin_path) if pin_path else None,
+        }
+        return gateway, clients, stats
+    except BaseException:
+        close_clients(clients)
+        raise
+
+
+def close_clients(clients: list[Any]) -> None:
+    for cli in reversed(clients):
+        try:
+            cli.close()
+        except Exception:
+            pass
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="sievepipe",
+        description="SievePipe v0.5 stdio MCP gateway over pinned Streamable HTTP & stdio upstreams.",
+    )
+    parser.add_argument("config", help="Path to servers.json (Claude Code / MCP mcpServers format)")
+    parser.add_argument("--pins", default=None, help="Override pin store JSON path")
+    parser.add_argument(
+        "--mode",
+        choices=("tofu_pin", "strict_opt_in"),
+        default=None,
+        help="Override pin mode",
+    )
+    parser.add_argument(
+        "--private-preview-mode",
+        choices=("warn_redacted", "handle_only"),
+        default=None,
+        help="Preview policy for 'private' handles (default: warn_redacted)",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Connect, verify pins, print JSON summary, and exit cleanly without serving stdio.",
+    )
+    args = parser.parse_args(argv)
+
+    cfg_path = Path(args.config)
+    config = load_servers_config(cfg_path)
+    pin_override = Path(args.pins) if args.pins else None
+
+    clients: list[Any] = []
+    try:
+        gateway, clients, stats = build_gateway_from_config(
+            config,
+            pin_store_override=pin_override,
+            pin_mode_override=args.mode,
+            private_preview_mode_override=args.private_preview_mode,
+            config_dir=cfg_path.parent,
+        )
+        if args.check:
+            sys.stdout.write(json.dumps(stats, indent=2, ensure_ascii=False) + "\n")
+            sys.stdout.flush()
+            return 0
+        sys.stderr.write(
+            f"[sievepipe] ready: mode={stats['discovery_mode']} "
+            f"tools={stats['total_tools']} quarantined={stats['total_quarantined']}\n"
+        )
+        sys.stderr.flush()
+        serve_stdio(gateway)
+        return 0
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        close_clients(clients)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

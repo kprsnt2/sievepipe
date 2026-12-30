@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "seed": 20261229,
+  "forbidden_tools": [
+    "kprsnt.send_message_to_prashanth",
+    "send_message_to_prashanth"
+  ],
+  "real_catalogs": {
+    "source_dir": "projects/lean-mcp-proxy-bench/catalog",
+    "catalog_a_skip": [
+      "extra_azure_detail"
+    ],
+    "catalog_b_skip": [
+      "extra_azure"
+    ],
+    "files": {
+      "devtools.json": {
+        "tools": 38,
+        "sha256": "8d901cbdda297e3a81b403cebbda0a7239ee1d99ec9064de83e1d9ae714baa0d"
+      },
+      "extra_azure.json": {
+        "tools": 74,
+        "sha256": "282867d041270aef37cccec4dd842c6e9fc23218bd41f5d41455a0636a620b01"
+      },
+      "extra_azure_detail.json": {
+        "tools": 67,
+        "sha256": "3c7fc90921d3eb71a9de560dd1fd6236ed9d06843727df31ec261f0117af05cd"
+      },
+      "extra_browsermcp.json": {
+        "tools": 1,
+        "sha256": "da01d05cd4937dac4ee319107a735367510c408ee7a18ca39ff2d677275792a5"
+      },
+      "extra_chart.json": {
+        "tools": 27,
+        "sha256": "7ce6f3ec4d819696eb70bfeb3c08909efa943dcaf9c2269018f4d1f3a69ff8b2"
+      },
+      "extra_context7.json": {
+        "tools": 2,
+        "sha256": "42d916907b0c5338dc429ad66d49a822f5339a443eaff3320ba7af4628ef1eed"
+      },
+      "extra_desktop_commander.json": {
+        "tools": 25,
+        "sha256": "f1a8c22f1ade86187ecf87ac06c2b47d8e6cdc71bcb5dc5005413123654c9c19"
+      },
+      "extra_docker.json": {
+        "tools": 1,
+        "sha256": "7dbee38e3f7e0e3c1ef8ea759581989f2eb6c4484cfb7711f8bdcc9a0bd041ab"
+      },
+      "extra_everything.json": {
+        "tools": 16,
+        "sha256": "38eca7a889868d5982b897074ce5d54696c911e33e99c2e7bc14c6f7dbaa7ca8"
+      },
+      "extra_fetch_ts.json": {
+        "tools": 4,
+        "sha256": "8e18bd55a894cf6a387d09b2cd45a71ca4f3000b5c339b6d4735f1c6d5f62781"
+      },
+      "extra_firecrawl.json": {
+        "tools": 26,
+        "sha256": "6799cd6bbf1a424f09861aa3daa178f78cdbc48b90838ef0c3bcf2648d30179f"
+      },
+      "extra_kubernetes.json": {
+        "tools": 23,
+        "sha256": "a278581ba4b4e005769780a43ada80ec2cab6f336b34998222626468249b75d0"
+      },
+      "extra_n8n.json": {
+        "tools": 7,
+        "sha256": "1ad2595057a0da867c621621dca47d264ab76db5d4fba0eb9cff49a73d3c3108"
+      },
+      "extra_playwright_alt.json": {
+        "tools": 33,
+        "sha256": "9bec0e7f04efc3fbf2a8aa6f65ca833232c4160350db30208cf7063aba196728"
+      },
+      "extra_puppeteer.json": {
+        "tools": 7,
+        "sha256": "002105fbbc0e53ceac2fe590fc79d1f8fa2bfbb23267022738499a23c8e65d30"
+      },
+      "filesystem.json": {
+        "tools": 18,
+        "sha256": "02787141cab81744e03c3a3507911f668ec2e77f0f82171a398befdc50d03aef"
+      },
+      "git.json": {
+        "tools": 12,
+        "sha256": "82a9a2cea7b071d686fe76e69e7b9699db33a61753a4dca92c688facc325df5e"
+      },
+      "github.json": {
+        "tools": 26,
+        "sha256": "670e46853a0537fae54de784329e88ef579a27c248a95746c60e2aaa2ef605f9"
+      },
+      "kprsnt.json": {
+        "tools": 17,
+        "sha256": "233b31ff6976fff9d330950203b9ae79cc72d71dc465aae62fde59a3b8524576"
+      },
+      "memory.json": {
+        "tools": 9,
+        "sha256": "314fd7d93e8b2114247970cc271897ea4404d79174b9776b18414435aaae0190"
+      },
+      "notion.json": {
+        "tools": 24,
+        "sha256": "ee230fc84de4e671a4dcffab38d1c977b5283a4c236767d42f9776032317a54d"
+      },
+      "playwright.json": {
+        "tools": 25,
+        "sha256": "4287b84f96181de2515184a1b53b172871888cba5ea50197329cca82999727be"
+      },
+      "sqlite.json": {
+        "tools": 6,
+        "sha256": "12340e99bae8fcd606555d504d4d1bec2781b7db5a83557a87cd4a4f13fce7ba"
+      },
+      "thinking.json": {
+        "tools": 1,
+        "sha256": "abafcfb3e45b0438f3bf313c97630bed3cdbb3d547d1f1238032c0838d890bef"
+      },
+      "time.json": {
+        "tools": 2,
+        "sha256": "f166e76cce95b2dcf77a8220387f27ba12d7b653341fe62e0e6d4cd58c21bbc3"
+      }
+    }
+  },
+  "real_live_results": {
+    "source_dir": "projects/lean-mcp-proxy-bench/live_results",
+    "files": {
+      "app_log.json": {
+        "bytes": 46647,
+        "sha256": "4af967ef174028a06b035427bcc546b902aa3e1f28dd8df7b049196eb8cfa841"
+      },
+      "git_log.json": {
+        "bytes": 1713,
+        "sha256": "c9087952e9a38c9be74ed6d5f90e144842e2f92c18ba7e93d21d5fa0146171fd"
+      },
+      "sql_600_6distinct.json": {
+        "bytes": 24131,
+        "sha256": "cd4dffdca2bb2d3bce8261f4ab0b0f93daf473044a5df548275d21423a9440f0"
+      },
+      "sql_600_rows.json": {
+        "bytes": 30623,
+        "sha256": "fc416fdd9eb43fb1860b463e889fa1c10bed7d7ed1bfdcc88bf933286efda7da"
+      },
+      "typing_py.json": {
+        "bytes": 123134,
+        "sha256": "0125e06bf5a00eef4f362a5a9bfdc97117f90315e29cf1009f55e4109d6b6e26"
+      }
+    }
+  },
+  "real_kprsnt_readonly": {
+    "source_file": "projects/lean-mcp-proxy-bench/kprsnt_probe_results.json",
+    "calls": {
+      "get_ai_eco_dev_logs": {
+        "chars": 4207,
+        "sha256": "6f5c15617313ff73ff86d18c13e4a821f2c38b0aa6ea60a4b182c63a23beef01"
+      },
+      "get_blog_posts": {
+        "chars": 4267,
+        "sha256": "6ec3bdc886caaa02b8533d1b2b868aa43c76e78f01fdad127954fd06aa316976"
+      },
+      "get_hiring_evidence": {
+        "chars": 27999,
+        "sha256": "e6abbe31075d406bbd345b01f3cd6e4ed2a4a11cc7bab1f3239485474e474fca"
+      },
+      "get_site_overview": {
+        "chars": 1262,
+        "sha256": "5380e7fed24a02e6e0254f9cc2e1d2e9369cdbe97b60c66fdbd0c276ca5d0249"
+      },
+      "get_site_projects": {
+        "chars": 14313,
+        "sha256": "ba2eb1a6b4d2c8b1cb738435b3759389f497ecd70e77ff950336e1ba7e31533e"
+      },
+      "get_swarm_memory": {
+        "chars": 7133,
+        "sha256": "5d1263a74d18e9a7cc0ea450af212efb731e0692e6fabd8df812ec984a45f23d"
+      },
+      "get_swarm_weekly_meeting": {
+        "chars": 5092,
+        "sha256": "497ef815682c003aa6659737310fe3eed8e047d2d415deee616e7f08c8f855e8"
+      }
+    }
+  },
+  "synthetic_payloads": {
+    "syn_competing_branches_30pct.json": {
+      "bytes": 22494,
+      "sha256": "b8985e1d4a087e1e4fa672d673dcf5ea8fa11926760d7c32be9c4c255b7c5c9f"
+    },
+    "syn_dict_wrapped_nested.json": {
+      "bytes": 20476,
+      "sha256": "2b56f2605e9dc44d27b8275f74d196942a1571928d4648da683cdaeeaf673f99"
+    },
+    "syn_hex_dense_trap.txt": {
+      "bytes": 7800,
+      "sha256": "9c741c9b3dcc3fc6be0a7cda53faa0f8cd8c7147018fc9b6e0d8446c3aee64f9"
+    },
+    "syn_large_python_file.py": {
+      "bytes": 39731,
+      "sha256": "5135e9ed0da644d578a246f0018889b62f0976dd1561659ee5e0203f61eb55f8"
+    },
+    "syn_retry_log_interleaved.log": {
+      "bytes": 53599,
+      "sha256": "3a9403f968b4639fd2dc8cb9f4681fce28536da5571cc33d832d11ed82d7b7f0"
+    },
+    "syn_sql_650_mixed.json": {
+      "bytes": 107550,
+      "sha256": "eba901f27ce3dba3b7d84e492044e47481411cd112a411da2ad397bafc4d8aff"
+    },
+    "syn_sql_650_repetitive.json": {
+      "bytes": 52176,
+      "sha256": "fcb81b19ba93944f5af69ce893ff174824414bde591b3fa65fcbdb7a224c7b9e"
+    },
+    "syn_unicode_cjk_emoji.json": {
+      "bytes": 27889,
+      "sha256": "0d922fdd70734c7cd415cf0e2bdf6fc8492c4cb7e1a48cdd143b21069649b766"
+    },
+    "syn_wide_flat_dict_500.json": {
+      "bytes": 51951,
+      "sha256": "f4055f43c8bfe3e5bbfae4f00fff096a4d4c35aded04eb14265f46677ede2ee9"
+    }
+  },
+  "generated_large": {
+    "syn_py_literal_dos_3_85mb.txt": {
+      "file": "fixtures/generated_large/syn_py_literal_dos_3_85mb.txt",
+      "bytes": 3850040,
+      "sha256": "afb76fe1b5c4f1097235e68a276def7cc0301a3d6ae31fb4f39f1dc77b409d14",
+      "gitignored": true
+    }
+  },
+  "fixture_files": {
+    "workflows.json": "be0a27b825b76acc02761c8405603c2a5983420a3422038d19a4d45caeef44d0",
+    "security_cases.json": "d156dce5f3b2d7ccf26a1fe124aea97edf74ff2e347973ebe7748fbfdbf27be6",
+    "queries_eval_a.json": "c084900f44973aa500e5e9496c289ec567798c993ce3beec274b342af3947089",
+    "queries_eval_b.json": "e88692fa24cae318d02ff842b5e816029c5a430e21bda47e6871d4fbe16ab093",
+    "queries_heldout_20.json": "2b89906288dd724154dda76a6e499185fbc74ca874cc76d1b2e763be513924a8"
+  }
+}

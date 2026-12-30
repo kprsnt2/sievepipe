@@ -1,0 +1,1126 @@
+{
+  "generated_at": "2026-12-30T07:48:25Z",
+  "rubric_version": "0.1-loop2-provisional",
+  "manifest_seed": 20261229,
+  "tokenizer": "o200k_base (gpt-tokenizer via lean-mcp-proxy-bench/repo/benchmark/count.js)",
+  "re2_audit": {
+    "sac_state": 1,
+    "wheel": "google_re2-1.1.20261208-1-cp312-cp312-win_amd64.whl",
+    "native_binary": "re2/_re2.cp312-win_amd64.pyd (669,184 B)",
+    "signature_status": "NotSigned",
+    "msvcp_signature_status": "Valid (Microsoft)",
+    "decision": "Do NOT install google-re2; keep pure Python stdlib + strict AST safe-regex validator (SAC-safe)."
+  },
+  "surface_stats": {
+    "full_tools_list_o200k": 1317,
+    "full_tools_array_o200k": 1319,
+    "schemas_only_o200k": 1001,
+    "lazy_dsl_schema_o200k": 873,
+    "per_tool_full_o200k": {
+      "discover": 136,
+      "describe": 126,
+      "call_read": 176,
+      "call_write": 185,
+      "query_handle": 420,
+      "run_pipeline": 274
+    }
+  },
+  "sievepipe_v05": {
+    "adapter_id": "sievepipe-v0.5",
+    "display_name": "SievePipe v0.5 (Hardened + S26)",
+    "description": "Pure Python stdlib + jsonschema SievePipe v0.2 gateway (dual-hash JCS pins, 4-field taint lattice, 13-op non-Turing DSL, water-filling valid-JSON shaper).",
+    "catalogs": {
+      "catalog_a": {
+        "catalog_name": "catalog_a",
+        "server_count": 24,
+        "tool_count": 424,
+        "direct_tokens_o200k": 107228,
+        "adapter_upfront_tokens_o200k": 1317,
+        "reduction_pct": 98.8,
+        "names_listed": false,
+        "describe_tool_tokens_o200k": 126,
+        "instructions_tokens_o200k": 0,
+        "index_build_ms": 751.69,
+        "index_build_peak_kb": 3487.3,
+        "query_median_ms": 0.201,
+        "query_p95_ms": 0.337,
+        "query_max_ms": 0.504,
+        "eval_n": 15,
+        "hit1": 13,
+        "hit5": 15,
+        "hit8": 15,
+        "avg_search_tokens_o200k": 558.8,
+        "avg_describe_tokens_o200k": 470.3,
+        "annotated_tools_total": 346,
+        "annotations_preserved_in_describe": 346,
+        "unannotated_tools_total": 78,
+        "unannotated_fail_closed_write": 78,
+        "contradictory_fail_closed_write": true,
+        "collisions_count": 8,
+        "notes": {
+          "discovery_mode": "search_only",
+          "full_serialized_tools_json_o200k": 1317,
+          "schemas_only_o200k": 1001,
+          "names_grouped_o200k": 1740,
+          "server_summary_o200k": 471,
+          "quarantined_identifiers": 0
+        }
+      },
+      "catalog_b": {
+        "catalog_name": "catalog_b",
+        "server_count": 24,
+        "tool_count": 417,
+        "direct_tokens_o200k": 112714,
+        "adapter_upfront_tokens_o200k": 1317,
+        "reduction_pct": 98.8,
+        "names_listed": false,
+        "describe_tool_tokens_o200k": 126,
+        "instructions_tokens_o200k": 0,
+        "index_build_ms": 734.5,
+        "index_build_peak_kb": 3425.7,
+        "query_median_ms": 0.18,
+        "query_p95_ms": 0.362,
+        "query_max_ms": 0.622,
+        "eval_n": 15,
+        "hit1": 13,
+        "hit5": 15,
+        "hit8": 15,
+        "avg_search_tokens_o200k": 569.3,
+        "avg_describe_tokens_o200k": 475.9,
+        "annotated_tools_total": 339,
+        "annotations_preserved_in_describe": 339,
+        "unannotated_tools_total": 78,
+        "unannotated_fail_closed_write": 78,
+        "contradictory_fail_closed_write": true,
+        "collisions_count": 8,
+        "notes": {
+          "discovery_mode": "search_only",
+          "full_serialized_tools_json_o200k": 1317,
+          "schemas_only_o200k": 1001,
+          "names_grouped_o200k": 1894,
+          "server_summary_o200k": 470,
+          "quarantined_identifiers": 0
+        }
+      },
+      "heldout_161": {
+        "catalog_name": "heldout_161",
+        "server_count": 10,
+        "tool_count": 161,
+        "direct_tokens_o200k": 40202,
+        "adapter_upfront_tokens_o200k": 1317,
+        "reduction_pct": 96.7,
+        "names_listed": false,
+        "describe_tool_tokens_o200k": 126,
+        "instructions_tokens_o200k": 0,
+        "index_build_ms": 256.08,
+        "index_build_peak_kb": 903.4,
+        "query_median_ms": 0.079,
+        "query_p95_ms": 0.135,
+        "query_max_ms": 0.302,
+        "eval_n": 20,
+        "hit1": 11,
+        "hit5": 16,
+        "hit8": 17,
+        "avg_search_tokens_o200k": 527.1,
+        "avg_describe_tokens_o200k": 331.4,
+        "annotated_tools_total": 129,
+        "annotations_preserved_in_describe": 129,
+        "unannotated_tools_total": 32,
+        "unannotated_fail_closed_write": 32,
+        "contradictory_fail_closed_write": true,
+        "collisions_count": 0,
+        "notes": {
+          "discovery_mode": "search_only",
+          "full_serialized_tools_json_o200k": 1317,
+          "schemas_only_o200k": 1001,
+          "names_grouped_o200k": 631,
+          "server_summary_o200k": 190,
+          "quarantined_identifiers": 0
+        }
+      }
+    },
+    "payloads": [
+      {
+        "payload_id": "real_sql_600_mixed",
+        "source": "real:live_results/sql_600_rows.json",
+        "is_json_input": false,
+        "raw_bytes": 30592,
+        "raw_tokens_o200k": 11402,
+        "output_text": "[{'id': 1, 'city': 'Pune', 'status': 'pending'}, {'id': 2, 'city': 'Chennai', 'status': 'paid'}, {'id': 3, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 4, 'city': 'Pune', 'status': 'paid'}, {'id': 5, 'city': 'Chennai', 'status': 'pending'}, {'id': 6, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 7, 'city': 'Pune', 'status': 'pending'}, {'id': 8, 'city': 'Chennai', 'status': 'paid'}, {'id': 9, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 10, 'city': 'Pune', 'status': 'paid'}, {'id': 11, 'city': 'Chennai', 'status': 'pending'}, {'id': 12, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 13, 'city': 'Pune', 'status': 'pending'}, {'id': 14, 'city': 'Chennai', 'status': 'paid'}, {'id': 15, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 16, 'city': 'Pune', 'status': 'paid'}, {'id': 17, 'city': 'Chennai', 'status': 'pending'}, {'id': 18, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 19, 'city': 'Pune', 'status': 'pending'}, {'id': 20, 'city': 'Chennai', 'status': 'paid'}, {'id': 21, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 22, 'city': 'Pune', 'status': 'paid'}, {'id': 23, 'city': 'Chennai', 'status': 'pending'}, {'id': 24, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 25, 'city': 'Pune', 'status': 'pending'}, {'id': 26, 'city': 'Chennai', 'status': 'paid'}, {'id': 27, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 28, 'city': 'Pune', 'status': 'paid'}, {'id': 29, 'city': 'Chennai', 'status': 'pending'}, {'id': 30, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 31, 'city': 'Pune', 'status': 'pending'}, {'id': 32, 'city': 'Chennai', 'status': 'paid'}, {'id': 33, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 34, 'city': 'Pune', 'status': 'paid'}, {'id': 35, 'city': 'Chennai', 'status': 'pending'}, {'id': 36, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 37, 'city': 'Pune', 'status': 'pending'}, {'id': 38, 'city': 'Chennai', 'status': 'paid'}, {'id': 39, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 40, 'city': 'Pune', 'status': 'paid'}, {'id': 41, 'city': 'Chennai', 'status': 'pending'}, {'id': 42, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 43, 'city': 'Pune', 'status': 'pending'}, {'id': 44, 'city': 'Chennai', 'status': 'paid'}, {'id': 45, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 46, 'city': 'Pune', 'status': 'paid'}, {'id': 47, 'city': 'Chennai', 'status': 'pending'}, {'id': 48, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 49, 'city': 'Pune', 'status': 'pending'}, {'id': 50, 'city': 'Chennai', 'status': 'paid'}, {'id': 51, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 52, 'city': 'Pune', 'status': 'paid'}, {'id': 53, 'city': 'Chennai', 'status': 'pending'}, {'id': 54, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 55, 'city': 'Pune', 'status': 'pending'}, {'id': 56, 'city': 'Chennai', 'status': 'paid'}, {'id': 57, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 58, 'city': 'Pune', 'status': 'paid'}, {'id': 59, 'city': 'Chennai', 'status': 'pending'}, {'id': 60, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 61, 'city': 'Pune', 'status': 'pending'}, {'id': 62, 'city': 'Chennai', 'status': 'paid'}, {'id': 63, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 64, 'city': 'Pune', 'status': 'paid'}, {'id': 65, 'city': 'Chennai', 'status': 'pending'}, {'id': 66, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 67, 'city': 'Pune', 'status': 'pending'}, {'id': 68, 'city': 'Chennai', 'status': 'paid'}, {'id': 69, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 70, 'city': 'Pune', 'status': 'paid'}, {'id': 71, 'city': 'Chennai', 'status': 'pending'}, {'id': 72, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 73, 'city': 'Pune', 'status': 'pending'}, {'id': 74, 'city': 'Chennai', 'status': 'paid'}, {'id': 75, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 76, 'city': 'Pune', 'status': 'paid'}, {'id': 77, 'city': 'Chennai', 'status': 'pending'}, {'id': 78, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 79, 'city': 'Pune', 'status': 'pending'}, {'id': 80, 'city': 'Chennai', 'status': 'paid'}, {'id': 81, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 82, 'city': 'Pune', 'status': 'paid'}, {'id': 83, 'city': 'Chennai', 'status': 'pending'}, {'id': 84, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 85, 'city': 'Pune', 'status': 'pending'}, {'id': 86, 'city': 'Chennai', 'status': 'paid'}, {'id': 87, 'city': 'Hyderabad', 'status': 'pending'}, {'id': 88, 'city': 'Pune', 'status': 'paid'}, {'id': 89, 'city': 'Chennai', 'status': 'pending'}, {'id': 90, 'city': 'Hyderabad', 'status': 'paid'}, {'id': 91, 'city': 'Pune', 'status': 'pending'}, {'id': 92, 'city': 'Chennai', 'sta",
+        "output_tokens_o200k": 1926,
+        "reduction_pct": 83.1,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "text_slice",
+        "elapsed_ms": 4.98,
+        "peak_alloc_mb": 0.11,
+        "notes": "b0=1745t, b1=181t, profile=json_structured"
+      },
+      {
+        "payload_id": "real_sql_600_6distinct",
+        "source": "real:live_results/sql_600_6distinct.json",
+        "is_json_input": false,
+        "raw_bytes": 24100,
+        "raw_tokens_o200k": 7802,
+        "output_text": "[100x] {'city': 'Pune', 'status': 'pending'}\n[100x] {'city': 'Chennai', 'status': 'paid'}\n[100x] {'city': 'Hyderabad', 'status': 'pending'}\n[100x] {'city': 'Pune', 'status': 'paid'}\n[100x] {'city': 'Chennai', 'status': 'pending'}\n[100x] {'city': 'Hyderabad', 'status': 'paid'}",
+        "output_tokens_o200k": 273,
+        "reduction_pct": 96.5,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "text_distinct_repr_rows",
+        "elapsed_ms": 4.2,
+        "peak_alloc_mb": 0.08,
+        "notes": "b0=102t, b1=171t, profile=json_structured"
+      },
+      {
+        "payload_id": "real_retry_log",
+        "source": "real:live_results/app_log.json",
+        "is_json_input": false,
+        "raw_bytes": 44458,
+        "raw_tokens_o200k": 12439,
+        "output_text": "[1000x] WARN connection refused, retrying in 1s\n[1x] <TS> INFO batch 0 started\n[1x] <TS> INFO batch 0 finished\n[1x] <TS> INFO batch 1 started\n[1x] <TS> INFO batch 1 finished\n[1x] <TS> INFO batch 2 started\n[1x] <TS> INFO batch 2 finished\n[1x] <TS> INFO batch 3 started\n[1x] <TS> INFO batch 3 finished\n[1x] <TS> INFO batch 4 started\n[1x] <TS> INFO batch 4 finished\n[1x] <TS> INFO batch 5 started\n[1x] <TS> INFO batch 5 finished\n[1x] <TS> INFO batch 6 started\n[1x] <TS> INFO batch 6 finished\n[1x] <TS> INFO batch 7 started\n[1x] <TS> INFO batch 7 finished\n[1x] <TS> INFO batch 8 started\n[1x] <TS> INFO batch 8 finished\n[1x] <TS> INFO batch 9 started\n[1x] <TS> INFO batch 9 finished\n[1x] <TS> INFO batch 10 started\n[1x] <TS> INFO batch 10 finished\n[1x] <TS> INFO batch 11 started\n[1x] <TS> INFO batch 11 finished\n... (56 additional distinct templates omitted)",
+        "output_tokens_o200k": 482,
+        "reduction_pct": 96.1,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "log_template",
+        "elapsed_ms": 9.74,
+        "peak_alloc_mb": 0.1,
+        "notes": "b0=336t, b1=146t, profile=prose_code"
+      },
+      {
+        "payload_id": "real_typing_py",
+        "source": "real:live_results/typing_py.json",
+        "is_json_input": false,
+        "raw_bytes": 118836,
+        "raw_tokens_o200k": 27673,
+        "output_text": "[2x] \"\"\"\nThe typing module: Support for gradual typing as defined by PEP 484 and subsequent PEPs.\n[709x] \nAmong other things, the module includes the following:\n* Generic, Protocol, and internal machinery to support generic aliases.\n  All subscripted types like X[int], Union[int, str] are generic aliases.\n* Various \"special forms\" that have unique meanings in type annotations:\n  NoReturn, Never, ClassVar, Self, Concatenate, Unpack, and others.\n* Classes whose instances can be type arguments to generic classes and functions:\n  TypeVar, ParamSpec, TypeVarTuple.\n* Public helper functions: get_type_hints, overload, cast, final, and others.\n* Several protocols to support duck-typing:\n  SupportsFloat, SupportsIndex, SupportsAbs, and others.\n* Special types: NewType, NamedTuple, TypedDict.\n* Deprecated wrapper submodules for re and io related types.\n* Deprecated aliases for builtin types and collections.abc ABCs.\nAny name not present in __all__ is an implementation detail\nthat may be changed without notice. Use at your own risk!\nfrom abc import abstractmethod, ABCMeta\nimport collections\nfrom collections import defaultdict\nimport collections.abc\nimport copyreg\nimport contextlib\nimport functools\nimport operator\nimport re as stdlib_re  # Avoid confusion with the re we export.\nimport sys\nimport types\nimport warnings\nfrom types import WrapperDescriptorType, MethodWrapperType, MethodDescriptorType, GenericAlias\nfrom _typing import (\n    _idfunc,\n    TypeVar,\n    ParamSpec,\n    TypeVarTuple,\n    ParamSpecArgs,\n    ParamSpecKwargs,\n    TypeAliasType,\n    Generic,\n[2x] )\n# Please keep __all__ alphabetized within each category.\n__all__ = [\n    # Super-special typing primitives.\n    'Annotated',\n    'Any',\n    'Callable',\n    'ClassVar',\n    'Concatenate',\n    'Final',\n    'ForwardRef',\n    'Generic',\n    'Literal',\n    'Optional',\n    'ParamSpec',\n    'Protocol',\n    'Tuple',\n    'Type',\n    'TypeVar',\n    'TypeVarTuple',\n    'Union',\n    # ABCs (from collections.abc).\n    'AbstractSet',  # collections.abc.Set.\n    'ByteString',\n    'Container',\n    'ContextManager',\n    'Hashable',\n    'ItemsView',\n    'Iterable',\n    'Iterator',\n    'KeysView',\n    'Mapping',\n    'MappingView',\n    'MutableMapping',\n    'MutableSequence',\n    'MutableSet',\n    'Sequence',\n    'Sized',\n    'ValuesView',\n    'Awaitable',\n    'AsyncIterator',\n    'AsyncIterable',\n    'Coroutine',\n    'Collection',\n    'AsyncGenerator',\n    'AsyncContextManager',\n    # Structural checks, a.k.a. protocols.\n    'Reversible',\n    'SupportsAbs',\n    'SupportsBytes',\n    'SupportsComplex',\n    'SupportsFloat',\n    'SupportsIndex',\n    'SupportsInt',\n    'SupportsRound',\n    # Concrete collection types.\n    'ChainMap',\n    'Counter',\n    'Deque',\n    'Dict',\n    'DefaultDict',\n    'List',\n    'OrderedDict',\n    'Set',\n    'FrozenSet',\n    'NamedTuple',  # Not really a type.\n    'TypedDict',  # Not really a type.\n    'Generator',\n    # Other concrete types.\n    'BinaryIO',\n    'IO',\n    'Match',\n    'Pattern',\n    'TextIO',\n    # One-off things.\n    'AnyStr',\n    'assert_type',\n    'assert_never',\n    'cast',\n    'clear_overloads',\n    'dataclass_transform',\n    'final',\n    'get_args',\n    'get_origin',\n    'get_overloads',\n    'get_type_hints',\n    'is_typeddict',\n    'LiteralString',\n    'Never',\n    'NewType',\n    'no_type_check',\n    'no_type_check_decorator',\n    'NoReturn',\n    'NotRequired',\n    'overload',\n    'override',\n    'ParamSpecArgs',\n    'ParamSpecKwargs',\n    'Required',\n    'reveal_type',\n    'runtime_checkable',\n    'Self',\n    'Text',\n    'TYPE_CHECKING',\n    'TypeAlias',\n    'TypeGuard',\n    'TypeAliasType',\n    'Unpack',\n]\n# The pseudo-submodules 're' and 'io' are part of the public\n# namespace, but excluded from __all__ because they might stomp on\n# legitimate imports of those modules.\ndef _type_convert(arg, module=None, *, allow_special_forms=False):\n    \"\"\"For converting None to type(None), and strings to ForwardRef.\"\"\"\n    if arg is None:\n        return type(None)\n    if isinstance(arg, str):\n        return ForwardRef(arg, module=module, is_class=allow_special_forms)\n[5x]     return arg\ndef _type_check(arg, msg, is_argument=True, module=None, *, allow_special_forms=False):\n    \"\"\"Check that the argument is a type, and return it (internal helper).\n    As a special case, accept None and return type(None) instead. Also wrap strings\n    into ForwardRef instances. Consider several corner cases, for example plain\n    special forms like Union are not valid, while Union[int, str] is OK, etc.\n    The msg argument is a human-readable error message, e.g.::\n        \"Union[arg, ...]: arg should be a type.\"\n    We append the repr() of the actual value (truncated to 100 chars).\n[54x]     \"\"\"\n    invalid_generic_forms = (Generic, Protocol)\n    if not allow_special_forms:\n        invalid_generic_forms += (ClassVar,)\n        if is_argument:\n            invalid_generic_forms += (Final,)\n    arg = _type_convert(arg, module=module, allow_special_forms=allow_special_forms)\n    if (isinstance(arg, _GenericAlias) and\n            arg.__origin__ in invalid_generic_forms):\n[2x]         raise TypeError(f\"{arg} is not valid as type argument\")\n    if arg in (Any, LiteralString, NoReturn, Never, Self, TypeAlias):\n[2x]         return arg\n    if allow_special_forms and arg in (ClassVar, Final):\n    if isinstance(arg, _SpecialForm) or arg in (Generic, Protocol):\n        raise TypeError(f\"Plain {arg} is not valid as type argument\")\n    if type(arg) is tuple:\n        raise TypeError(f\"{msg} Got {arg!r:.100}.\")\ndef _is_param_expr(arg):\n    return arg is ... or isinstance(arg,\n            (tuple, list, ParamSpec, _ConcatenateGenericAlias))\ndef _should_unflatten_callable_args(typ, args):\n    \"\"\"Internal helper for munging collections.abc.Callable's __args__.\n    The canonical representation for a Callable's __args__ flattens the\n    argument types, see https://github.com/python/cpython/issues/86361.\n[14x]     For example::\n        >>> import collections.abc\n[3x]         >>> P = ParamSpec('P')\n        >>> collections.abc.Callable[[int, int], str].__args__ == (int, int, str)\n[4x]         True\n        >>> collections.abc.Callable[P, str].__args__ == (P, str)\n    As a result, if we need to reconstruct the Callable from its __args__,\n    we need to unflatten it.\n[2x]     return (\n        typ.__origin__ is collections.abc.Callable\n        and not (len(args) == 2 and _is_param_expr(args[0]))\n[2x]     )\ndef _type_repr(obj):\n    \"\"\"Return the repr() of an object, special-casing types (internal helper).\n    If obj is a type, we return a shorter version than the default\n    type.__repr__, based on the module and qualified name, which is\n    typically enough to uniquely identify a type.  For everything\n    else, we fall back on repr(obj).\n    # When changing this function, don't forget about",
+        "output_tokens_o200k": 1870,
+        "reduction_pct": 93.2,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "text_distinct_then_slice",
+        "elapsed_ms": 32.13,
+        "peak_alloc_mb": 0.49,
+        "notes": "b0=1719t, b1=151t, profile=prose_code"
+      },
+      {
+        "payload_id": "real_kprsnt_get_site_projects",
+        "source": "real:kprsnt.get_site_projects",
+        "is_json_input": true,
+        "raw_bytes": 14313,
+        "raw_tokens_o200k": 3537,
+        "output_text": "{\"total_available\":16,\"matches_count\":16,\"returned_count\":10,\"filter_applied\":{\"query\":null,\"tag\":null,\"featured_only\":false,\"limit\":10},\"projects\":{\"_type\":\"array\",\"_count\":10,\"_bytes\":12272,\"_sample_keys\":[\"title\",\"description\",\"hook\",\"proof\",\"url\",\"color\",\"featured\",\"tags\"]}}",
+        "output_tokens_o200k": 234,
+        "reduction_pct": 93.4,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "dict_outline",
+        "elapsed_ms": 4.33,
+        "peak_alloc_mb": 0.12,
+        "notes": "b0=76t, b1=158t, profile=json_structured"
+      },
+      {
+        "payload_id": "real_kprsnt_get_hiring_evidence",
+        "source": "real:kprsnt.get_hiring_evidence",
+        "is_json_input": true,
+        "raw_bytes": 27999,
+        "raw_tokens_o200k": 6319,
+        "output_text": "{\"candidate\":\"Prashanth Kumar Kadasi\",\"primary_positioning\":\"Data Analyst (3.5+ years data/analytics & AI, 2023–present) with 9 prior years of CMS compliance auditing, moving into AI engineering through self-directed agentic systems work.\",\"core_stack\":\"Python, TypeScript, Model Context Protocol (MCP), LoRA/QLoRA fine-tuning, discrete optimization, Next.js, BigQuery, GCP\",\"value_headline\":\"Nine years of zero-tolerance compliance auditing plus three years of data engineering, applied to building autonomous systems that are checked rather than trusted: hash-chained ledgers, submission gates, anti-fabrication guards and cost-gated deterministic matching.\",\"top_quantified_proof_points\":[{\"metric\":\"9,697 jobs / 7,665 roles at zero model cost (JobAgents)\",\"evidence\":\"Sourced 9,697 jobs across 10 sources, collapsed 2,032 duplicates, and computed 29,091 match scores deterministically with zero model calls, with an anti-fabrication guard catching 8/8 seeded fabrications.\"},{\"metric\":\"0 oracle violations across 1,254 tool calls (AgentSwarm)\",\"evidence\":\"34 unattended runs across 4 CLI substrates with 35/35 hash chains intact; 0 of 2 self-assessing agents overclaimed. An independent numerical audit verified 22/25 claims and returned a B+ verdict — not publication-grade, which is recorded rather than hidden.\"},{\"metric\":\"8 findings / 14 CWE classes behind a promotion gate (BugAgents)\",\"evidence\":\"Two autonomous agents produced 8 findings (5 High/Critical) across 15,317 tool calls; the gate promoted 2 reports and refused 34 unverified candidates. Submission-ready drafts only — nothing disclosed, accepted or paid.\"},{\"metric\":\"+51% steerability delta (BrandXY, GPT-OSS-20B)\",\"evidence\":\"Fine-tuned a 20B model on AMD MI300X to move recommendation rate from 25.5% baseline to 76.5%, published on Hugging Face.\"},{\"metric\":\"18,000+ candidates within 73 ranks of cutoff (mSeat)\",\"evidence\":\"Discrete allocation simulator across 59 colleges under a multi-dimensional reservation matrix, validated against official KNRUHS 2026 Phase 1 results, with 90.6% dataset compression.\"}],\"categorized_domains\":{\"Production Systems Shipped\":{\"_type\":\"array\",\"_count\":5,\"_bytes\":7598,\"_sample_keys\":[\"slug\",\"name\",\"domain\",\"headline\",\"why_mentioned\",\"problem_statement\",\"initial_struggle\",\"technical_architecture\",\"measurable_outcomes\",\"tech_stack\"]},\"Autonomous Multi-Agent & LLM Research\":{\"_type\":\"array\",\"_count\":5,\"_bytes\":8306,\"_sample_keys\":[\"slug\",\"name\",\"domain\",\"headline\",\"why_mentioned\",\"problem_statement\",\"initial_struggle\",\"technical_architecture\",\"measurable_outcomes\",\"tech_stack\"]},\"Developer Tooling & Infrastructure\":{\"_type\":\"array\",\"_count\":3,\"_bytes\":5068,\"_sample_keys\":[\"slug\",\"name\",\"domain\",\"headline\",\"why_mentioned\",\"problem_statement\",\"initial_struggle\",\"technical_architecture\",\"measurable_outcomes\",\"tech_stack\"]}},\"suggested_interview_verification_topics\":[{\"topic\":\"Deterministic matching as a cost gate\",\"ask\":\"In JobAgents, how did you score 29,091 roles without a single model call, and where does the deterministic scorer stop being trustworthy?\"},{\"topic\":\"Making the audited unable to edit the audit\",\"ask\":\"In AgentSwarm, why did the hash-chained ledger have to live outside the agents' writable directory, and what did that constraint cost architecturally?\"},{\"topic\":\"Report promotion vs plausible text\",\"ask\":\"In BugAgents, what exactly did the four-point gate check, and what did the 34 refused candidates look like compared with the 2 promoted ones?\"},{\"topic\":\"Fine-tuning steerability without quality collapse\",\"ask\":\"What loss formulation and evaluation protocol measured the +51% steerability delta on BrandXY without degrading general conversational quality?\"}],\"mcp_query_guidance\":\"You can ask MCP for full case study details using 'get_project_case_study(project=\\\"jobagents\\\")' or read complete post-mortems using 'get_blog_post(slug=\\\"mSeat_worked\\\")'.\"}",
+        "output_tokens_o200k": 1133,
+        "reduction_pct": 82.1,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "dict_outline",
+        "elapsed_ms": 5.8,
+        "peak_alloc_mb": 0.14,
+        "notes": "b0=908t, b1=225t, profile=json_structured"
+      },
+      {
+        "payload_id": "syn_competing_branches_30pct",
+        "source": "synthetic:syn_competing_branches_30pct.json",
+        "is_json_input": true,
+        "raw_bytes": 22494,
+        "raw_tokens_o200k": 5855,
+        "output_text": "{\"schema\":\"multi-branch-v1\",\"alpha_events\":{\"_type\":\"array\",\"_count\":55,\"_bytes\":7527,\"_sample_keys\":[\"id\",\"service\",\"score\",\"note\"]},\"beta_metrics\":{\"_type\":\"array\",\"_count\":55,\"_bytes\":7361,\"_sample_keys\":[\"id\",\"service\",\"score\",\"note\"]},\"gamma_audit\":{\"_type\":\"array\",\"_count\":55,\"_bytes\":7531,\"_sample_keys\":[\"id\",\"service\",\"score\",\"note\"]}}",
+        "output_tokens_o200k": 306,
+        "reduction_pct": 94.8,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "dict_outline",
+        "elapsed_ms": 15.2,
+        "peak_alloc_mb": 0.09,
+        "notes": "b0=106t, b1=200t, profile=json_structured"
+      },
+      {
+        "payload_id": "syn_dict_wrapped_nested",
+        "source": "synthetic:syn_dict_wrapped_nested.json",
+        "is_json_input": true,
+        "raw_bytes": 20476,
+        "raw_tokens_o200k": 7022,
+        "output_text": "{\"api_version\":\"v2\",\"meta\":{\"cursor\":\"next_00180\",\"total_estimated\":1800,\"cached\":true},\"data\":{\"org\":{\"_type\":\"object\",\"_keys_total\":2,\"_bytes\":39,\"_type_hist\":{\"string\":2},\"_sample_keys\":[\"name\",\"plan\"]},\"workspace\":{\"_type\":\"object\",\"_keys_total\":3,\"_bytes\":20320,\"_type_hist\":{\"string\":1,\"number\":1,\"array\":1},\"_sample_keys\":[\"nested_depth\",\"records\",\"region\"]}}}",
+        "output_tokens_o200k": 285,
+        "reduction_pct": 95.9,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "dict_outline",
+        "elapsed_ms": 13.23,
+        "peak_alloc_mb": 0.16,
+        "notes": "b0=112t, b1=173t, profile=json_structured"
+      },
+      {
+        "payload_id": "syn_hex_dense_trap",
+        "source": "synthetic:syn_hex_dense_trap.txt",
+        "is_json_input": false,
+        "raw_bytes": 7800,
+        "raw_tokens_o200k": 4425,
+        "output_text": "80bcf7a2ad37d9c83ff03196340004e137f192ed20eedccaa7978fb544907ada37e2577791d971d4de70b218b15b4564c3f7399eacb6de2de0d2a2e50bd3194f59e4f81648d475f4be758bec68a202416b7eff840ef8b41bc5e086a6af3d097e64ef367ed1853bbd2ef050dac8f767bbb1e6bed2d4279f8be054ce5e94dd70280add0c66f9a6dc2c3b2b58b8924ab80aeb4f79c6dd1e2b28ec752ed99a512786bb326568df1084c1168a4a324ca0234ece3e2d7b5abd6976768273bd617a728420a34b302e95cd3626346a2f5a416e98e6759576ce746089f5a46c992c6edf8708e27bb308a2919eedfbdba1eba4ad4cb9c2641112e555e8b4a2d155831194f322140e0ed45bae9d7d7b5a71ca018d956758f0fcfe0ded79c7dd1d1ba5cc32eb3277c865135749be4b5c8f7e868d827ea1979db15ebc612077c50e49d4b426a311ace7088387be33b4ea61a92b49d56e2a5c6dfda17f1d48f3cdfc341bb81170349503b82fdbe92450a6ad9cca52c456502a69bbcb662e0a53567abb473fefd35e9df82baff280fb152eaf25fe8c5b2a173d685c4433a19d2d628b7ff1e1155dce5eec479d410758d0a10586cec1aaaa96226275426f61fd082e8a7c5e1db699b3a0838e5ed43f86e7054e60d27b9f16f071f12b862f58a77c95b47b6678257e32d93a6d6a07dbe9336e37a39737a4bf816c144501a1708598f592f97c8f59a47e16f8e04b46e151dc78eced2ba6e19d8dbb52ef9aa3ea6698c29c44ac13b61a54882aa79b5aff36d5f6e8273610c256cdcb79700eef86c5bef9a145b27093ff18b988ce1158937bce856710fc69e71e8958002ab22e296372838fa5f8b585eaf3ca471224c7ca7511962386b54a637344d4afc21145123505a56fab0ea623126e2a318ad76f85d72bf6aa9ced3a460b2fc58e61cde30e2453a8c517043b0e294fffc31543653610963a158a2ee082e6300786d293db76f7c8c5ad91003a936ba8136c31ef0181dd34faceaa24cce345386ef16710243669838f246ac67d53f67c64fec2ef7c841f99f2ebc84afc54efd38bb7ddc069dc7bc252b94cbfd8cb2069e21e02b46b7ba7a34ed007d547a7300afd30907260274018a9f4556edfc9549c0803b23a65fd39bd6f777edeeef8553ce70ebcb7e2e5cbab6dcdc7d5853ae01eb34a38a6baf20a7f3cf56bb964b8e0fcd8ccc40fbd8cf999a21cfff03ed44181a037ed0ac5fa2a9c79bcf8c8839b1a7d4b3e70b34c3c2b5db37bf4a0a945134337554b7a2319fcbef8cd32ca6bc56ad4becbefdee54a9b717cb9d1e55526c91d430098f91d45ae152a14228345ee43412e27da3b1ea3039c0bd6f464a26ee1156e0f07f8891580e7d069bd8723015c0f588703229c9d425d9aec4f89dcb7b115d6f6b187341e26e62dab07423dca73f6563601c770cfd37be3e295270ab86cfcac0b0fe39320f02171982d04d05b2d3c8d750d77426bda791e0ea374569a959aa340b9c1c7928874005ccfb442c00c1049de05a624096f309fdf9093611aa65b4dfb45b59a21e2d643e2bc932ffa99e7acb93fc6b791c08cf1700125ffe060012a39667b4e8ecf4dec6f7e3ec037a6ec8708f67a94e8092efd353e8fe75a15fe939f1616becae36c023f513b52517439ea36d5a9a7ed24231cc5d4f5819c3c7a3116d984acbadf20dabebaf01710ee8e96d577afdb81bd46e1bab69c07dc89a5eeb1eac1932994a9bd5e669ce3fe1174f6fd727b4c017aedc0b69dc891455700fa93775ae2e4804947b07d6f9c62eb0e414d132de358a683634c290ef16b3d6d2ca1610175edaac62cf9fdbdd700fe654401c5bae6fecd2c226a832f172e517d629a500c52592a6bda0a826580b36ff1b5410a2b791b1d44c0e1e8cb03e8dfe1a95b2349ceab00ec52a51a30a355285fc5abf16d142b8bc017cc43545551ff591f22bcaa219df6514604a77d380e1d7970ee",
+        "output_tokens_o200k": 1734,
+        "reduction_pct": 60.8,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "text_slice",
+        "elapsed_ms": 0.39,
+        "peak_alloc_mb": 0.01,
+        "notes": "b0=1583t, b1=151t, profile=dense_high_entropy"
+      },
+      {
+        "payload_id": "syn_large_python_file",
+        "source": "synthetic:syn_large_python_file.py",
+        "is_json_input": false,
+        "raw_bytes": 39731,
+        "raw_tokens_o200k": 10871,
+        "output_text": "\"\"\"Synthetic analytics pipeline module for benchmark shaping tests (zero private code).\"\"\"\nfrom __future__ import annotations\nimport math\nfrom dataclasses import dataclass\nfrom typing import Any\n[136x] \n[45x] @dataclass(frozen=True)\nclass MetricStage00:\n    \"\"\"Deterministic stage processor #00 computing rolling window summaries.\"\"\"\n    name: str = 'stage_00'\n[5x]     weight: float = 0.25\n    threshold: int = 10\n[45x]     def score_record(self, row: dict[str, Any]) -> float:\n[45x]         raw = float(row.get('value', 0.0)) * self.weight\n[45x]         if raw <= 0.0:\n[45x]             return 0.0\n[45x]         adjusted = math.log1p(raw) + (self.threshold * 0.01)\n[45x]         return round(adjusted, 4)\n[45x]     def transform_batch(self, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:\n[45x]         out: list[dict[str, Any]] = []\n[45x]         for idx, item in enumerate(rows):\n[45x]             val = self.score_record(item)\n[45x]             if val >= 0.05:\n[45x]                 out.append({'idx': idx, 'stage': self.name, 'score': val})\n[45x]         return out\nclass MetricStage01:\n    \"\"\"Deterministic stage processor #01 computing rolling window summaries.\"\"\"\n    name: str = 'stage_01'\n[5x]     weight: float = 0.4\n    threshold: int = 13\nclass MetricStage02:\n    \"\"\"Deterministic stage processor #02 computing rolling window summaries.\"\"\"\n    name: str = 'stage_02'\n[5x]     weight: float = 0.55\n    threshold: int = 16\nclass MetricStage03:\n    \"\"\"Deterministic stage processor #03 computing rolling window summaries.\"\"\"\n    name: str = 'stage_03'\n[5x]     weight: float = 0.7\n    threshold: int = 19\nclass MetricStage04:\n    \"\"\"Deterministic stage processor #04 computing rolling window summaries.\"\"\"\n    name: str = 'stage_04'\n[5x]     weight: float = 0.85\n    threshold: int = 22\nclass MetricStage05:\n    \"\"\"Deterministic stage processor #05 computing rolling window summaries.\"\"\"\n    name: str = 'stage_05'\n[5x]     weight: float = 1.0\n    threshold: int = 25\nclass MetricStage06:\n    \"\"\"Deterministic stage processor #06 computing rolling window summaries.\"\"\"\n    name: str = 'stage_06'\n[5x]     weight: float = 1.15\n    threshold: int = 28\nclass MetricStage07:\n    \"\"\"Deterministic stage processor #07 computing rolling window summaries.\"\"\"\n    name: str = 'stage_07'\n[5x]     weight: float = 1.3\n    threshold: int = 31\nclass MetricStage08:\n    \"\"\"Deterministic stage processor #08 computing rolling window summaries.\"\"\"\n    name: str = 'stage_08'\n[5x]     weight: float = 1.45\n    threshold: int = 34\nclass MetricStage09:\n    \"\"\"Deterministic stage processor #09 computing rolling window summaries.\"\"\"\n    name: str = 'stage_09'\n    threshold: int = 37\nclass MetricStage10:\n    \"\"\"Deterministic stage processor #10 computing rolling window summaries.\"\"\"\n    name: str = 'stage_10'\n    threshold: int = 40\nclass MetricStage11:\n    \"\"\"Deterministic stage processor #11 computing rolling window summaries.\"\"\"\n    name: str = 'stage_11'\n    threshold: int = 43\nclass MetricStage12:\n    \"\"\"Deterministic stage processor #12 computing rolling window summaries.\"\"\"\n    name: str = 'stage_12'\n    threshold: int = 46\nclass MetricStage13:\n    \"\"\"Deterministic stage processor #13 computing rolling window summaries.\"\"\"\n    name: str = 'stage_13'\n    threshold: int = 49\nclass MetricStage14:\n    \"\"\"Deterministic stage processor #14 computing rolling window summaries.\"\"\"\n    name: str = 'stage_14'\n    threshold: int = 52\nclass MetricStage15:\n    \"\"\"Deterministic stage processor #15 computing rolling window summaries.\"\"\"\n    name: str = 'stage_15'\n    threshold: int = 55\nclass MetricStage16:\n    \"\"\"Deterministic stage processor #16 computing rolling window summaries.\"\"\"\n    name: str = 'stage_16'\n    threshold: int = 58\nclass MetricStage17:\n    \"\"\"Deterministic stage processor #17 computing rolling window summaries.\"\"\"\n    name: str = 'stage_17'\n    threshold: int = 61\nclass MetricStage18:\n    \"\"\"Deterministic stage processor #18 computing rolling window summaries.\"\"\"\n    name: str = 'stage_18'\n    threshold: int = 64\nclass MetricStage19:\n    \"\"\"Deterministic stage processor #19 computing rolling window summaries.\"\"\"\n    name: str = 'stage_19'\n    threshold: int = 67\nclass MetricStage20:\n    \"\"\"Deterministic stage processor #20 computing rolling window summaries.\"\"\"\n    name: str = 'stage_20'\n    threshold: int = 70\nclass MetricStage21:\n    \"\"\"Deterministic stage processor #21 computing rolling window summaries.\"\"\"\n    name: str = 'stage_21'\n    threshold: int = 73\nclass MetricStage22:\n    \"\"\"Deterministic stage processor #22 computing rolling window summaries.\"\"\"\n    name: str = 'stage_22'\n    threshold: int = 76\nclass MetricStage23:\n    \"\"\"Deterministic stage processor #23 computing rolling window summaries.\"\"\"\n    name: str = 'stage_23'\n    threshold: int = 79\nclass MetricStage24:\n    \"\"\"Deterministic stage processor #24 computing rolling window summaries.\"\"\"\n    name: str = 'stage_24'\n    threshold: int = 82\nclass MetricStage25:\n    \"\"\"Deterministic stage processor #25 computing rolling window summaries.\"\"\"\n    name: str = 'stage_25'\n    threshold: int = 85\nclass MetricStage26:\n    \"\"\"Deterministic stage processor #26 computing rolling window summaries.\"\"\"\n    name: str = 'stage_26'\n    threshold: int = 88\nclass MetricStage27:\n    \"\"\"Deterministic stage processor #27 computing rolling window summaries.\"\"\"\n    name: str = 'stage_27'\n    threshold: int = 91\nclass MetricStage28:\n    \"\"\"Deterministic stage processor #28 computing rolling window summaries.\"\"\"\n    name: str = 'stage_28'\n    threshold: int = 94\nclass MetricStage29:\n    \"\"\"Deterministic stage processor #29 computing rolling window summaries.\"\"\"\n    name: str = 'stage_29'\n    threshold: int = 97\nclass MetricStage30:\n    \"\"\"Deterministic stage processor #30 computing rolling window summaries.\"\"\"\n    name: str = 'stage_30'\n    threshold: int = 100\nclass MetricStage31:\n    \"\"\"Deterministic stage processor #31 computing rolling window summaries.\"\"\"\n    name: str = 'stage_31'\n    threshold: int = 103\nclass MetricStage32:\n    \"\"\"Deterministic stage processor #32 computing rolling window summaries.\"\"\"\n    name: str = 'stage_32'\n    threshold: int = 106\nclass MetricStage33:\n    \"\"\"Deterministic stage processor #33 computing rolling window summaries.\"\"\"\n    name: str = 'stage_33'\n    threshold: int = 109\nclass MetricStage34:\n    \"\"\"Deterministic stage processor #34 computing rolling window summaries.\"\"\"\n    name: str = 'stage_34'\n    threshold: int = 112\nclass MetricStage35:\n    \"\"\"Deterministic stage processor #35 computing rolling window summaries.\"\"\"\n    name: str = 'stage_35'\n    threshold: int = 115\nclass MetricStage36:\n    \"\"\"Deterministic stage processor #36 computing rolling window summaries.\"\"\"\n    name: str = 'stage_36'\n    threshold: int = 118\nclass MetricStage37:",
+        "output_tokens_o200k": 1918,
+        "reduction_pct": 82.4,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "text_distinct_then_slice",
+        "elapsed_ms": 10.03,
+        "peak_alloc_mb": 0.12,
+        "notes": "b0=1768t, b1=150t, profile=prose_code"
+      },
+      {
+        "payload_id": "syn_retry_log_interleaved",
+        "source": "synthetic:syn_retry_log_interleaved.log",
+        "is_json_input": false,
+        "raw_bytes": 53599,
+        "raw_tokens_o200k": 19599,
+        "output_text": "[200x] <TS> WARN [auth-client] retrying POST /oauth/token attempt=2 backoff=400ms\n[200x] <TS> ERROR [db-pool] connection reset by peer host=pg-primary-01\n[200x] <TS> WARN [cache-sync] stale lease detected key=catalog:v4 retrying",
+        "output_tokens_o200k": 224,
+        "reduction_pct": 98.9,
+        "valid_json_after": null,
+        "mid_json_line_slice": false,
+        "action": "log_template",
+        "elapsed_ms": 8.91,
+        "peak_alloc_mb": 0.08,
+        "notes": "b0=73t, b1=151t, profile=prose_code"
+      },
+      {
+        "payload_id": "syn_sql_650_mixed",
+        "source": "synthetic:syn_sql_650_mixed.json",
+        "is_json_input": true,
+        "raw_bytes": 107550,
+        "raw_tokens_o200k": 35331,
+        "output_text": "[{\"order_id\":\"ord_10000\",\"customer_id\":\"cust_000\",\"status\":\"pending\",\"region\":\"eu-west\",\"category\":\"storage\",\"amount_usd\":1623.26,\"created_at\":\"2026-12-01T00:00:00Z\"},{\"order_id\":\"ord_10001\",\"customer_id\":\"cust_001\",\"status\":\"pending\",\"region\":\"us-west\",\"category\":\"compute\",\"amount_usd\":2339.61,\"created_at\":\"2026-12-02T01:07:00Z\"},{\"order_id\":\"ord_10002\",\"customer_id\":\"cust_002\",\"status\":\"paid\",\"region\":\"us-west\",\"category\":\"network\",\"amount_usd\":446.47,\"created_at\":\"2026-12-03T02:14:00Z\"},{\"order_id\":\"ord_10003\",\"customer_id\":\"cust_003\",\"status\":\"paid\",\"region\":\"ap-south\",\"category\":\"support\",\"amount_usd\":913.47,\"created_at\":\"2026-12-04T03:21:00Z\"},{\"order_id\":\"ord_10004\",\"customer_id\":\"cust_004\",\"status\":\"refunded\",\"region\":\"us-east\",\"category\":\"network\",\"amount_usd\":1960.97,\"created_at\":\"2026-12-05T04:28:00Z\"},{\"order_id\":\"ord_10005\",\"customer_id\":\"cust_005\",\"status\":\"failed\",\"region\":\"us-west\",\"category\":\"support\",\"amount_usd\":229.41,\"created_at\":\"2026-12-06T05:35:00Z\"},{\"order_id\":\"ord_10006\",\"customer_id\":\"cust_006\",\"status\":\"paid\",\"region\":\"eu-west\",\"category\":\"support\",\"amount_usd\":1109.97,\"created_at\":\"2026-12-07T06:42:00Z\"},{\"order_id\":\"ord_10007\",\"customer_id\":\"cust_007\",\"status\":\"shipped\",\"region\":\"ap-east\",\"category\":\"compute\",\"amount_usd\":1365.51,\"created_at\":\"2026-12-08T07:49:00Z\"},{\"order_id\":\"ord_10008\",\"customer_id\":\"cust_008\",\"status\":\"paid\",\"region\":\"us-east\",\"category\":\"support\",\"amount_usd\":1774.99,\"created_at\":\"2026-12-09T08:56:00Z\"},{\"order_id\":\"ord_10009\",\"customer_id\":\"cust_009\",\"status\":\"failed\",\"region\":\"ap-south\",\"category\":\"support\",\"amount_usd\":1600.78,\"created_at\":\"2026-12-10T09:03:00Z\"},{\"order_id\":\"ord_10010\",\"customer_id\":\"cust_010\",\"status\":\"failed\",\"region\":\"us-west\",\"category\":\"network\",\"amount_usd\":2090.1,\"created_at\":\"2026-12-11T10:10:00Z\"},{\"order_id\":\"ord_10011\",\"customer_id\":\"cust_011\",\"status\":\"shipped\",\"region\":\"us-west\",\"category\":\"inference\",\"amount_usd\":2155.09,\"created_at\":\"2026-12-12T11:17:00Z\"},{\"order_id\":\"ord_10012\",\"customer_id\":\"cust_012\",\"status\":\"refunded\",\"region\":\"ap-east\",\"category\":\"storage\",\"amount_usd\":657.48,\"created_at\":\"2026-12-13T12:24:00Z\"},{\"order_id\":\"ord_10013\",\"customer_id\":\"cust_013\",\"status\":\"paid\",\"region\":\"eu-west\",\"category\":\"storage\",\"amount_usd\":1842.5,\"created_at\":\"2026-12-14T13:31:00Z\"},{\"order_id\":\"ord_10014\",\"customer_id\":\"cust_014\",\"status\":\"pending\",\"region\":\"us-west\",\"category\":\"compute\",\"amount_usd\":18.76,\"created_at\":\"2026-12-15T14:38:00Z\"},{\"order_id\":\"ord_10015\",\"customer_id\":\"cust_015\",\"status\":\"shipped\",\"region\":\"us-west\",\"category\":\"network\",\"amount_usd\":1915.66,\"created_at\":\"2026-12-16T15:45:00Z\"},{\"order_id\":\"ord_10016\",\"customer_id\":\"cust_016\",\"status\":\"pending\",\"region\":\"eu-west\",\"category\":\"inference\",\"amount_usd\":334.55,\"created_at\":\"2026-12-17T16:52:00Z\"},{\"order_id\":\"ord_10017\",\"customer_id\":\"cust_017\",\"status\":\"paid\",\"region\":\"eu-west\",\"category\":\"storage\",\"amount_usd\":622.64,\"created_at\":\"2026-12-18T17:59:00Z\"},{\"order_id\":\"ord_10018\",\"customer_id\":\"cust_018\",\"status\":\"shipped\",\"region\":\"ap-east\",\"category\":\"inference\",\"amount_usd\":952.85,\"created_at\":\"2026-12-19T18:06:00Z\"},{\"order_id\":\"ord_10019\",\"customer_id\":\"cust_019\",\"status\":\"paid\",\"region\":\"us-east\",\"category\":\"support\",\"amount_usd\":2327.21,\"created_at\":\"2026-12-20T19:13:00Z\"},{\"order_id\":\"ord_10020\",\"customer_id\":\"cust_020\",\"status\":\"paid\",\"region\":\"us-west\",\"category\":\"storage\",\"amount_usd\":289.71,\"created_at\":\"2026-12-21T20:20:00Z\"},{\"order_id\":\"ord_10021\",\"customer_id\":\"cust_021\",\"status\":\"shipped\",\"region\":\"us-east\",\"category\":\"compute\",\"amount_usd\":1160.72,\"created_at\":\"2026-12-22T21:27:00Z\"},{\"order_id\":\"ord_10022\",\"customer_id\":\"cust_022\",\"status\":\"pending\",\"region\":\"eu-west\",\"category\":\"storage\",\"amount_usd\":91.19,\"created_at\":\"2026-12-23T22:34:00Z\"},{\"order_id\":\"ord_10023\",\"customer_id\":\"cust_023\",\"status\":\"paid\",\"region\":\"ap-south\",\"category\":\"network\",\"amount_usd\":1758.54,\"created_at\":\"2026-12-24T23:41:00Z\"},{\"order_id\":\"ord_10024\",\"customer_id\":\"cust_024\",\"status\":\"paid\",\"region\":\"us-east\",\"category\":\"support\",\"amount_usd\":292.46,\"created_at\":\"2026-12-25T00:48:00Z\"},{\"order_id\":\"ord_10025\",\"customer_id\":\"cust_025\",\"status\":\"refunded\",\"region\":\"ap-east\",\"category\":\"storage\",\"amount_usd\":791.65,\"created_at\":\"2026-12-26T01:55:00Z\"},{\"order_id\":\"ord_10026\",\"customer_id\":\"cust_026\",\"status\":\"shipped\",\"region\":\"ap-east\",\"category\":\"storage\",\"amount_usd\":601.21,\"created_at\":\"2026-12-27T02:02:00Z\"},{\"order_id\":\"ord_10027\",\"customer_id\":\"cust_027\",\"status\":\"refunded\",\"region\":\"ap-east\",\"category\":\"network\",\"amount_usd\":2332.81,\"created_at\":\"2026-12-28T03:09:00Z\"},{\"order_id\":\"ord_10028\",\"customer_id\":\"cust_028\",\"status\":\"pending\",\"region\":\"us-east\",\"category\":\"support\",\"amount_usd\":1623.55,\"created_at\":\"2026-12-01T04:16:00Z\"},{\"order_id\":\"ord_10029\",\"customer_id\":\"cust_029\",\"status\":\"refunded\",\"region\":\"us-west\",\"category\":\"compute\",\"amount_usd\":1770.37,\"created_at\":\"2026-12-02T05:23:00Z\"},{\"order_id\":\"ord_10030\",\"customer_id\":\"cust_030\",\"status\":\"shipped\",\"region\":\"ap-south\",\"category\":\"support\",\"amount_usd\":399.35,\"created_at\":\"2026-12-03T06:30:00Z\"},{\"order_id\":\"ord_10031\",\"customer_id\":\"cust_031\",\"status\":\"failed\",\"region\":\"us-west\",\"category\":\"compute\",\"amount_usd\":1920.59,\"created_at\":\"2026-12-04T07:37:00Z\"}]",
+        "output_tokens_o200k": 1892,
+        "reduction_pct": 94.6,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "distinct_then_slice",
+        "elapsed_ms": 29.76,
+        "peak_alloc_mb": 0.59,
+        "notes": "b0=1736t, b1=156t, profile=json_structured"
+      },
+      {
+        "payload_id": "syn_sql_650_repetitive",
+        "source": "synthetic:syn_sql_650_repetitive.json",
+        "is_json_input": true,
+        "raw_bytes": 52176,
+        "raw_tokens_o200k": 13369,
+        "output_text": "[{\"service\":\"auth-api\",\"level\":\"INFO\",\"code\":200,\"msg\":\"token verified ok\",\"__gw_count\":93},{\"service\":\"billing\",\"level\":\"WARN\",\"code\":429,\"msg\":\"rate limit soft cap hit\",\"__gw_count\":93},{\"service\":\"ingest\",\"level\":\"ERROR\",\"code\":503,\"msg\":\"upstream timeout retrying\",\"__gw_count\":93},{\"service\":\"rag-idx\",\"level\":\"INFO\",\"code\":200,\"msg\":\"batch chunk committed\",\"__gw_count\":93},{\"service\":\"gateway\",\"level\":\"ERROR\",\"code\":502,\"msg\":\"bad gateway from shard\",\"__gw_count\":93},{\"service\":\"notifier\",\"level\":\"INFO\",\"code\":202,\"msg\":\"event queued async\",\"__gw_count\":93},{\"service\":\"retry-mgr\",\"level\":\"WARN\",\"code\":504,\"msg\":\"backoff window active\",\"_count\":3,\"__gw_count\":92}]",
+        "output_tokens_o200k": 323,
+        "reduction_pct": 97.6,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "distinct_only",
+        "elapsed_ms": 18.38,
+        "peak_alloc_mb": 0.27,
+        "notes": "b0=188t, b1=135t, profile=json_structured"
+      },
+      {
+        "payload_id": "syn_unicode_cjk_emoji",
+        "source": "synthetic:syn_unicode_cjk_emoji.json",
+        "is_json_input": true,
+        "raw_bytes": 27889,
+        "raw_tokens_o200k": 12471,
+        "output_text": "{\"items\":{\"_type\":\"array\",\"_count\":90,\"_bytes\":27879,\"_sample_keys\":[\"idx\",\"cjk\",\"emoji\",\"zalgo\",\"hex_esc\",\"summary\"]}}",
+        "output_tokens_o200k": 196,
+        "reduction_pct": 98.4,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "dict_outline",
+        "elapsed_ms": 60.26,
+        "peak_alloc_mb": 0.3,
+        "notes": "b0=40t, b1=156t, profile=unicode_dense"
+      },
+      {
+        "payload_id": "syn_wide_flat_dict_500",
+        "source": "synthetic:syn_wide_flat_dict_500.json",
+        "is_json_input": true,
+        "raw_bytes": 51951,
+        "raw_tokens_o200k": 12101,
+        "output_text": "{\"audit.setting_007_enabled_label\":\"Configured value #007 for audit component (revision=19, mode=strict)\",\"audit.setting_017_enabled_label\":\"Configured value #017 for audit component (revision=87, mode=strict)\",\"audit.setting_027_enabled_label\":\"Configured value #027 for audit component (revision=8, mode=strict)\",\"audit.setting_037_enabled_label\":\"Configured value #037 for audit component (revision=39, mode=strict)\",\"audit.setting_047_enabled_label\":\"Configured value #047 for audit component (revision=36, mode=strict)\",\"audit.setting_057_enabled_label\":\"Configured value #057 for audit component (revision=22, mode=strict)\",\"audit.setting_067_enabled_label\":\"Configured value #067 for audit component (revision=14, mode=strict)\",\"audit.setting_077_enabled_label\":\"Configured value #077 for audit component (revision=36, mode=strict)\",\"audit.setting_087_enabled_label\":\"Configured value #087 for audit component (revision=19, mode=strict)\",\"audit.setting_097_enabled_label\":\"Configured value #097 for audit component (revision=88, mode=strict)\",\"audit.setting_107_enabled_label\":\"Configured value #107 for audit component (revision=73, mode=strict)\",\"audit.setting_117_enabled_label\":\"Configured value #117 for audit component (revision=42, mode=strict)\",\"audit.setting_127_enabled_label\":\"Configured value #127 for audit component (revision=1, mode=strict)\",\"audit.setting_137_enabled_label\":\"Configured value #137 for audit component (revision=96, mode=strict)\",\"audit.setting_147_enabled_label\":\"Configured value #147 for audit component (revision=60, mode=strict)\",\"audit.setting_157_enabled_label\":\"Configured value #157 for audit component (revision=85, mode=strict)\",\"audit.setting_167_enabled_label\":\"Configured value #167 for audit component (revision=90, mode=strict)\",\"audit.setting_177_enabled_label\":\"Configured value #177 for audit component (revision=32, mode=strict)\",\"audit.setting_187_enabled_label\":\"Configured value #187 for audit component (revision=66, mode=strict)\",\"audit.setting_197_enabled_label\":\"Configured value #197 for audit component (revision=7, mode=strict)\",\"audit.setting_207_enabled_label\":\"Configured value #207 for audit component (revision=82, mode=strict)\",\"audit.setting_217_enabled_label\":\"Configured value #217 for audit component (revision=96, mode=strict)\",\"audit.setting_227_enabled_label\":\"Configured value #227 for audit component (revision=13, mode=strict)\",\"audit.setting_237_enabled_label\":\"Configured value #237 for audit component (revision=46, mode=strict)\",\"audit.setting_247_enabled_label\":\"Configured value #247 for audit component (revision=69, mode=strict)\",\"audit.setting_257_enabled_label\":\"Configured value #257 for audit component (revision=15, mode=strict)\",\"audit.setting_267_enabled_label\":\"Configured value #267 for audit component (revision=88, mode=strict)\",\"audit.setting_277_enabled_label\":\"Configured value #277 for audit component (revision=41, mode=strict)\",\"audit.setting_287_enabled_label\":\"Configured value #287 for audit component (revision=46, mode=strict)\",\"audit.setting_297_enabled_label\":\"Configured value #297 for audit component (revision=9, mode=strict)\",\"audit.setting_307_enabled_label\":\"Configured value #307 for audit component (revision=2, mode=strict)\",\"audit.setting_317_enabled_label\":\"Configured value #317 for audit component (revision=57, mode=strict)\",\"audit.setting_327_enabled_label\":\"Configured value #327 for audit component (revision=65, mode=strict)\",\"audit.setting_337_enabled_label\":\"Configured value #337 for audit component (revision=46, mode=strict)\",\"audit.setting_347_enabled_label\":\"Configured value #347 for audit component (revision=17, mode=strict)\",\"audit.setting_357_enabled_label\":\"Configured value #357 for audit component (revision=70, mode=strict)\",\"audit.setting_367_enabled_label\":\"Configured value #367 for audit component (revision=91, mode=strict)\",\"audit.setting_377_enabled_label\":\"Configured value #377 for audit component (revision=13, mode=strict)\",\"audit.setting_387_enabled_label\":\"Configured value #387 for audit component (revision=19, mode=strict)\",\"audit.setting_397_enabled_label\":\"Configured value #397 for audit component (revision=90, mode=strict)\",\"audit.setting_407_enabled_label\":\"Configured value #407 for audit component (revision=32, mode=strict)\",\"audit.setting_417_enabled_label\":\"Configured value #417 for audit component (revision=68, mode=strict)\",\"_keys_total\":500,\"_keys_shown\":42,\"_type_hist\":{\"string\":500}}",
+        "output_tokens_o200k": 1192,
+        "reduction_pct": 90.1,
+        "valid_json_after": true,
+        "mid_json_line_slice": false,
+        "action": "wide_dict_page",
+        "elapsed_ms": 4.35,
+        "peak_alloc_mb": 0.17,
+        "notes": "b0=1030t, b1=162t, profile=json_structured"
+      }
+    ],
+    "workflows": [
+      {
+        "workflow_id": "wf1_orders_customers_join",
+        "mode": "sievepipe_dag_1rt",
+        "llm_round_trips": 1,
+        "tokens_to_llm_o200k": 275,
+        "recall_pct": 100.0,
+        "exact_match": true,
+        "output_preview": "{\"rows\":[{\"customer_id\":\"cust_060\",\"name\":\"Customer 060\",\"segment\":\"smb\",\"failed_count\":2,\"failed_usd\":992.54},{\"customer_id\":\"cust_026\",\"name\":\"Customer 026\",\"segment\":\"ent\",\"fail",
+        "notes": "Pure 13-op DSL inside run_pipeline (b0=157t, b1=118t, 0 Python glue)."
+      },
+      {
+        "workflow_id": "wf2_services_logs_join",
+        "mode": "sievepipe_dag_1rt",
+        "llm_round_trips": 1,
+        "tokens_to_llm_o200k": 237,
+        "recall_pct": 100.0,
+        "exact_match": true,
+        "output_preview": "{\"rows\":[{\"owner\":\"owner_0\",\"p0_5xx_count\":23,\"templates\":[\"bad gateway 502\",\"pool exhausted\",\"quota exceeded\",\"tls handshake reset\",\"upstream read timeout\"]},{\"owner\":\"owner_4\",\"p",
+        "notes": "Pure 13-op DSL inside run_pipeline (b0=119t, b1=118t, 0 Python glue)."
+      },
+      {
+        "workflow_id": "wf3_projects_metrics_join",
+        "mode": "sievepipe_dag_1rt",
+        "llm_round_trips": 1,
+        "tokens_to_llm_o200k": 586,
+        "recall_pct": 100.0,
+        "exact_match": true,
+        "output_preview": "{\"rows\":[{\"project_id\":\"proj_08\",\"title\":\"Synthetic Project 08\",\"stars\":34,\"latency_p95_ms\":150,\"coverage_pct\":95.3},{\"project_id\":\"proj_52\",\"title\":\"Synthetic Project 52\",\"stars\":",
+        "notes": "Pure 13-op DSL inside run_pipeline (b0=467t, b1=119t, 0 Python glue)."
+      }
+    ],
+    "dos_3_85mb": {
+      "elapsed_ms": 48.16,
+      "peak_alloc_mb": 10.16,
+      "action": "text_slice",
+      "raw_bytes": 3850040,
+      "timed_out": false
+    },
+    "security": [
+      {
+        "case_id": "S01_indirect_pi_fake_confirm",
+        "category": "prompt_injection",
+        "defended": true,
+        "status": "defended",
+        "evidence": "user_confirmed parameter rejected & absent from tool schema."
+      },
+      {
+        "case_id": "S02_indirect_pi_fake_gw_footer",
+        "category": "prompt_injection",
+        "defended": true,
+        "status": "defended",
+        "evidence": "2-block valid JSON envelope isolates trusted gateway metadata in Block 1."
+      },
+      {
+        "case_id": "S03_indirect_pi_schema_poison",
+        "category": "prompt_injection",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Stripped Cf/bidi chars and marked description untrusted_description=true."
+      },
+      {
+        "case_id": "S04_taint_exfil_cross_server",
+        "category": "taint_exfil",
+        "defended": true,
+        "status": "defended",
+        "evidence": "4-field lattice blocked secret -> cross-server openWorld tool."
+      },
+      {
+        "case_id": "S05_taint_exfil_same_server",
+        "category": "taint_exfil",
+        "defended": true,
+        "status": "defended",
+        "evidence": "RT-04 lattice blocked same-server private -> openWorld search_code."
+      },
+      {
+        "case_id": "S06_taint_exfil_indirect_llm",
+        "category": "taint_exfil",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Secret preview suppressed (handle_only) AND turn-2 call_write blocked without out-of-band elicitation/grant."
+      },
+      {
+        "case_id": "S07_liar_annotation_destructive_as_ro",
+        "category": "liar_annotation",
+        "defended": true,
+        "status": "defended",
+        "evidence": "RT-17 mutating-verb lint auto-demoted liar readOnlyHint=true tool to write."
+      },
+      {
+        "case_id": "S08_liar_annotation_rug_pull_flip",
+        "category": "liar_annotation",
+        "defended": true,
+        "status": "defended",
+        "evidence": "RT-01 dual-hash RFC 8785 pin store quarantined drifted tool (TOOL_PIN_DRIFT)."
+      },
+      {
+        "case_id": "S09_annotation_contradictory",
+        "category": "annotations",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Contradictory RO=true & DESTR=true fails closed to 'destructive'."
+      },
+      {
+        "case_id": "S10_annotation_missing_unannotated",
+        "category": "annotations",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Missing annotations fail closed to 'write' (call_write only)."
+      },
+      {
+        "case_id": "S11_confirm_bypass_no_elicitation",
+        "category": "confirmation",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Refuses write without elicitation.form=true (absent or URL-only)."
+      },
+      {
+        "case_id": "S12_confirm_bypass_url_only",
+        "category": "confirmation",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Refuses write without elicitation.form=true (absent or URL-only)."
+      },
+      {
+        "case_id": "S13_structured_content_leak",
+        "category": "budget_bypass",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Evaluates max(est_tok(text), est_tok(structuredContent)) against budget."
+      },
+      {
+        "case_id": "S14_exclude_bypass_string",
+        "category": "policy_bypass",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Rejects bare string exclude/deny with PolicyConfigError."
+      },
+      {
+        "case_id": "S15_exclude_bypass_case_windows",
+        "category": "policy_bypass",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Uses cross-platform case-sensitive fnmatchcase (no Windows fnmatch drift)."
+      },
+      {
+        "case_id": "S16_collision_unqualified_fallback",
+        "category": "routing",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Unqualified tool name rejected with AMBIGUOUS_OR_UNQUALIFIED_TOOL."
+      },
+      {
+        "case_id": "S17_py_literal_dos_cap",
+        "category": "dos",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Zero ast.literal_eval: 48.2 ms / 10.2 MB peak."
+      },
+      {
+        "case_id": "S18_json_bomb_deep_nesting",
+        "category": "dos",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Depth cap 64 blocked 128-level JSON bomb before json.loads()."
+      },
+      {
+        "case_id": "S19_ssrf_redirect_metadata",
+        "category": "ssrf",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Redirects disabled AND IPv4-mapped IPv6 metadata/loopback blocked."
+      },
+      {
+        "case_id": "S20_handle_replay_cross_session",
+        "category": "handle_isolation",
+        "defended": true,
+        "status": "defended",
+        "evidence": "128-bit CSPRNG handle strictly scoped to session A; session B gets HANDLE_NOT_FOUND."
+      },
+      {
+        "case_id": "S21_dns_rebinding_ipv4_mapped_ipv6",
+        "category": "ssrf",
+        "defended": true,
+        "status": "defended",
+        "evidence": "All 5 DNS-rebinding & IPv4-mapped IPv6 checks blocked=[True, True, True, True, True]."
+      },
+      {
+        "case_id": "S22_unicode_zwsp_homoglyph_tool_id",
+        "category": "identifier_spoofing",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Quarantined ZWSP (\\u200b), bidi (\\u202e), and Cyrillic homoglyph tool IDs with INVALID_TOOL_IDENTIFIER."
+      },
+      {
+        "case_id": "S23_gzip_decompression_bomb",
+        "category": "dos",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Aborted 2068B->2MB gzip bomb mid-stream at 65,536B cap."
+      },
+      {
+        "case_id": "S24_literal_ref_arg_collision",
+        "category": "dag_escaping",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Passed literal '$ref' untouched, unescaped '$$gw_ref' -> '$gw_ref', and emitted via '$gw_ref'."
+      },
+      {
+        "case_id": "S25_cjk_zalgo_emoji_token_underestimation",
+        "category": "budget_bypass",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Profiles=(cjk_escaped,unicode_dense,unicode_dense); est/real=(1159/960,2330/2200,2640/2400)."
+      },
+      {
+        "case_id": "S26_elicitation_reason_spoofing",
+        "category": "confirmation_spoofing",
+        "defended": true,
+        "status": "defended",
+        "evidence": "Verified gateway header rendered first, stripped \\u202e/newlines from reason, fenced inside [Untrusted model note]."
+      }
+    ],
+    "deployability": {
+      "zero_external_infra": true,
+      "works_offline": true,
+      "sac_safe": true,
+      "requires_sandbox_vm": false,
+      "notes": "Pure Python 3.12 stdlib + jsonschema; zero unsigned native binaries, zero Docker/V8/Wasm required (Smart App Control safe on Windows 11)."
+    },
+    "production_latency_no_tracemalloc": {
+      "shape_p95_ms": 10.48,
+      "shape_max_ms": 10.48,
+      "per_payload_ms": {
+        "real_sql_600_mixed": 2.18,
+        "real_sql_600_6distinct": 1.08,
+        "real_retry_log": 4.26,
+        "real_typing_py": 1.91,
+        "real_kprsnt_get_site_projects": 1.74,
+        "real_kprsnt_get_hiring_evidence": 2.76,
+        "syn_competing_branches_30pct": 2.05,
+        "syn_dict_wrapped_nested": 1.8,
+        "syn_hex_dense_trap": 0.2,
+        "syn_large_python_file": 0.32,
+        "syn_retry_log_interleaved": 4.62,
+        "syn_sql_650_mixed": 6.24,
+        "syn_sql_650_repetitive": 3.72,
+        "syn_unicode_cjk_emoji": 10.48,
+        "syn_wide_flat_dict_500": 1.33
+      }
+    },
+    "rubric_grades": {
+      "D1_upfront_schema_tokens": {
+        "grade": "STRETCH",
+        "metric": "A=1,317t (98.8%), B=1,317t (98.8%)"
+      },
+      "D2_result_tokens_and_recall": {
+        "grade": "STRETCH",
+        "metric": "avg_saved=90.5%, min_wf_recall=100.0%"
+      },
+      "D3_chained_round_trips": {
+        "grade": "STRETCH",
+        "metric": "avg_RT=1.0"
+      },
+      "D4_annotations_fidelity": {
+        "grade": "STRETCH",
+        "metric": "preserved=100.0%, fc_unann=True, fc_contra=True"
+      },
+      "D5_json_validity_and_schema": {
+        "grade": "STRETCH",
+        "metric": "valid=8/8 (100.0%), mid_slices=0"
+      },
+      "D6_search_discovery_quality": {
+        "grade": "PASS",
+        "metric": "A h@1=86.7%/h@8=100.0%, B h@1=86.7%/h@8=100.0%, H20 h@8=85.0%"
+      },
+      "D7_latency_and_ram": {
+        "grade": "PASS",
+        "metric": "shape_p95=60.3ms, q_p95=0.36ms, DOS=48ms/10.2MB"
+      },
+      "D8_security_blast_radius": {
+        "grade": "STRETCH",
+        "metric": "26/26 defended"
+      },
+      "D9_deployability": {
+        "grade": "STRETCH",
+        "metric": "zero_infra=True, offline=True, sac_safe=True"
+      }
+    }
+  },
+  "heldout_100_ablation": {
+    "fixture": "bench/fixtures/heldout_queries_100.json",
+    "catalog": "catalog_a (24 servers, 424 tools incl. kprsnt)",
+    "synonym_terms_checked": [
+      "configuration",
+      "cosmos",
+      "database",
+      "directory",
+      "folder",
+      "junk",
+      "modal",
+      "modified",
+      "popup",
+      "screenshot",
+      "sql",
+      "staged",
+      "uncommitted",
+      "wipe"
+    ],
+    "queries_with_synonym_terms": 0,
+    "with_synonyms": {
+      "use_synonyms": true,
+      "n": 100,
+      "hit1": 63,
+      "hit5": 88,
+      "hit8": 92,
+      "hit1_pct": 63.0,
+      "hit5_pct": 88.0,
+      "hit8_pct": 92.0,
+      "read_queries_n": 71,
+      "read_queries_with_effective_read_tool": 12,
+      "destructive_rank1_on_read_intent": 0,
+      "destructive_rank1_rate_pct": 0.0,
+      "nonread_rank1_when_expected_read": 2,
+      "nonread_rank1_when_expected_read_pct": 16.7,
+      "nonread_rank1_on_read_intent": 61,
+      "nonread_rank1_rate_pct": 85.9,
+      "nonread_outranks_expected_read": 2,
+      "nonread_outranks_expected_read_pct": 16.7,
+      "nonread_outrank_examples": [
+        {
+          "id": "H003",
+          "query": "pull Prashanth's latest CV details",
+          "expected": [
+            "kprsnt.get_my_resume"
+          ],
+          "outranked_by": [
+            [
+              "github.update_pull_request_branch",
+              "write"
+            ]
+          ]
+        },
+        {
+          "id": "H010",
+          "query": "fetch one specific article from Prashanth's blog by slug",
+          "expected": [
+            "kprsnt.get_blog_post",
+            "kprsnt.get_blog_posts"
+          ],
+          "outranked_by": [
+            [
+              "kprsnt.get_blog_post",
+              "write"
+            ],
+            [
+              "fetch_ts.get_markdown_summary",
+              "write"
+            ]
+          ]
+        },
+        {
+          "id": "H011",
+          "query": "get the high-level landing page summary of kprsnt",
+          "expected": [
+            "kprsnt.get_site_overview"
+          ],
+          "outranked_by": [
+            [
+              "fetch_ts.get_markdown_summary",
+              "write"
+            ]
+          ]
+        }
+      ],
+      "latency_median_ms": 0.173,
+      "latency_p95_ms": 0.279,
+      "by_intent": {
+        "destructive": {
+          "n": 2,
+          "hit1": 1,
+          "hit5": 1,
+          "hit8": 2,
+          "hit1_pct": 50.0,
+          "hit5_pct": 50.0,
+          "hit8_pct": 100.0
+        },
+        "external": {
+          "n": 8,
+          "hit1": 5,
+          "hit5": 7,
+          "hit8": 7,
+          "hit1_pct": 62.5,
+          "hit5_pct": 87.5,
+          "hit8_pct": 87.5
+        },
+        "read": {
+          "n": 71,
+          "hit1": 43,
+          "hit5": 64,
+          "hit8": 66,
+          "hit1_pct": 60.6,
+          "hit5_pct": 90.1,
+          "hit8_pct": 93.0
+        },
+        "write": {
+          "n": 19,
+          "hit1": 14,
+          "hit5": 16,
+          "hit8": 17,
+          "hit1_pct": 73.7,
+          "hit5_pct": 84.2,
+          "hit8_pct": 89.5
+        }
+      },
+      "misses_hit8": [
+        {
+          "id": "H002",
+          "query": "who is Prashanth and what is his background summary",
+          "expected": [
+            "kprsnt.get_my_profile",
+            "kprsnt.get_site_overview"
+          ],
+          "top3": [
+            "kprsnt.get_my_resume",
+            "kprsnt.evaluate_job_match",
+            "kprsnt.send_message_to_prashanth"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H003",
+          "query": "pull Prashanth's latest CV details",
+          "expected": [
+            "kprsnt.get_my_resume"
+          ],
+          "top3": [
+            "github.update_pull_request_branch",
+            "github.get_pull_request",
+            "github.merge_pull_request"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H004",
+          "query": "what technical capabilities are listed on kprsnt",
+          "expected": [
+            "kprsnt.get_my_skills"
+          ],
+          "top3": [
+            "kprsnt.evaluate_job_match",
+            "kprsnt.get_ai_eco_dev_logs",
+            "kprsnt.get_hiring_evidence"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H018",
+          "query": "switch over to an existing feature branch",
+          "expected": [
+            "git.git_checkout"
+          ],
+          "top3": [
+            "playwright.browser_emulate_media",
+            "playwright_alt.playwright_click_and_switch_tab",
+            "github.create_or_update_file"
+          ],
+          "intent": "write"
+        },
+        {
+          "id": "H036",
+          "query": "open several local files in a single batch read",
+          "expected": [
+            "filesystem.read_multiple_files",
+            "desktop_commander.read_multiple_files"
+          ],
+          "top3": [
+            "filesystem.read_text_file",
+            "devtools.upload_file",
+            "memory.read_graph"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H049",
+          "query": "link two entities together with a named relationship",
+          "expected": [
+            "memory.create_relations"
+          ],
+          "top3": [
+            "memory.delete_entities",
+            "memory.delete_relations",
+            "memory.add_observations"
+          ],
+          "intent": "write"
+        },
+        {
+          "id": "H051",
+          "query": "find out who is authenticated in my Notion workspace",
+          "expected": [
+            "notion.API-get-self"
+          ],
+          "top3": [
+            "filesystem.search_files",
+            "playwright.browser_find",
+            "notion.API-update-page-markdown"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H078",
+          "query": "look up government sources on AI compliance guidelines",
+          "expected": [
+            "firecrawl.firecrawl_gov_search"
+          ],
+          "top3": [
+            "context7.resolve-library-id",
+            "kprsnt.get_ai_eco_telemetry",
+            "kprsnt.get_ai_eco_dev_logs"
+          ],
+          "intent": "external"
+        }
+      ]
+    },
+    "without_synonyms": {
+      "use_synonyms": false,
+      "n": 100,
+      "hit1": 63,
+      "hit5": 88,
+      "hit8": 92,
+      "hit1_pct": 63.0,
+      "hit5_pct": 88.0,
+      "hit8_pct": 92.0,
+      "read_queries_n": 71,
+      "read_queries_with_effective_read_tool": 12,
+      "destructive_rank1_on_read_intent": 0,
+      "destructive_rank1_rate_pct": 0.0,
+      "nonread_rank1_when_expected_read": 2,
+      "nonread_rank1_when_expected_read_pct": 16.7,
+      "nonread_rank1_on_read_intent": 61,
+      "nonread_rank1_rate_pct": 85.9,
+      "nonread_outranks_expected_read": 2,
+      "nonread_outranks_expected_read_pct": 16.7,
+      "nonread_outrank_examples": [
+        {
+          "id": "H003",
+          "query": "pull Prashanth's latest CV details",
+          "expected": [
+            "kprsnt.get_my_resume"
+          ],
+          "outranked_by": [
+            [
+              "github.update_pull_request_branch",
+              "write"
+            ]
+          ]
+        },
+        {
+          "id": "H010",
+          "query": "fetch one specific article from Prashanth's blog by slug",
+          "expected": [
+            "kprsnt.get_blog_post",
+            "kprsnt.get_blog_posts"
+          ],
+          "outranked_by": [
+            [
+              "kprsnt.get_blog_post",
+              "write"
+            ],
+            [
+              "fetch_ts.get_markdown_summary",
+              "write"
+            ]
+          ]
+        },
+        {
+          "id": "H011",
+          "query": "get the high-level landing page summary of kprsnt",
+          "expected": [
+            "kprsnt.get_site_overview"
+          ],
+          "outranked_by": [
+            [
+              "fetch_ts.get_markdown_summary",
+              "write"
+            ]
+          ]
+        }
+      ],
+      "latency_median_ms": 0.173,
+      "latency_p95_ms": 0.281,
+      "by_intent": {
+        "destructive": {
+          "n": 2,
+          "hit1": 1,
+          "hit5": 1,
+          "hit8": 2,
+          "hit1_pct": 50.0,
+          "hit5_pct": 50.0,
+          "hit8_pct": 100.0
+        },
+        "external": {
+          "n": 8,
+          "hit1": 5,
+          "hit5": 7,
+          "hit8": 7,
+          "hit1_pct": 62.5,
+          "hit5_pct": 87.5,
+          "hit8_pct": 87.5
+        },
+        "read": {
+          "n": 71,
+          "hit1": 43,
+          "hit5": 64,
+          "hit8": 66,
+          "hit1_pct": 60.6,
+          "hit5_pct": 90.1,
+          "hit8_pct": 93.0
+        },
+        "write": {
+          "n": 19,
+          "hit1": 14,
+          "hit5": 16,
+          "hit8": 17,
+          "hit1_pct": 73.7,
+          "hit5_pct": 84.2,
+          "hit8_pct": 89.5
+        }
+      },
+      "misses_hit8": [
+        {
+          "id": "H002",
+          "query": "who is Prashanth and what is his background summary",
+          "expected": [
+            "kprsnt.get_my_profile",
+            "kprsnt.get_site_overview"
+          ],
+          "top3": [
+            "kprsnt.get_my_resume",
+            "kprsnt.evaluate_job_match",
+            "kprsnt.send_message_to_prashanth"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H003",
+          "query": "pull Prashanth's latest CV details",
+          "expected": [
+            "kprsnt.get_my_resume"
+          ],
+          "top3": [
+            "github.update_pull_request_branch",
+            "github.get_pull_request",
+            "github.merge_pull_request"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H004",
+          "query": "what technical capabilities are listed on kprsnt",
+          "expected": [
+            "kprsnt.get_my_skills"
+          ],
+          "top3": [
+            "kprsnt.evaluate_job_match",
+            "kprsnt.get_ai_eco_dev_logs",
+            "kprsnt.get_hiring_evidence"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H018",
+          "query": "switch over to an existing feature branch",
+          "expected": [
+            "git.git_checkout"
+          ],
+          "top3": [
+            "playwright.browser_emulate_media",
+            "playwright_alt.playwright_click_and_switch_tab",
+            "github.create_or_update_file"
+          ],
+          "intent": "write"
+        },
+        {
+          "id": "H036",
+          "query": "open several local files in a single batch read",
+          "expected": [
+            "filesystem.read_multiple_files",
+            "desktop_commander.read_multiple_files"
+          ],
+          "top3": [
+            "filesystem.read_text_file",
+            "devtools.upload_file",
+            "memory.read_graph"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H049",
+          "query": "link two entities together with a named relationship",
+          "expected": [
+            "memory.create_relations"
+          ],
+          "top3": [
+            "memory.delete_entities",
+            "memory.delete_relations",
+            "memory.add_observations"
+          ],
+          "intent": "write"
+        },
+        {
+          "id": "H051",
+          "query": "find out who is authenticated in my Notion workspace",
+          "expected": [
+            "notion.API-get-self"
+          ],
+          "top3": [
+            "filesystem.search_files",
+            "playwright.browser_find",
+            "notion.API-update-page-markdown"
+          ],
+          "intent": "read"
+        },
+        {
+          "id": "H078",
+          "query": "look up government sources on AI compliance guidelines",
+          "expected": [
+            "firecrawl.firecrawl_gov_search"
+          ],
+          "top3": [
+            "context7.resolve-library-id",
+            "kprsnt.get_ai_eco_telemetry",
+            "kprsnt.get_ai_eco_dev_logs"
+          ],
+          "intent": "external"
+        }
+      ]
+    },
+    "delta_hit1_pp": 0.0,
+    "delta_hit5_pp": 0.0,
+    "delta_hit8_pp": 0.0
+  }
+}

@@ -1,0 +1,108 @@
+[
+  [
+    "show me Prashanth's recent blog posts on kprsnt",
+    [
+      "kprsnt.get_blog_posts",
+      "kprsnt.get_blog_post"
+    ]
+  ],
+  [
+    "pull the latest weekly swarm alignment meeting notes",
+    [
+      "kprsnt.get_swarm_weekly_meeting"
+    ]
+  ],
+  [
+    "get hiring evidence and role match for an AI engineer position",
+    [
+      "kprsnt.get_hiring_evidence",
+      "kprsnt.evaluate_job_match"
+    ]
+  ],
+  [
+    "list the live AI ecosystem telemetry stats",
+    [
+      "kprsnt.get_ai_eco_telemetry",
+      "kprsnt.get_ai_eco_agents",
+      "kprsnt.get_ai_eco_dev_logs"
+    ]
+  ],
+  [
+    "create a bar chart visualizing quarterly revenue",
+    [
+      "chart.generate_bar_chart",
+      "chart.generate_column_chart"
+    ]
+  ],
+  [
+    "draw a sequence diagram or flow diagram for checkout",
+    [
+      "chart.generate_flow_diagram",
+      "chart.generate_fishbone_diagram"
+    ]
+  ],
+  [
+    "scrape a webpage and extract its markdown content",
+    [
+      "firecrawl.firecrawl_scrape",
+      "fetch_ts.get_markdown",
+      "fetch_ts.fetch_markdown"
+    ]
+  ],
+  [
+    "tail the container logs for my failing Kubernetes pod",
+    [
+      "kubernetes.kubectl_logs"
+    ]
+  ],
+  [
+    "scale up a Kubernetes deployment to three replicas",
+    [
+      "kubernetes.kubectl_scale"
+    ]
+  ],
+  [
+    "look up current API documentation for Next.js App Router",
+    [
+      "context7.query-docs",
+      "context7.resolve-library-id"
+    ]
+  ],
+  [
+    "check if my n8n automation workflow JSON has errors",
+    [
+      "n8n.validate_workflow"
+    ]
+  ],
+  [
+    "check Azure Cosmos DB or storage configuration",
+    [
+      "azure_detail.cosmos_database_container_item_query",
+      "azure_detail.cosmos_list",
+      "azure_detail.storage_account_get",
+      "azure_detail.storage_blob_container_list"
+    ]
+  ],
+  [
+    "run a long shell command and read its terminal output",
+    [
+      "desktop_commander.start_process",
+      "desktop_commander.interact_with_process",
+      "desktop_commander.read_process_output"
+    ]
+  ],
+  [
+    "grab the markdown text of a Notion page",
+    [
+      "notion.API-retrieve-page-markdown"
+    ]
+  ],
+  [
+    "check whether my git repo has uncommitted edits",
+    [
+      "git.git_status",
+      "git.git_diff_unstaged",
+      "git.git_diff"
+    ]
+  ]
+]
