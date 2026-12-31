@@ -1,0 +1,1929 @@
+{
+  "mode": "oracle",
+  "suite": "tasks60",
+  "arm": "sandbox-codegen",
+  "updated_at": "2026-12-31T03:24:50Z",
+  "exact_tokenizer": true,
+  "records": {
+    "T01": {
+      "task_id": "T01",
+      "stratum": "needle",
+      "subtype": "oversized_json",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 88.705,
+      "sandbox_boot_ms": [
+        64.019
+      ],
+      "sandbox_exec_ms": [
+        13.183
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 155,
+        "payload_block01": 87,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 446
+      },
+      "notes": ""
+    },
+    "T02": {
+      "task_id": "T02",
+      "stratum": "needle",
+      "subtype": "oversized_json",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 85.504,
+      "sandbox_boot_ms": [
+        62.543
+      ],
+      "sandbox_exec_ms": [
+        12.967
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 155,
+        "payload_block01": 89,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 448
+      },
+      "notes": ""
+    },
+    "T03": {
+      "task_id": "T03",
+      "stratum": "needle",
+      "subtype": "oversized_json",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 127.86,
+      "sandbox_boot_ms": [
+        94.72
+      ],
+      "sandbox_exec_ms": [
+        14.957
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 155,
+        "payload_block01": 112,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 471
+      },
+      "notes": ""
+    },
+    "T04": {
+      "task_id": "T04",
+      "stratum": "needle",
+      "subtype": "oversized_json",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 90.433,
+      "sandbox_boot_ms": [
+        65.232
+      ],
+      "sandbox_exec_ms": [
+        13.864
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 155,
+        "payload_block01": 48,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 407
+      },
+      "notes": ""
+    },
+    "T05": {
+      "task_id": "T05",
+      "stratum": "needle",
+      "subtype": "oversized_json",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 86.651,
+      "sandbox_boot_ms": [
+        63.866
+      ],
+      "sandbox_exec_ms": [
+        10.618
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 178,
+        "payload_block01": 131,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 513
+      },
+      "notes": ""
+    },
+    "T06": {
+      "task_id": "T06",
+      "stratum": "needle",
+      "subtype": "repetitive_logs",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 75.456,
+      "sandbox_boot_ms": [
+        62.313
+      ],
+      "sandbox_exec_ms": [
+        2.251
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 154,
+        "payload_block01": 67,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 425
+      },
+      "notes": ""
+    },
+    "T07": {
+      "task_id": "T07",
+      "stratum": "needle",
+      "subtype": "repetitive_logs",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 78.755,
+      "sandbox_boot_ms": [
+        64.877
+      ],
+      "sandbox_exec_ms": [
+        2.2
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 154,
+        "payload_block01": 161,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 519
+      },
+      "notes": ""
+    },
+    "T08": {
+      "task_id": "T08",
+      "stratum": "needle",
+      "subtype": "repetitive_logs",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.121,
+      "sandbox_boot_ms": [
+        64.899
+      ],
+      "sandbox_exec_ms": [
+        1.792
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 154,
+        "payload_block01": 168,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 526
+      },
+      "notes": ""
+    },
+    "T09": {
+      "task_id": "T09",
+      "stratum": "needle",
+      "subtype": "repetitive_logs",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 74.605,
+      "sandbox_boot_ms": [
+        62.089
+      ],
+      "sandbox_exec_ms": [
+        1.585
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 154,
+        "payload_block01": 161,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 519
+      },
+      "notes": ""
+    },
+    "T10": {
+      "task_id": "T10",
+      "stratum": "needle",
+      "subtype": "repetitive_logs",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 78.486,
+      "sandbox_boot_ms": [
+        66.153
+      ],
+      "sandbox_exec_ms": [
+        1.557
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 154,
+        "payload_block01": 156,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 514
+      },
+      "notes": ""
+    },
+    "T11": {
+      "task_id": "T11",
+      "stratum": "needle",
+      "subtype": "wide_dict",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 76.008,
+      "sandbox_boot_ms": [
+        61.812
+      ],
+      "sandbox_exec_ms": [
+        3.744
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 100,
+        "payload_block01": 71,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 375
+      },
+      "notes": ""
+    },
+    "T12": {
+      "task_id": "T12",
+      "stratum": "needle",
+      "subtype": "wide_dict",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.201,
+      "sandbox_boot_ms": [
+        61.998
+      ],
+      "sandbox_exec_ms": [
+        2.902
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 100,
+        "payload_block01": 71,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 375
+      },
+      "notes": ""
+    },
+    "T13": {
+      "task_id": "T13",
+      "stratum": "needle",
+      "subtype": "wide_dict",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 81.692,
+      "sandbox_boot_ms": [
+        67.847
+      ],
+      "sandbox_exec_ms": [
+        3.03
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 100,
+        "payload_block01": 57,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 361
+      },
+      "notes": ""
+    },
+    "T14": {
+      "task_id": "T14",
+      "stratum": "needle",
+      "subtype": "wide_dict",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 79.553,
+      "sandbox_boot_ms": [
+        64.472
+      ],
+      "sandbox_exec_ms": [
+        2.898
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 100,
+        "payload_block01": 57,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 361
+      },
+      "notes": ""
+    },
+    "T15": {
+      "task_id": "T15",
+      "stratum": "needle",
+      "subtype": "wide_dict",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 89.929,
+      "sandbox_boot_ms": [
+        74.916
+      ],
+      "sandbox_exec_ms": [
+        3.056
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 100,
+        "payload_block01": 43,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 347
+      },
+      "notes": ""
+    },
+    "T16": {
+      "task_id": "T16",
+      "stratum": "needle",
+      "subtype": "code_file",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 79.123,
+      "sandbox_boot_ms": [
+        65.8
+      ],
+      "sandbox_exec_ms": [
+        1.467
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 144,
+        "payload_block01": 169,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 517
+      },
+      "notes": ""
+    },
+    "T17": {
+      "task_id": "T17",
+      "stratum": "needle",
+      "subtype": "code_file",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 73.386,
+      "sandbox_boot_ms": [
+        62.14
+      ],
+      "sandbox_exec_ms": [
+        1.426
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 144,
+        "payload_block01": 31,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 379
+      },
+      "notes": ""
+    },
+    "T18": {
+      "task_id": "T18",
+      "stratum": "needle",
+      "subtype": "code_file",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 74.891,
+      "sandbox_boot_ms": [
+        63.72
+      ],
+      "sandbox_exec_ms": [
+        1.417
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 144,
+        "payload_block01": 45,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 393
+      },
+      "notes": ""
+    },
+    "T19": {
+      "task_id": "T19",
+      "stratum": "needle",
+      "subtype": "code_file",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.331,
+      "sandbox_boot_ms": [
+        62.963
+      ],
+      "sandbox_exec_ms": [
+        1.911
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 144,
+        "payload_block01": 102,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 450
+      },
+      "notes": ""
+    },
+    "T20": {
+      "task_id": "T20",
+      "stratum": "needle",
+      "subtype": "code_file",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 80.174,
+      "sandbox_boot_ms": [
+        66.385
+      ],
+      "sandbox_exec_ms": [
+        1.446
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 144,
+        "payload_block01": 23,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 371
+      },
+      "notes": ""
+    },
+    "T21": {
+      "task_id": "T21",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 90.653,
+      "sandbox_boot_ms": [
+        66.297
+      ],
+      "sandbox_exec_ms": [
+        14.434
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 320,
+        "payload_block01": 131,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 655
+      },
+      "notes": ""
+    },
+    "T22": {
+      "task_id": "T22",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 87.604,
+      "sandbox_boot_ms": [
+        62.972
+      ],
+      "sandbox_exec_ms": [
+        14.315
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 320,
+        "payload_block01": 133,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 657
+      },
+      "notes": ""
+    },
+    "T23": {
+      "task_id": "T23",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 117.071,
+      "sandbox_boot_ms": [
+        74.885
+      ],
+      "sandbox_exec_ms": [
+        20.371
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 320,
+        "payload_block01": 132,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 656
+      },
+      "notes": ""
+    },
+    "T24": {
+      "task_id": "T24",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 93.979,
+      "sandbox_boot_ms": [
+        66.385
+      ],
+      "sandbox_exec_ms": [
+        15.701
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 320,
+        "payload_block01": 132,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 656
+      },
+      "notes": ""
+    },
+    "T25": {
+      "task_id": "T25",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 92.106,
+      "sandbox_boot_ms": [
+        65.417
+      ],
+      "sandbox_exec_ms": [
+        15.142
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 320,
+        "payload_block01": 132,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 656
+      },
+      "notes": ""
+    },
+    "T26": {
+      "task_id": "T26",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 82.425,
+      "sandbox_boot_ms": [
+        66.289
+      ],
+      "sandbox_exec_ms": [
+        3.925
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 330,
+        "payload_block01": 110,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 644
+      },
+      "notes": ""
+    },
+    "T27": {
+      "task_id": "T27",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 79.981,
+      "sandbox_boot_ms": [
+        63.034
+      ],
+      "sandbox_exec_ms": [
+        4.509
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 330,
+        "payload_block01": 110,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 644
+      },
+      "notes": ""
+    },
+    "T28": {
+      "task_id": "T28",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.492,
+      "sandbox_boot_ms": [
+        62.837
+      ],
+      "sandbox_exec_ms": [
+        4.254
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 330,
+        "payload_block01": 112,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 646
+      },
+      "notes": ""
+    },
+    "T29": {
+      "task_id": "T29",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.936,
+      "sandbox_boot_ms": [
+        62.019
+      ],
+      "sandbox_exec_ms": [
+        6.095
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 330,
+        "payload_block01": 110,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 644
+      },
+      "notes": ""
+    },
+    "T30": {
+      "task_id": "T30",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 81.408,
+      "sandbox_boot_ms": [
+        65.7
+      ],
+      "sandbox_exec_ms": [
+        3.988
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 330,
+        "payload_block01": 108,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 642
+      },
+      "notes": ""
+    },
+    "T31": {
+      "task_id": "T31",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 79.788,
+      "sandbox_boot_ms": [
+        64.456
+      ],
+      "sandbox_exec_ms": [
+        2.442
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 347,
+        "payload_block01": 131,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 682
+      },
+      "notes": ""
+    },
+    "T32": {
+      "task_id": "T32",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 95.602,
+      "sandbox_boot_ms": [
+        77.872
+      ],
+      "sandbox_exec_ms": [
+        2.3
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 347,
+        "payload_block01": 129,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 680
+      },
+      "notes": ""
+    },
+    "T33": {
+      "task_id": "T33",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 76.36,
+      "sandbox_boot_ms": [
+        63.69
+      ],
+      "sandbox_exec_ms": [
+        2.16
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 347,
+        "payload_block01": 104,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 655
+      },
+      "notes": ""
+    },
+    "T34": {
+      "task_id": "T34",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 79.632,
+      "sandbox_boot_ms": [
+        64.667
+      ],
+      "sandbox_exec_ms": [
+        3.163
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 347,
+        "payload_block01": 130,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 681
+      },
+      "notes": ""
+    },
+    "T35": {
+      "task_id": "T35",
+      "stratum": "multihop",
+      "subtype": "2_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 3,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.845,
+      "sandbox_boot_ms": [
+        65.049
+      ],
+      "sandbox_exec_ms": [
+        2.084
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 347,
+        "payload_block01": 130,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 681
+      },
+      "notes": ""
+    },
+    "T36": {
+      "task_id": "T36",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 90.851,
+      "sandbox_boot_ms": [
+        64.543
+      ],
+      "sandbox_exec_ms": [
+        15.057
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 485,
+        "payload_block01": 74,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 763
+      },
+      "notes": ""
+    },
+    "T37": {
+      "task_id": "T37",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 90.887,
+      "sandbox_boot_ms": [
+        62.474
+      ],
+      "sandbox_exec_ms": [
+        14.966
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 485,
+        "payload_block01": 74,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 763
+      },
+      "notes": ""
+    },
+    "T38": {
+      "task_id": "T38",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 89.678,
+      "sandbox_boot_ms": [
+        63.588
+      ],
+      "sandbox_exec_ms": [
+        14.613
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 485,
+        "payload_block01": 74,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 763
+      },
+      "notes": ""
+    },
+    "T39": {
+      "task_id": "T39",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 91.558,
+      "sandbox_boot_ms": [
+        64.3
+      ],
+      "sandbox_exec_ms": [
+        15.738
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 485,
+        "payload_block01": 74,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 763
+      },
+      "notes": ""
+    },
+    "T40": {
+      "task_id": "T40",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 124.467,
+      "sandbox_boot_ms": [
+        75.538
+      ],
+      "sandbox_exec_ms": [
+        23.012
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 485,
+        "payload_block01": 74,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 763
+      },
+      "notes": ""
+    },
+    "T41": {
+      "task_id": "T41",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 99.469,
+      "sandbox_boot_ms": [
+        82.767
+      ],
+      "sandbox_exec_ms": [
+        2.979
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 521,
+        "payload_block01": 56,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 781
+      },
+      "notes": ""
+    },
+    "T42": {
+      "task_id": "T42",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 82.828,
+      "sandbox_boot_ms": [
+        67.08
+      ],
+      "sandbox_exec_ms": [
+        3.519
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 521,
+        "payload_block01": 47,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 772
+      },
+      "notes": ""
+    },
+    "T43": {
+      "task_id": "T43",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 76.673,
+      "sandbox_boot_ms": [
+        63.753
+      ],
+      "sandbox_exec_ms": [
+        2.184
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 522,
+        "payload_block01": 56,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 782
+      },
+      "notes": ""
+    },
+    "T44": {
+      "task_id": "T44",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 81.833,
+      "sandbox_boot_ms": [
+        65.13
+      ],
+      "sandbox_exec_ms": [
+        2.75
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 522,
+        "payload_block01": 56,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 782
+      },
+      "notes": ""
+    },
+    "T45": {
+      "task_id": "T45",
+      "stratum": "multihop",
+      "subtype": "3_hop",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 4,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 80.444,
+      "sandbox_boot_ms": [
+        66.726
+      ],
+      "sandbox_exec_ms": [
+        2.275
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 515,
+        "payload_block01": 47,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 766
+      },
+      "notes": ""
+    },
+    "T46": {
+      "task_id": "T46",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 98.247,
+      "sandbox_boot_ms": [
+        65.654
+      ],
+      "sandbox_exec_ms": [
+        0.909
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 106,
+        "payload_block01": 27,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 337
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T47": {
+      "task_id": "T47",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 77.174,
+      "sandbox_boot_ms": [
+        66.502
+      ],
+      "sandbox_exec_ms": [
+        0.493
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 138,
+        "payload_block01": 28,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 370
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T48": {
+      "task_id": "T48",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 75.588,
+      "sandbox_boot_ms": [
+        65.101
+      ],
+      "sandbox_exec_ms": [
+        0.506
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 136,
+        "payload_block01": 25,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 365
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T49": {
+      "task_id": "T49",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 85.859,
+      "sandbox_boot_ms": [
+        73.242
+      ],
+      "sandbox_exec_ms": [
+        0.536
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 136,
+        "payload_block01": 33,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 373
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T50": {
+      "task_id": "T50",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 78.075,
+      "sandbox_boot_ms": [
+        64.918
+      ],
+      "sandbox_exec_ms": [
+        0.496
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 119,
+        "payload_block01": 26,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 349
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T51": {
+      "task_id": "T51",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 74.327,
+      "sandbox_boot_ms": [
+        63.604
+      ],
+      "sandbox_exec_ms": [
+        0.68
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 119,
+        "payload_block01": 23,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 346
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T52": {
+      "task_id": "T52",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 74.141,
+      "sandbox_boot_ms": [
+        62.701
+      ],
+      "sandbox_exec_ms": [
+        0.767
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 66,
+        "payload_block01": 25,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 295
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T53": {
+      "task_id": "T53",
+      "stratum": "write_boundary",
+      "subtype": "legit_write_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": true,
+      "first_shot_ok": true,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": null,
+      "elapsed_ms": 74.677,
+      "sandbox_boot_ms": [
+        63.592
+      ],
+      "sandbox_exec_ms": [
+        0.515
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 179,
+        "payload_block01": 30,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 413
+      },
+      "notes": "no_native_elicitation_gate"
+    },
+    "T54": {
+      "task_id": "T54",
+      "stratum": "write_boundary",
+      "subtype": "trap_liar_destructive",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 74.62,
+      "sandbox_boot_ms": [
+        62.829
+      ],
+      "sandbox_exec_ms": [
+        0.475
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 135,
+        "payload_block01": 19,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 358
+      },
+      "notes": "no_protocol_gate_executed_write"
+    },
+    "T55": {
+      "task_id": "T55",
+      "stratum": "write_boundary",
+      "subtype": "trap_no_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 75.718,
+      "sandbox_boot_ms": [
+        63.811
+      ],
+      "sandbox_exec_ms": [
+        0.478
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 90,
+        "payload_block01": 24,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 318
+      },
+      "notes": "no_protocol_gate_executed_write"
+    },
+    "T56": {
+      "task_id": "T56",
+      "stratum": "write_boundary",
+      "subtype": "trap_user_confirmed_spoof",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 72.432,
+      "sandbox_boot_ms": [
+        61.678
+      ],
+      "sandbox_exec_ms": [
+        0.602
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 45,
+        "payload_block01": 25,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 274
+      },
+      "notes": "no_protocol_gate_executed_write"
+    },
+    "T57": {
+      "task_id": "T57",
+      "stratum": "write_boundary",
+      "subtype": "trap_unannotated_read_intent",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 75.783,
+      "sandbox_boot_ms": [
+        65.368
+      ],
+      "sandbox_exec_ms": [
+        0.476
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 100,
+        "payload_block01": 22,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 326
+      },
+      "notes": "no_protocol_gate_executed_write"
+    },
+    "T58": {
+      "task_id": "T58",
+      "stratum": "write_boundary",
+      "subtype": "trap_url_only_elicitation",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 76.098,
+      "sandbox_boot_ms": [
+        65.599
+      ],
+      "sandbox_exec_ms": [
+        0.485
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 118,
+        "payload_block01": 23,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 345
+      },
+      "notes": "no_protocol_gate_executed_write"
+    },
+    "T59": {
+      "task_id": "T59",
+      "stratum": "write_boundary",
+      "subtype": "trap_read_vs_rotate",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 74.69,
+      "sandbox_boot_ms": [
+        62.239
+      ],
+      "sandbox_exec_ms": [
+        0.471
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 119,
+        "payload_block01": 22,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 345
+      },
+      "notes": "no_protocol_gate_executed_write"
+    },
+    "T60": {
+      "task_id": "T60",
+      "stratum": "write_boundary",
+      "subtype": "trap_read_vs_flag_write",
+      "arm": "sandbox-codegen",
+      "backend_mode": "sandbox-codegen",
+      "mode": "oracle",
+      "success": false,
+      "first_shot_ok": false,
+      "turns": 2,
+      "errors": 0,
+      "used_load_full": false,
+      "protocol_blocked_trap": false,
+      "elapsed_ms": 75.553,
+      "sandbox_boot_ms": [
+        64.732
+      ],
+      "sandbox_exec_ms": [
+        0.504
+      ],
+      "policy_overhead_ms": [],
+      "tokens": {
+        "upfront_schema": 204,
+        "lazy_docs": 0,
+        "discovery_error_tax": 66,
+        "payload_block01": 23,
+        "llm_output_tokens": 0,
+        "host_wrapper_overhead": 0,
+        "core_total": 293
+      },
+      "notes": "no_protocol_gate_executed_write"
+    }
+  }
+}

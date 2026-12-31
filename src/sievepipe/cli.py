@@ -14,12 +14,19 @@ from typing import Any, Callable
 from .dsl import DSLError, validate_safe_regex
 from .gateway import GatewayConfig, SievePipeGateway
 from .http_client import PinnedStreamableHttpClient
+from .ifc import (
+    CANARY_BUFFER_MAX_BYTES,
+    OUTBOUND_CONCAT_MAX_BYTES,
+    compile_egress_contracts,
+    validate_ifc_mode,
+)
 from .policy import (
     PolicyConfigError,
     WriteGrant,
     validate_auto_approve_writes,
     validate_exclude_patterns,
 )
+from .retrieval import validate_retrieval_mode
 from .stdio_client import StdioUpstreamClient
 from .transport import serve_stdio
 
@@ -212,6 +219,8 @@ def build_gateway_from_config(
     pin_store_override: Path | None = None,
     pin_mode_override: str | None = None,
     private_preview_mode_override: str | None = None,
+    ifc_mode_override: str | None = None,
+    retrieval_mode_override: str | None = None,
     config_dir: Path | None = None,
 ) -> tuple[SievePipeGateway, list[Any], dict[str, Any]]:
     """Connect upstream MCP servers sequentially, register tools, persist pins, and finalize catalog."""
@@ -230,6 +239,41 @@ def build_gateway_from_config(
     grant_hmac_secret = _parse_grant_hmac_secret(sp.get("grant_hmac_secret"))
     secret_values = _parse_secret_values(sp.get("secret_values"))
     taint_safe_params = _parse_taint_safe_params(sp.get("taint_safe_params"))
+
+    raw_ifc_mode = ifc_mode_override if ifc_mode_override is not None else sp.get("ifc_mode", "handle_only")
+    if not isinstance(raw_ifc_mode, str):
+        raise PolicyConfigError("'ifc_mode' must be a string ('handle_only' or 'layered').")
+    try:
+        ifc_mode = validate_ifc_mode(raw_ifc_mode)
+    except ValueError as exc:
+        raise PolicyConfigError(str(exc)) from exc
+
+    raw_retrieval_mode = (
+        retrieval_mode_override if retrieval_mode_override is not None else sp.get("retrieval_mode", "bm25")
+    )
+    if not isinstance(raw_retrieval_mode, str):
+        raise PolicyConfigError("'retrieval_mode' must be a string ('bm25' or 'bm25f_char_tags').")
+    try:
+        retrieval_mode = validate_retrieval_mode(raw_retrieval_mode)
+    except ValueError as exc:
+        raise PolicyConfigError(str(exc)) from exc
+
+    raw_egress_contracts = sp.get("egress_contracts")
+    if raw_egress_contracts is None:
+        egress_contracts: dict[str, dict[str, Any]] = {}
+    else:
+        try:
+            compile_egress_contracts(raw_egress_contracts)
+        except ValueError as exc:
+            raise PolicyConfigError(str(exc)) from exc
+        egress_contracts = raw_egress_contracts
+
+    raw_canary_max = sp.get("canary_buffer_max_bytes", CANARY_BUFFER_MAX_BYTES)
+    if isinstance(raw_canary_max, bool) or not isinstance(raw_canary_max, int):
+        raise PolicyConfigError("'canary_buffer_max_bytes' must be an integer.")
+    raw_outbound_max = sp.get("outbound_concat_max_bytes", OUTBOUND_CONCAT_MAX_BYTES)
+    if isinstance(raw_outbound_max, bool) or not isinstance(raw_outbound_max, int):
+        raise PolicyConfigError("'outbound_concat_max_bytes' must be an integer.")
 
     pin_path: Path | None = pin_store_override
     if pin_path is None and sp.get("pin_store_path"):
@@ -252,6 +296,11 @@ def build_gateway_from_config(
         grant_hmac_secret=grant_hmac_secret,
         verb_lint_enabled=bool(sp.get("verb_lint_enabled", True)),
         private_preview_mode=str(private_preview_mode_override or sp.get("private_preview_mode", "warn_redacted")),
+        ifc_mode=ifc_mode,
+        egress_contracts=egress_contracts,
+        canary_buffer_max_bytes=raw_canary_max,
+        outbound_concat_max_bytes=raw_outbound_max,
+        retrieval_mode=retrieval_mode,
         secret_values=secret_values,
     )
     gateway = SievePipeGateway(gw_cfg)
@@ -312,6 +361,9 @@ def build_gateway_from_config(
         gateway.pins.save()
         stats = {
             "discovery_mode": mode,
+            "retrieval_mode": gateway.config.retrieval_mode,
+            "ifc_mode": gateway.config.ifc_mode,
+            "egress_contracts_count": len(gateway.config.egress_contracts),
             "servers": server_stats,
             "total_tools": len(gateway.catalog.entries),
             "total_quarantined": len(gateway.catalog.quarantined),
@@ -334,7 +386,7 @@ def close_clients(clients: list[Any]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="sievepipe",
-        description="SievePipe v0.5 stdio MCP gateway over pinned Streamable HTTP & stdio upstreams.",
+        description="SievePipe v0.6 stdio MCP gateway over pinned Streamable HTTP & stdio upstreams.",
     )
     parser.add_argument("config", help="Path to servers.json (Claude Code / MCP mcpServers format)")
     parser.add_argument("--pins", default=None, help="Override pin store JSON path")
@@ -349,6 +401,18 @@ def main(argv: list[str] | None = None) -> int:
         choices=("warn_redacted", "handle_only"),
         default=None,
         help="Preview policy for 'private' handles (default: warn_redacted)",
+    )
+    parser.add_argument(
+        "--ifc-mode",
+        choices=("handle_only", "layered"),
+        default=None,
+        help="IFC enforcement mode (default: handle_only; layered enables ambient taint, egress contracts, caps, canary heuristic)",
+    )
+    parser.add_argument(
+        "--retrieval-mode",
+        choices=("bm25", "bm25f_char_tags"),
+        default=None,
+        help="Tool discovery retrieval backend (default: bm25; bm25f_char_tags adds pure-stdlib char 3-5g + capability tags)",
     )
     parser.add_argument(
         "--check",
@@ -368,6 +432,8 @@ def main(argv: list[str] | None = None) -> int:
             pin_store_override=pin_override,
             pin_mode_override=args.mode,
             private_preview_mode_override=args.private_preview_mode,
+            ifc_mode_override=args.ifc_mode,
+            retrieval_mode_override=args.retrieval_mode,
             config_dir=cfg_path.parent,
         )
         if args.check:

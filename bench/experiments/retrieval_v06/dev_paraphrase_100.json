@@ -1,0 +1,159 @@
+{
+  "version": "1.0",
+  "description": "Disjoint 100-query paraphrased tuning split over Catalog A (24 servers, 424 tools) + 12-query 2-server collision slice. Zero overlap with heldout_queries_100.json or prior eval fixtures; zero _SYNONYMS trigger terms.",
+  "avoided_synonym_terms": [
+    "configuration",
+    "cosmos",
+    "database",
+    "directory",
+    "folder",
+    "junk",
+    "modal",
+    "popup",
+    "screenshot",
+    "sql",
+    "staged",
+    "uncommitted",
+    "wipe",
+    "modified"
+  ],
+  "queries": [
+    {"id": "d001", "query": "give me a quick rundown of what kprsnt.in hosts and exposes", "expected": ["kprsnt.get_site_overview"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d002", "query": "find portfolio builds Prashanth shipped on his personal site", "expected": ["kprsnt.get_site_projects"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d003", "query": "who is Prashanth Kadasi and where can recruiters reach him", "expected": ["kprsnt.get_my_profile"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d004", "query": "summarize Prashanth's work history and career background", "expected": ["kprsnt.get_my_resume"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d005", "query": "which engineering competencies and tech stacks has Prashanth verified", "expected": ["kprsnt.get_my_skills"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d006", "query": "score how well Prashanth fits a senior ML platform job description", "expected": ["kprsnt.evaluate_job_match"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d007", "query": "check live health and model fallback routing for AI Eco bots", "expected": ["kprsnt.get_ai_eco_agents"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d008", "query": "read recent autonomous engineering notes written by GitHub Scout", "expected": ["kprsnt.get_ai_eco_dev_logs"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d009", "query": "inspect persistent decisions saved in the ecosystem swarm memory", "expected": ["kprsnt.get_swarm_memory"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d010", "query": "catch up on daily multi-agent debate threads and critiques", "expected": ["kprsnt.get_swarm_daily_views"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d011", "query": "fetch the full essay text for a single published engineering article", "expected": ["kprsnt.get_blog_post"], "intent": "read", "server_group": "kprsnt"},
+    {"id": "d012", "query": "open the architectural motivation and lessons behind one showcase app", "expected": ["kprsnt.get_project_case_study"], "intent": "read", "server_group": "kprsnt"},
+
+    {"id": "d013", "query": "what clock reading is it right now in London", "expected": ["time.get_current_time"], "intent": "read", "server_group": "time"},
+    {"id": "d014", "query": "translate a 3pm New York meeting slot into Berlin local hours", "expected": ["time.convert_time"], "intent": "read", "server_group": "time"},
+
+    {"id": "d015", "query": "compare two revisions of my local repository line by line", "expected": ["git.git_diff"], "intent": "read", "server_group": "git"},
+    {"id": "d016", "query": "save my queued local edits with a short commit message", "expected": ["git.git_commit"], "intent": "write", "server_group": "git"},
+    {"id": "d017", "query": "clear everything currently lined up in the git index", "expected": ["git.git_reset"], "intent": "write", "server_group": "git"},
+    {"id": "d018", "query": "start a fresh topic line branched off main locally", "expected": ["git.git_create_branch"], "intent": "write", "server_group": "git"},
+    {"id": "d019", "query": "move my working tree onto another existing local branch", "expected": ["git.git_checkout"], "intent": "write", "server_group": "git"},
+    {"id": "d020", "query": "display the file contents stored inside an older git revision", "expected": ["git.git_show"], "intent": "read", "server_group": "git"},
+    {"id": "d021", "query": "enumerate every branch present in my local git checkout", "expected": ["git.git_branch"], "intent": "read", "server_group": "git"},
+    {"id": "d022", "query": "browse pending local edits not yet queued for commit", "expected": ["git.git_diff_unstaged"], "intent": "read", "server_group": "git"},
+
+    {"id": "d023", "query": "write a brand new markdown readme into a remote GitHub project", "expected": ["github.create_or_update_file", "github.push_files"], "intent": "write", "server_group": "github"},
+    {"id": "d024", "query": "discover popular open source Rust projects on GitHub", "expected": ["github.search_repositories"], "intent": "read", "server_group": "github"},
+    {"id": "d025", "query": "spin up a blank repository under my GitHub profile", "expected": ["github.create_repository"], "intent": "write", "server_group": "github"},
+    {"id": "d026", "query": "fetch source code from a path inside an upstream GitHub repo", "expected": ["github.get_file_contents"], "intent": "read", "server_group": "github"},
+    {"id": "d027", "query": "upload several updated source files together in one GitHub commit", "expected": ["github.push_files"], "intent": "write", "server_group": "github"},
+    {"id": "d028", "query": "file a bug report ticket on a GitHub repo", "expected": ["github.create_issue"], "intent": "write", "server_group": "github"},
+    {"id": "d029", "query": "open a merge proposal targeting main on GitHub", "expected": ["github.create_pull_request"], "intent": "write", "server_group": "github"},
+    {"id": "d030", "query": "clone someone else's public GitHub repo into my org", "expected": ["github.fork_repository"], "intent": "write", "server_group": "github"},
+    {"id": "d031", "query": "post a reply note onto an open GitHub ticket thread", "expected": ["github.add_issue_comment"], "intent": "write", "server_group": "github"},
+    {"id": "d032", "query": "look up GitHub accounts matching a developer handle", "expected": ["github.search_users"], "intent": "read", "server_group": "github"},
+    {"id": "d033", "query": "browse the patch file list included in a pull request", "expected": ["github.get_pull_request_files"], "intent": "read", "server_group": "github"},
+    {"id": "d034", "query": "fetch reviewer feedback comments left on a pull request", "expected": ["github.get_pull_request_comments", "github.get_pull_request_reviews"], "intent": "read", "server_group": "github"},
+
+    {"id": "d035", "query": "decode a local image or audio blob as base64 data", "expected": ["filesystem.read_media_file"], "intent": "read", "server_group": "filesystem"},
+    {"id": "d036", "query": "tack extra log lines onto the end of a local text file", "expected": ["filesystem.append_file"], "intent": "write", "server_group": "filesystem"},
+    {"id": "d037", "query": "apply targeted line replacements inside a local config file", "expected": ["filesystem.edit_file"], "intent": "write", "server_group": "filesystem"},
+    {"id": "d038", "query": "show all entries inside a path together with byte counts", "expected": ["filesystem.list_directory_with_sizes"], "intent": "read", "server_group": "filesystem"},
+    {"id": "d039", "query": "duplicate a local template file without printing its body", "expected": ["filesystem.copy_file"], "intent": "write", "server_group": "filesystem"},
+    {"id": "d040", "query": "remove an empty container path permanently from local storage", "expected": ["filesystem.delete_directory"], "intent": "destructive", "server_group": "filesystem"},
+    {"id": "d041", "query": "locate local filenames matching a glob pattern without reading contents", "expected": ["filesystem.search_files"], "intent": "read", "server_group": "filesystem"},
+    {"id": "d042", "query": "check which local storage roots this server is permitted to touch", "expected": ["filesystem.list_allowed_directories"], "intent": "read", "server_group": "filesystem"},
+
+    {"id": "d043", "query": "insert new rows into a table inside SQLite", "expected": ["sqlite.write_query"], "intent": "write", "server_group": "sqlite"},
+    {"id": "d044", "query": "define a brand new schema table in SQLite", "expected": ["sqlite.create_table"], "intent": "write", "server_group": "sqlite"},
+    {"id": "d045", "query": "enumerate every table stored inside SQLite", "expected": ["sqlite.list_tables"], "intent": "read", "server_group": "sqlite"},
+    {"id": "d046", "query": "inspect column names and types for one SQLite table", "expected": ["sqlite.describe_table"], "intent": "read", "server_group": "sqlite"},
+
+    {"id": "d047", "query": "connect two concepts in the knowledge graph with a labeled edge", "expected": ["memory.create_relations"], "intent": "write", "server_group": "memory"},
+    {"id": "d048", "query": "dump the full graph of stored entities facts and links", "expected": ["memory.read_graph"], "intent": "read", "server_group": "memory"},
+    {"id": "d049", "query": "retrieve named entities directly along with attached graph edges", "expected": ["memory.open_nodes"], "intent": "read", "server_group": "memory"},
+
+    {"id": "d050", "query": "reason step by step with branching reflective thoughts", "expected": ["thinking.sequentialthinking"], "intent": "read", "server_group": "thinking"},
+
+    {"id": "d051", "query": "list everyone inside my Notion workspace", "expected": ["notion.API-get-users"], "intent": "read", "server_group": "notion"},
+    {"id": "d052", "query": "identify which bot account owns the active Notion API token", "expected": ["notion.API-get-self"], "intent": "read", "server_group": "notion"},
+    {"id": "d053", "query": "find Notion docs whose heading matches a keyword", "expected": ["notion.API-post-search"], "intent": "read", "server_group": "notion"},
+    {"id": "d054", "query": "fetch nested content blocks living beneath a Notion parent block", "expected": ["notion.API-get-block-children"], "intent": "read", "server_group": "notion"},
+    {"id": "d055", "query": "permanently strip out one content element inside a Notion document", "expected": ["notion.API-delete-a-block"], "intent": "destructive", "server_group": "notion"},
+    {"id": "d056", "query": "read discussion notes attached to a Notion page", "expected": ["notion.API-retrieve-a-comment"], "intent": "read", "server_group": "notion"},
+    {"id": "d057", "query": "run a filtered lookup across a Notion data source", "expected": ["notion.API-query-data-source"], "intent": "read", "server_group": "notion"},
+    {"id": "d058", "query": "relocate a Notion page under a different parent", "expected": ["notion.API-move-page"], "intent": "write", "server_group": "notion"},
+
+    {"id": "d059", "query": "fetch active pods and deployments inside a Kubernetes namespace", "expected": ["kubernetes.kubectl_get"], "intent": "read", "server_group": "kubernetes"},
+    {"id": "d060", "query": "inspect detailed events and spec fields of one Kubernetes pod", "expected": ["kubernetes.kubectl_describe"], "intent": "read", "server_group": "kubernetes"},
+    {"id": "d061", "query": "submit a YAML manifest to reconcile resources in Kubernetes", "expected": ["kubernetes.kubectl_apply"], "intent": "write", "server_group": "kubernetes"},
+    {"id": "d062", "query": "tear down an unwanted resource inside a Kubernetes cluster", "expected": ["kubernetes.kubectl_delete"], "intent": "destructive", "server_group": "kubernetes"},
+    {"id": "d063", "query": "check rollout progress on a Kubernetes daemonset", "expected": ["kubernetes.kubectl_rollout"], "intent": "read", "server_group": "kubernetes"},
+    {"id": "d064", "query": "switch active kubeconfig cluster contexts", "expected": ["kubernetes.kubectl_context"], "intent": "read", "server_group": "kubernetes"},
+    {"id": "d065", "query": "tunnel a localhost TCP port directly into a Kubernetes pod", "expected": ["kubernetes.port_forward"], "intent": "read", "server_group": "kubernetes"},
+    {"id": "d066", "query": "roll out a newer revision of an existing Helm release in Kubernetes", "expected": ["kubernetes.upgrade_helm_chart"], "intent": "write", "server_group": "kubernetes"},
+
+    {"id": "d067", "query": "plot a continuous trend shaded beneath a curve", "expected": ["chart.generate_area_chart"], "intent": "read", "server_group": "chart"},
+    {"id": "d068", "query": "visualize quartile spreads and outliers across groups", "expected": ["chart.generate_boxplot_chart"], "intent": "read", "server_group": "chart"},
+    {"id": "d069", "query": "render stage by stage conversion drop off in a sales pipeline", "expected": ["chart.generate_funnel_chart"], "intent": "read", "server_group": "chart"},
+    {"id": "d070", "query": "display frequency buckets across numeric latency measurements", "expected": ["chart.generate_histogram_chart"], "intent": "read", "server_group": "chart"},
+    {"id": "d071", "query": "illustrate budget shares as slices of a circle", "expected": ["chart.generate_pie_chart"], "intent": "read", "server_group": "chart"},
+    {"id": "d072", "query": "compare overlapping membership across three sets visually", "expected": ["chart.generate_venn_chart"], "intent": "read", "server_group": "chart"},
+    {"id": "d073", "query": "map cumulative positive and negative profit steps in sequence", "expected": ["chart.generate_waterfall_chart"], "intent": "read", "server_group": "chart"},
+
+    {"id": "d074", "query": "enumerate every indexed URL beneath one website domain", "expected": ["firecrawl.firecrawl_map"], "intent": "external", "server_group": "firecrawl"},
+    {"id": "d075", "query": "run a live web search for recent software releases", "expected": ["firecrawl.firecrawl_search"], "intent": "external", "server_group": "firecrawl"},
+    {"id": "d076", "query": "poll progress on an ongoing multi-page site crawl job", "expected": ["firecrawl.firecrawl_check_crawl_status"], "intent": "external", "server_group": "firecrawl"},
+    {"id": "d077", "query": "look up academic paper abstracts about tool calling agents", "expected": ["firecrawl.firecrawl_research_search_papers"], "intent": "external", "server_group": "firecrawl"},
+    {"id": "d078", "query": "find citation graph neighbors linked to a seed arXiv paper", "expected": ["firecrawl.firecrawl_research_related_papers"], "intent": "external", "server_group": "firecrawl"},
+
+    {"id": "d079", "query": "pull plain unrendered text straight from an HTTP URL", "expected": ["fetch_ts.get_raw_text"], "intent": "external", "server_group": "fetch_ts"},
+    {"id": "d080", "query": "grab just the main article body converted cleanly to markdown", "expected": ["fetch_ts.get_markdown_summary", "fetch_ts.get_markdown"], "intent": "external", "server_group": "fetch_ts"},
+
+    {"id": "d081", "query": "find the canonical library identifier before fetching SDK docs", "expected": ["context7.resolve-library-id"], "intent": "external", "server_group": "context7"},
+
+    {"id": "d082", "query": "inspect computed CSS styling rules on a selected DOM element", "expected": ["devtools.get_css_styles"], "intent": "read", "server_group": "devtools"},
+    {"id": "d083", "query": "capture JS memory allocation heap stats in Chrome DevTools", "expected": ["devtools.take_heapsnapshot"], "intent": "read", "server_group": "devtools"},
+    {"id": "d084", "query": "record browser window frames as a video screencast", "expected": ["devtools.screencast_start"], "intent": "read", "server_group": "devtools"},
+
+    {"id": "d085", "query": "grab the structured accessibility tree snapshot of the current tab", "expected": ["playwright.browser_snapshot"], "intent": "read", "server_group": "playwright"},
+    {"id": "d086", "query": "switch between open browser tabs or create a blank tab", "expected": ["playwright.browser_tabs"], "intent": "read", "server_group": "playwright"},
+
+    {"id": "d087", "query": "export the active web page directly as a PDF document", "expected": ["playwright_alt.playwright_save_as_pdf"], "intent": "read", "server_group": "playwright_alt"},
+    {"id": "d088", "query": "pull visible body markup with script tags stripped out", "expected": ["playwright_alt.playwright_get_visible_html"], "intent": "read", "server_group": "playwright_alt"},
+
+    {"id": "d089", "query": "run inline JavaScript inside the Puppeteer browser tab", "expected": ["puppeteer.puppeteer_evaluate"], "intent": "read", "server_group": "puppeteer"},
+
+    {"id": "d090", "query": "drive the user's real Chrome session one command line at a time", "expected": ["browsermcp.browser"], "intent": "read", "server_group": "browsermcp"},
+
+    {"id": "d091", "query": "browse currently running OS processes on the machine", "expected": ["desktop_commander.list_processes"], "intent": "read", "server_group": "desktop_commander"},
+    {"id": "d092", "query": "stop a hung local OS process using its numeric PID", "expected": ["desktop_commander.kill_process"], "intent": "destructive", "server_group": "desktop_commander"},
+    {"id": "d093", "query": "perform a surgical text block patch inside a local file", "expected": ["desktop_commander.edit_block"], "intent": "write", "server_group": "desktop_commander"},
+
+    {"id": "d094", "query": "execute diagnostic shell tooling inside an active container via Docker", "expected": ["docker.run_command"], "intent": "write", "server_group": "docker"},
+
+    {"id": "d095", "query": "discover reusable automation blueprints for n8n by keyword", "expected": ["n8n.search_templates"], "intent": "read", "server_group": "n8n"},
+    {"id": "d096", "query": "pull the structural JSON blueprint of an n8n template by ID", "expected": ["n8n.get_template"], "intent": "read", "server_group": "n8n"},
+
+    {"id": "d097", "query": "list Azure subscriptions linked to the signed in account", "expected": ["azure.subscription_list"], "intent": "read", "server_group": "azure"},
+    {"id": "d098", "query": "retrieve Azure retail pricing rates across regions and SKUs", "expected": ["azure.pricing"], "intent": "read", "server_group": "azure"},
+    {"id": "d099", "query": "manage cryptographic secrets and certificates in Azure Key Vault", "expected": ["azure.keyvault"], "intent": "read", "server_group": "azure"},
+
+    {"id": "d100", "query": "add two numeric values together using the everything test server", "expected": ["everything.get-sum"], "intent": "read", "server_group": "everything"}
+  ],
+  "collision_slice": [
+    {"id": "c01", "query": "read text from a PDF or URL using desktop commander", "expected": ["desktop_commander.read_file"], "intent": "read", "collision_name": "read_file"},
+    {"id": "c02", "query": "read UTF-8 contents of a file on the filesystem server", "expected": ["filesystem.read_file", "filesystem.read_text_file"], "intent": "read", "collision_name": "read_file"},
+    {"id": "c03", "query": "search n8n workflow node types by keyword with examples", "expected": ["n8n.search_nodes"], "intent": "read", "collision_name": "search_nodes"},
+    {"id": "c04", "query": "search knowledge graph memory entities matching a query", "expected": ["memory.search_nodes"], "intent": "read", "collision_name": "search_nodes"},
+    {"id": "c05", "query": "list files and subfolders via desktop commander", "expected": ["desktop_commander.list_directory"], "intent": "read", "collision_name": "list_directory"},
+    {"id": "c06", "query": "list entries marked FILE or DIR via filesystem", "expected": ["filesystem.list_directory"], "intent": "read", "collision_name": "list_directory"},
+    {"id": "c07", "query": "write or append PDF or text output using desktop commander", "expected": ["desktop_commander.write_file"], "intent": "write", "collision_name": "write_file"},
+    {"id": "c08", "query": "overwrite a local text file via filesystem server", "expected": ["filesystem.write_file"], "intent": "write", "collision_name": "write_file"},
+    {"id": "c09", "query": "relocate a file using desktop commander", "expected": ["desktop_commander.move_file"], "intent": "write", "collision_name": "move_file"},
+    {"id": "c10", "query": "rename or relocate a path using filesystem", "expected": ["filesystem.move_file"], "intent": "write", "collision_name": "move_file"},
+    {"id": "c11", "query": "inspect metadata of a path via desktop commander", "expected": ["desktop_commander.get_file_info"], "intent": "read", "collision_name": "get_file_info"},
+    {"id": "c12", "query": "inspect size and timestamps of a file via filesystem", "expected": ["filesystem.get_file_info"], "intent": "read", "collision_name": "get_file_info"}
+  ]
+}

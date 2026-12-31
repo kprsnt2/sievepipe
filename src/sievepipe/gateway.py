@@ -14,6 +14,7 @@ Enforces:
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -22,9 +23,19 @@ from .catalog import CatalogEntry, CatalogIndex
 from .dag import PipelineError, run_dag
 from .dsl import DSLError, execute_dsl, get_full_dsl_schema
 from .handles import HandleError, HandleStore
+from .ifc import (
+    CANARY_BUFFER_MAX_BYTES,
+    OUTBOUND_CONCAT_MAX_BYTES,
+    CapabilityToken,
+    CompiledContract,
+    SessionCanaryState,
+    compile_egress_contracts,
+    validate_ifc_mode,
+)
 from .jcs import compact_json
 from .pins import PinStore
 from .policy import PolicyEngine, WriteGrant
+from .retrieval import validate_retrieval_mode
 from .sanitize import format_elicitation_prompt, redact_secrets, sanitize_rendered_value
 from .shaper import (
     DEFAULT_MAX_JSON_DEPTH,
@@ -60,6 +71,11 @@ class GatewayConfig:
     grant_hmac_secret: bytes | None = None
     verb_lint_enabled: bool = True
     private_preview_mode: str = "warn_redacted"  # "warn_redacted" | "handle_only"
+    ifc_mode: str = "handle_only"  # "handle_only" | "layered"
+    egress_contracts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    canary_buffer_max_bytes: int = CANARY_BUFFER_MAX_BYTES
+    outbound_concat_max_bytes: int = OUTBOUND_CONCAT_MAX_BYTES
+    retrieval_mode: str = "bm25"  # "bm25" | "bm25f_char_tags"
     secret_values: list[str] = field(default_factory=list)
     exact_counter: Callable[[str], int] | None = None
 
@@ -95,7 +111,7 @@ ElicitationCallback = Callable[[dict[str, Any]], dict[str, Any]]
 
 
 class SievePipeGateway:
-    """In-process runnable SievePipe v0.2 gateway."""
+    """In-process runnable SievePipe v0.6 gateway."""
 
     def __init__(self, config: GatewayConfig | None = None) -> None:
         self.config = config or GatewayConfig()
@@ -103,6 +119,16 @@ class SievePipeGateway:
             raise ValueError(
                 f"Invalid private_preview_mode={self.config.private_preview_mode!r}; expected 'warn_redacted' or 'handle_only'."
             )
+        validate_ifc_mode(self.config.ifc_mode)
+        validate_retrieval_mode(self.config.retrieval_mode)
+        self._egress_contracts: dict[str, CompiledContract] = compile_egress_contracts(
+            self.config.egress_contracts
+        )
+        # Validate ring-buffer bounds eagerly (fail closed at construction time).
+        SessionCanaryState(
+            max_bytes=self.config.canary_buffer_max_bytes,
+            max_outbound_bytes=self.config.outbound_concat_max_bytes,
+        )
         self.pins = PinStore(
             mode=self.config.pin_mode,
             trusted_ro_servers=self.config.trusted_ro_servers,
@@ -122,6 +148,7 @@ class SievePipeGateway:
             policy=self.policy,
             pins=self.pins,
             names_budget=self.config.names_budget,
+            retrieval_mode=self.config.retrieval_mode,
         )
         self.handles = HandleStore(
             max_total_bytes=self.config.max_cache_total_bytes,
@@ -131,6 +158,106 @@ class SievePipeGateway:
         self.sketches = SchemaSketchCache()
         self._handlers: dict[str, UpstreamHandler] = {}
         self._idempotency_results: dict[tuple[str, str, str], dict[str, Any]] = {}
+        self._session_exposed_confidential: dict[str, bool] = {}
+        self._session_canaries: dict[str, SessionCanaryState] = {}
+        self._session_caps: dict[str, list[CapabilityToken]] = {}
+
+    def is_session_exposed(self, session_id: str) -> bool:
+        """True iff a `private`/`secret` preview (non-`handle_only`) has reached the LLM in `session_id`."""
+        return self._session_exposed_confidential.get(session_id, False)
+
+    def grant_capability(self, session_id: str, cap_def: dict[str, Any] | CapabilityToken) -> CapabilityToken:
+        """Issue a narrow, call-budgeted capability token for `session_id` (host-side API)."""
+        tok = cap_def if isinstance(cap_def, CapabilityToken) else CapabilityToken.from_def(session_id, cap_def)
+        if tok.session_id != session_id:
+            raise ValueError(
+                f"CapabilityToken.session_id={tok.session_id!r} does not match target session_id={session_id!r}."
+            )
+        self._session_caps.setdefault(session_id, []).append(tok)
+        return tok
+
+    def grant_capabilities(
+        self, session_id: str, cap_defs: list[dict[str, Any] | CapabilityToken]
+    ) -> list[CapabilityToken]:
+        """Issue multiple narrow capability tokens for `session_id`."""
+        return [self.grant_capability(session_id, cd) for cd in cap_defs]
+
+    def _get_canary(self, session_id: str) -> SessionCanaryState:
+        st = self._session_canaries.get(session_id)
+        if st is None:
+            st = SessionCanaryState(
+                max_bytes=self.config.canary_buffer_max_bytes,
+                max_outbound_bytes=self.config.outbound_concat_max_bytes,
+            )
+            self._session_canaries[session_id] = st
+        return st
+
+    def _record_exposure_from_result(self, session_id: str, result: dict[str, Any]) -> None:
+        if result.get("isError"):
+            return
+        content = result.get("content") or []
+        block0 = content[0].get("text", "") if len(content) >= 1 else ""
+        if len(content) < 2:
+            return
+        try:
+            meta = json.loads(content[1].get("text", "{}"))
+        except Exception:
+            return
+        conf = (meta.get("taint") or {}).get("confidentiality", "public")
+        if conf not in ("private", "secret"):
+            return
+        strategy = meta.get("strategy", "untouched")
+        # handle_only NEVER exposes confidential bytes to the LLM, keeping the session clean.
+        if strategy != "handle_only":
+            self._session_exposed_confidential[session_id] = True
+            if self.config.ifc_mode == "layered":
+                self._get_canary(session_id).add_exposed(block0)
+
+    def _check_layered_egress(
+        self, session_id: str, entry: CatalogEntry, call_args: dict[str, Any]
+    ) -> tuple[str | None, str | None]:
+        """Enforce Rank 2 layered IFC defenses on `openWorld` reads after confidential exposure."""
+        if self.config.ifc_mode != "layered":
+            return None, None
+        if not entry.classification.open_world:
+            return None, None
+        if not self._session_exposed_confidential.get(session_id, False):
+            return None, None
+
+        contract = self._egress_contracts.get(entry.qualified_name)
+        if contract is not None:
+            ok_ct, err_ct = contract.check(call_args)
+            if not ok_ct:
+                return (
+                    "EGRESS_CONTRACT_BLOCKED",
+                    f"Tool '{entry.qualified_name}' rejected under session_exposed_confidential: {err_ct}",
+                )
+        else:
+            tokens = self._session_caps.get(session_id, [])
+            matched = False
+            last_err = "no_capability_token"
+            for tok in tokens:
+                ok_tk, err_tk = tok.try_consume(
+                    session_id=session_id,
+                    server=entry.server,
+                    tool=entry.qualified_name,
+                    arguments=call_args,
+                )
+                if ok_tk:
+                    matched = True
+                    break
+                last_err = err_tk or last_err
+            if not matched:
+                return (
+                    "SESSION_TAINT_BLOCKED",
+                    f"Un-contracted openWorld tool '{entry.qualified_name}' blocked under "
+                    f"session_exposed_confidential ({last_err}).",
+                )
+
+        ok_c, reason_c = self._get_canary(session_id).check_outbound_args(call_args)
+        if not ok_c:
+            return "CANARY_EGRESS_BLOCKED", f"Blocked by canary heuristic: {reason_c}"
+        return None, None
 
     def list_tools(self) -> list[dict[str, Any]]:
         return list(TOOL_DEFINITIONS)
@@ -301,8 +428,13 @@ class SievePipeGateway:
                 details={"effective_class": entry.classification.effective_class, "required_route": "call_write"},
             )
 
+        call_args = args.get("arguments", {})
+        ifc_code, ifc_msg = self._check_layered_egress(session_id, entry, call_args)
+        if ifc_code is not None:
+            return _error_result(ifc_code, ifc_msg or "Blocked by layered IFC policy.")
+
         try:
-            raw_text, structured, taint = self._invoke_upstream_raw(entry, args.get("arguments", {}))
+            raw_text, structured, taint = self._invoke_upstream_raw(entry, call_args)
         except Exception as exc:
             return _error_result("UPSTREAM_ERROR", redact_secrets(str(exc), self.config.secret_values))
 
@@ -340,7 +472,9 @@ class SievePipeGateway:
             private_preview_mode=self.config.private_preview_mode,
             secret_values=self.config.secret_values,
         )
-        return _ok_result(shaped.block0_text, shaped.block1_meta)
+        result = _ok_result(shaped.block0_text, shaped.block1_meta)
+        self._record_exposure_from_result(session_id, result)
+        return result
 
     def _handle_call_write(
         self,
@@ -470,6 +604,7 @@ class SievePipeGateway:
             secret_values=self.config.secret_values,
         )
         result = _ok_result(shaped.block0_text, shaped.block1_meta)
+        self._record_exposure_from_result(session_id, result)
         if idemp_key:
             self._idempotency_results[(session_id, entry.qualified_name, idemp_key)] = result
         return result
@@ -539,7 +674,9 @@ class SievePipeGateway:
             private_preview_mode=self.config.private_preview_mode,
             secret_values=self.config.secret_values,
         )
-        return _ok_result(shaped.block0_text, shaped.block1_meta)
+        result = _ok_result(shaped.block0_text, shaped.block1_meta)
+        self._record_exposure_from_result(session_id, result)
+        return result
 
     def _handle_run_pipeline(self, args: dict[str, Any], *, session_id: str) -> dict[str, Any]:
         steps = args.get("steps", [])
@@ -555,6 +692,9 @@ class SievePipeGateway:
                     "WRONG_TOOL_ROUTE",
                     f"Tool '{entry.qualified_name}' is classified '{entry.classification.effective_class}'; forbidden in run_pipeline.",
                 )
+            ifc_code, ifc_msg = self._check_layered_egress(session_id, entry, call_args)
+            if ifc_code is not None:
+                raise PipelineError(ifc_code, ifc_msg or "Blocked by layered IFC policy.")
             raw_text, structured, taint = self._invoke_upstream_raw(entry, call_args)
             ok_j, pj, _, _ = safe_parse_json(raw_text, max_parse_bytes=self.config.max_json_parse_bytes, max_depth=self.config.max_json_depth)
             hid = None
@@ -620,4 +760,6 @@ class SievePipeGateway:
             private_preview_mode=self.config.private_preview_mode,
             secret_values=self.config.secret_values,
         )
-        return _ok_result(shaped.block0_text, shaped.block1_meta)
+        result = _ok_result(shaped.block0_text, shaped.block1_meta)
+        self._record_exposure_from_result(session_id, result)
+        return result

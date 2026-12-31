@@ -1,25 +1,25 @@
-"""Canonical SievePipe v0.2 6-tool surface (measured <= 1,500t full serialized JSON, RT-12, RT-14, RT-15, RT-18)."""
+"""Canonical SievePipe v0.6 6-tool surface (measured <= 1,500t full serialized JSON, RT-12, RT-14, RT-15, RT-18)."""
 
 from __future__ import annotations
 
 from typing import Any
 
-# Exact 207t-budgeted compact cheatsheet embedded in query_handle.ops.description (RT-12).
+# Exact 281t o200k_base (795 chars) cheatsheet embedded in query_handle.ops.description (explicit {op:...} syntax fixes pilot12 ambiguity).
 DSL_CHEATSHEET = (
-    "Ops(max 12): "
-    "select_path{path}|"
-    "where{pred:{field,op(eq|ne|lt|lte|gt|gte|in|contains|starts_with|ends_with|exists|is_null|matches),value}|and|or|not}|"
-    "grep{pattern,is_regex?,ignore_case?,context?,fields?}|"
-    "pick{fields,omit_missing?}|"
-    "distinct{by?,count_field?}|"
-    "group{by,agg:{k:{fn(count|sum|min|max|avg|distinct_count|distinct_values),field?}}}|"
-    "sort{by:[{field,dir(asc|desc)}]}|"
-    "join{right_handle,right_path?,left_on,right_on,how(inner|left),right_prefix?}|"
-    "slice{unit?,offset?,limit(1..500)}|"
-    "unwind{field,as?,preserve_empty?}|"
-    "extract{field,pattern,as}|"
-    "compute{as,expr:{fn(add|sub|mul|div|round|abs|len|lower|upper|split|date_trunc|coalesce),args}}| "
-    "keys_match{pattern,offset?,limit?}. "
+    "Ops(max 12, each JSON obj with 'op' key): "
+    "{op:select_path,path}|"
+    "{op:where,pred:{field,op(eq|ne|lt|lte|gt|gte|in|contains|starts_with|ends_with|exists|is_null|matches),value}|and|or|not}|"
+    "{op:grep,pattern,is_regex?,ignore_case?,context?,fields?}|"
+    "{op:pick,fields,omit_missing?}|"
+    "{op:distinct,by?,count_field?}|"
+    "{op:group,by,agg:{k:{fn(count|sum|min|max|avg|distinct_count|distinct_values),field?}}}|"
+    "{op:sort,by:[{field,dir(asc|desc)}]}|"
+    "{op:join,right_handle,right_path?,left_on,right_on,how(inner|left),right_prefix?}|"
+    "{op:slice,unit?,offset?,limit(1..500)}|"
+    "{op:unwind,field,as?,preserve_empty?}|"
+    "{op:extract,field,pattern,as}|"
+    "{op:compute,as,expr:{fn(add|sub|mul|div|round|abs|len|lower|upper|split|date_trunc|coalesce),args}}|"
+    "{op:keys_match,pattern,offset?,limit?}. "
     "Full schema: describe(name='_dsl')."
 )
 

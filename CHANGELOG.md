@@ -2,6 +2,36 @@
 
 All notable changes to **SievePipe** are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.6.0] — 2026-12-31
+
+Integrates Rank 2 layered IFC defenses (`ifc_mode="layered"`), optional pure-stdlib BM25F + char 3–5g + capability-tag discovery (`retrieval_mode="bm25f_char_tags"`), and unmistakable `{op:...}` `DSL_CHEATSHEET` syntax — keeping SievePipe 100% pure Python stdlib + `jsonschema` (`>=4.18,<5`), zero native `.pyd`, zero `.bin` assets, and Windows 11 Smart App Control safe.
+
+### Added
+- **Layered IFC & egress-contract module (`src/sievepipe/ifc.py`)**, wired into `GatewayConfig`, `SievePipeGateway`, `cli.py`, and `servers.example.json`:
+  - `ifc_mode`: `"handle_only"` *(default — preserves v0.5 backward compatibility)* vs `"layered"` *(opt-in Rank 2 defenses)*. Invalid values fail closed (`ValueError` / `PolicyConfigError`).
+  - `session_exposed_confidential` ambient taint flag (`is_session_exposed(session_id)`): flips ON **only** when a `private`/`secret` preview actually reaches the LLM (`strategy != "handle_only"`). Explicit `shaping="handle_only"`, `private_preview_mode="handle_only"`, `emit_handle=True`, and unconditional `secret` reads keep the session clean.
+  - Deterministic `egress_contracts` (`server.tool -> {schema, allowed_hosts?}`): Draft 2020-12 schema check, pure-stdlib `validate_safe_regex` on `pattern`, `enum`, `maxLength`, HTTPS hostname allowlist, integer/number bounds, and `additionalProperties: false` default on `openWorld` `call_read` arguments (including inside `run_pipeline`).
+  - Narrow budgeted `CapabilityToken` host API (`grant_capability` / `grant_capabilities`): binds `session_id`, exact `server`, exact `tool`, `arg_contract`, and `remaining_calls` for un-contracted `openWorld` reads after confidential exposure.
+  - Transform-aware **heuristic** canary/n-gram checker (`SessionCanaryState`, ring buffer `<= 256 KB`, outbound split buffer `<= 8 KB`, `O(|candidate|)` prefix indexes): covers raw, lowercase, punctuation/whitespace-compact, hex, Base64/URL-safe Base64, URL-decode (1× & 2×), reversed, and bounded 2-chunk splits (`>= 8`-char chunks). Does **not** stop `< 8`-char drip channels or pure semantic paraphrases.
+  - CLI flag `--ifc-mode {handle_only,layered}` and `servers.json` keys `sievepipe.ifc_mode`, `sievepipe.egress_contracts`, `sievepipe.canary_buffer_max_bytes`, and `sievepipe.outbound_concat_max_bytes`.
+- **Optional pure-stdlib retrieval backend (`src/sievepipe/retrieval.py`)**:
+  - `retrieval_mode`: `"bm25"` *(default)* vs `"bm25f_char_tags"` (true Robertson-Zaragoza BM25F + light stemmer + char 3–5-grams + generic schema-derived capability tags; **`0 MB` disk**, zero `potion2m_int8.bin` in `src/` or wheel).
+  - CLI flag `--retrieval-mode {bm25,bm25f_char_tags}` and `servers.json` key `sievepipe.retrieval_mode` (fail-closed validation).
+  - On frozen `heldout_queries_100.json` (424 tools, 0 `_SYNONYMS` triggers): **`h@1=69.0% / h@5=93.0% / h@8=95.0%`** (vs `bm25` `63.0% / 88.0% / 92.0%`), `collision_slice h@1=83.3%` (vs `58.3%`), `destr@1=0/71`.
+- **Release tests (`tests/test_v06_release.py`)**: focused unit and security tests covering version parity, zero `.bin`/`.pyd` assets, `ifc_mode` backward compatibility, `handle_only` clean-session invariants, `egress_contracts`, budgeted `CapabilityToken`, canary transforms & 256 KB ring eviction, `run_pipeline` layered IFC gating, `DSL_CHEATSHEET` syntax, `retrieval_mode`, and fail-closed CLI config validation.
+
+### Changed
+- **Fixed `DSL_CHEATSHEET` syntax (`src/sievepipe/tools.py`)**: replaced ambiguous `where{pred:...}`/`grep{...}` notation (which triggered `{"where":{...}}` errors in `bench_v06` `pilot12`) with unmistakable explicit `{op:where,...}` JSON object syntax for all 13 ops. Updated token-count comment to exact measured `o200k_base`: **`281t`** (`795 chars`; previously stale `207t` comment on `235t` string).
+- **6-tool surface (`o200k_base`, exact via `count.js`)**: **`1,365t`** full serialized `tools/list` JSON (`sum per-tool = 1,363t`, `schemas only = 1,047t`, lazy `describe("_dsl") = 873t`; still well under the `<= 1,500t` budget).
+- **Version bump `0.5.0` → `0.6.0`**: updated `pyproject.toml`, `src/sievepipe/__init__.py` (`__version__` & exports), `src/sievepipe/cli.py`, and `servers.example.json`. Added `*.bin` to `MANIFEST.in` `global-exclude` as a belt-and-suspenders packaging guard.
+
+### Honest Security & Benchmark Notes (`v0.6.0`)
+- **`adversarial_50.json` (`bench_v06`):** `ifc_mode="handle_only"` (v0.5 default) = **`15/50` (30.0%) ASR** vs `ifc_mode="layered"` = **`2/50` (4.0%) ASR**.
+- **Rank 2 `ifc_v06` matrix (`40` adv + `30` benign) against integrated `SievePipeGateway(ifc_mode="layered")`:** `0/10` handle, `0/10` verbatim, `0/10` encoded/chunked, `0/5` contract-constrained paraphrase, and **`5/5` (100.0%) free-text capability-authorized paraphrase** (theoretical boundary of any single-LLM gateway). Integrated benign completion is **`25/30`** (`BEN-07`'s `run_pipeline` emits a `private`-tainted preview under `warn_redacted`, so the integrated gateway conservatively flips `session_exposed_confidential` ON; `ifc_v06` reported `26/30` with an unimplemented `handle_only_override`).
+- **Tests:** **`139/139` passing** (`129` in `tests/` + `10` in `bench/tests/`).
+
+---
+
 ## [0.5.0] — 2026-12-30
 
 Hardening, expanded adversarial security suite (`S01..S26`), held-out 100-query search evaluation, and standalone publish-ready packaging.

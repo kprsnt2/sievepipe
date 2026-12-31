@@ -22,6 +22,9 @@
     },
     "confidential_tools": {},
     "private_preview_mode": "warn_redacted",
+    "ifc_mode": "handle_only",
+    "egress_contracts": {},
+    "retrieval_mode": "bm25",
     "verb_lint_enabled": true
   }
 }

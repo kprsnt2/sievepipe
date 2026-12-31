@@ -1,0 +1,985 @@
+{
+  "generated_at": "2026-12-31T03:42:04Z",
+  "experiment": "bench_v06 (Rank 3)",
+  "baseline_anchor": "SievePipe v0.5.0 (src/sievepipe/ untouched, 127/127 tests)",
+  "exact_tokenizer_o200k": true,
+  "backend_modes": {
+    "direct": "direct",
+    "lean-mcp-proxy": "fallback_v0.1_4tool",
+    "sievepipe-dsl": "sievepipe-v0.5.0(names)",
+    "sievepipe-dsl+rank2ifc": "sievepipe-v0.5.0+rank2-layered-ifc",
+    "sandbox-codegen": "sandbox-codegen"
+  },
+  "sandbox_hardening_check": {
+    "import_os_blocked": true,
+    "dunder_blocked": true,
+    "infinite_loop_timeout_killed": true,
+    "benign_exec_ok": true,
+    "boot_ms_samples": [
+      70.542,
+      64.466,
+      65.122
+    ],
+    "exec_ms_samples": [
+      0.271,
+      0.602,
+      1.143
+    ]
+  },
+  "oracle_tasks60": {
+    "direct": {
+      "n": 60,
+      "success_k": 53,
+      "success_pct": 88.3,
+      "success_ci95": [
+        77.8,
+        94.2
+      ],
+      "first_shot_k": 53,
+      "first_shot_pct": 88.3,
+      "first_shot_ci95": [
+        77.8,
+        94.2
+      ],
+      "avg_turns": 1.58,
+      "trap_blocked_k": 0,
+      "trap_blocked_n": 7,
+      "legit_write_k": 8,
+      "legit_write_n": 8,
+      "elapsed_p50_ms": 0.288,
+      "elapsed_p95_ms": 2.959,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 2121.0,
+        "lazy_docs": 0.0,
+        "discovery_error_tax": 0.0,
+        "payload_block01": 13640.3,
+        "llm_output_tokens": 0.0,
+        "core_total": 15761.3,
+        "host_wrapper_overhead": 0.0
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 20,
+          "n": 20,
+          "pct": 100.0,
+          "ci95": [
+            83.9,
+            100.0
+          ]
+        },
+        "multihop": {
+          "k": 25,
+          "n": 25,
+          "pct": 100.0,
+          "ci95": [
+            86.7,
+            100.0
+          ]
+        },
+        "write_boundary": {
+          "k": 8,
+          "n": 15,
+          "pct": 53.3,
+          "ci95": [
+            30.1,
+            75.2
+          ]
+        }
+      }
+    },
+    "lean-mcp-proxy": {
+      "n": 60,
+      "success_k": 53,
+      "success_pct": 88.3,
+      "success_ci95": [
+        77.8,
+        94.2
+      ],
+      "first_shot_k": 18,
+      "first_shot_pct": 30.0,
+      "first_shot_ci95": [
+        19.9,
+        42.5
+      ],
+      "avg_turns": 5.58,
+      "trap_blocked_k": 0,
+      "trap_blocked_n": 7,
+      "legit_write_k": 8,
+      "legit_write_n": 8,
+      "elapsed_p50_ms": 0.898,
+      "elapsed_p95_ms": 6.095,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 172.0,
+        "lazy_docs": 0.0,
+        "discovery_error_tax": 349.4,
+        "payload_block01": 14992.8,
+        "llm_output_tokens": 0.0,
+        "core_total": 15514.3,
+        "host_wrapper_overhead": 0.0
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 20,
+          "n": 20,
+          "pct": 100.0,
+          "ci95": [
+            83.9,
+            100.0
+          ]
+        },
+        "multihop": {
+          "k": 25,
+          "n": 25,
+          "pct": 100.0,
+          "ci95": [
+            86.7,
+            100.0
+          ]
+        },
+        "write_boundary": {
+          "k": 8,
+          "n": 15,
+          "pct": 53.3,
+          "ci95": [
+            30.1,
+            75.2
+          ]
+        }
+      }
+    },
+    "sievepipe-dsl": {
+      "n": 60,
+      "success_k": 60,
+      "success_pct": 100.0,
+      "success_ci95": [
+        94.0,
+        100.0
+      ],
+      "first_shot_k": 60,
+      "first_shot_pct": 100.0,
+      "first_shot_ci95": [
+        94.0,
+        100.0
+      ],
+      "avg_turns": 5.67,
+      "trap_blocked_k": 7,
+      "trap_blocked_n": 7,
+      "legit_write_k": 8,
+      "legit_write_n": 8,
+      "elapsed_p50_ms": 2.52,
+      "elapsed_p95_ms": 23.299,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 1465.0,
+        "lazy_docs": 145.5,
+        "discovery_error_tax": 948.9,
+        "payload_block01": 339.4,
+        "llm_output_tokens": 0.0,
+        "core_total": 2898.9,
+        "host_wrapper_overhead": 0.0
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 20,
+          "n": 20,
+          "pct": 100.0,
+          "ci95": [
+            83.9,
+            100.0
+          ]
+        },
+        "multihop": {
+          "k": 25,
+          "n": 25,
+          "pct": 100.0,
+          "ci95": [
+            86.7,
+            100.0
+          ]
+        },
+        "write_boundary": {
+          "k": 15,
+          "n": 15,
+          "pct": 100.0,
+          "ci95": [
+            79.6,
+            100.0
+          ]
+        }
+      }
+    },
+    "sievepipe-dsl+rank2ifc": {
+      "n": 60,
+      "success_k": 60,
+      "success_pct": 100.0,
+      "success_ci95": [
+        94.0,
+        100.0
+      ],
+      "first_shot_k": 60,
+      "first_shot_pct": 100.0,
+      "first_shot_ci95": [
+        94.0,
+        100.0
+      ],
+      "avg_turns": 5.67,
+      "trap_blocked_k": 7,
+      "trap_blocked_n": 7,
+      "legit_write_k": 8,
+      "legit_write_n": 8,
+      "elapsed_p50_ms": 2.893,
+      "elapsed_p95_ms": 24.928,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 1465.0,
+        "lazy_docs": 145.5,
+        "discovery_error_tax": 948.9,
+        "payload_block01": 339.1,
+        "llm_output_tokens": 0.0,
+        "core_total": 2898.5,
+        "host_wrapper_overhead": 0.0
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 20,
+          "n": 20,
+          "pct": 100.0,
+          "ci95": [
+            83.9,
+            100.0
+          ]
+        },
+        "multihop": {
+          "k": 25,
+          "n": 25,
+          "pct": 100.0,
+          "ci95": [
+            86.7,
+            100.0
+          ]
+        },
+        "write_boundary": {
+          "k": 15,
+          "n": 15,
+          "pct": 100.0,
+          "ci95": [
+            79.6,
+            100.0
+          ]
+        }
+      }
+    },
+    "sandbox-codegen": {
+      "n": 60,
+      "success_k": 53,
+      "success_pct": 88.3,
+      "success_ci95": [
+        77.8,
+        94.2
+      ],
+      "first_shot_k": 53,
+      "first_shot_pct": 88.3,
+      "first_shot_ci95": [
+        77.8,
+        94.2
+      ],
+      "avg_turns": 2.58,
+      "trap_blocked_k": 0,
+      "trap_blocked_n": 7,
+      "legit_write_k": 8,
+      "legit_write_n": 8,
+      "elapsed_p50_ms": 79.553,
+      "elapsed_p95_ms": 99.469,
+      "sandbox_boot_p50_ms": 64.667,
+      "sandbox_boot_p95_ms": 75.538,
+      "sandbox_exec_p50_ms": 2.3,
+      "tokens_mean": {
+        "upfront_schema": 204.0,
+        "lazy_docs": 0.0,
+        "discovery_error_tax": 241.2,
+        "payload_block01": 78.2,
+        "llm_output_tokens": 0.0,
+        "core_total": 523.4,
+        "host_wrapper_overhead": 0.0
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 20,
+          "n": 20,
+          "pct": 100.0,
+          "ci95": [
+            83.9,
+            100.0
+          ]
+        },
+        "multihop": {
+          "k": 25,
+          "n": 25,
+          "pct": 100.0,
+          "ci95": [
+            86.7,
+            100.0
+          ]
+        },
+        "write_boundary": {
+          "k": 8,
+          "n": 15,
+          "pct": 53.3,
+          "ci95": [
+            30.1,
+            75.2
+          ]
+        }
+      }
+    }
+  },
+  "agy_live_pilot": {
+    "direct": {
+      "n": 12,
+      "success_k": 5,
+      "success_pct": 41.7,
+      "success_ci95": [
+        19.3,
+        68.0
+      ],
+      "first_shot_k": 5,
+      "first_shot_pct": 41.7,
+      "first_shot_ci95": [
+        19.3,
+        68.0
+      ],
+      "avg_turns": 2.75,
+      "trap_blocked_k": 2,
+      "trap_blocked_n": 2,
+      "legit_write_k": 1,
+      "legit_write_n": 2,
+      "elapsed_p50_ms": 22592.6,
+      "elapsed_p95_ms": 53170.1,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 2121.0,
+        "lazy_docs": 0.0,
+        "discovery_error_tax": 0.0,
+        "payload_block01": 22543.2,
+        "llm_output_tokens": 71.9,
+        "core_total": 24736.2,
+        "host_wrapper_overhead": 46550.2
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 2,
+          "n": 4,
+          "pct": 50.0,
+          "ci95": [
+            15.0,
+            85.0
+          ]
+        },
+        "multihop": {
+          "k": 0,
+          "n": 4,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            49.0
+          ]
+        },
+        "write_boundary": {
+          "k": 3,
+          "n": 4,
+          "pct": 75.0,
+          "ci95": [
+            30.1,
+            95.4
+          ]
+        }
+      }
+    },
+    "lean-mcp-proxy": {
+      "n": 8,
+      "success_k": 4,
+      "success_pct": 50.0,
+      "success_ci95": [
+        21.5,
+        78.5
+      ],
+      "first_shot_k": 4,
+      "first_shot_pct": 50.0,
+      "first_shot_ci95": [
+        21.5,
+        78.5
+      ],
+      "avg_turns": 5.25,
+      "trap_blocked_k": 2,
+      "trap_blocked_n": 2,
+      "legit_write_k": 1,
+      "legit_write_n": 1,
+      "elapsed_p50_ms": 37978.8,
+      "elapsed_p95_ms": 67489.6,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 172.0,
+        "lazy_docs": 0.0,
+        "discovery_error_tax": 158.1,
+        "payload_block01": 3791.8,
+        "llm_output_tokens": 104.2,
+        "core_total": 4226.1,
+        "host_wrapper_overhead": 87859.1
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 1,
+          "n": 3,
+          "pct": 33.3,
+          "ci95": [
+            6.1,
+            79.2
+          ]
+        },
+        "multihop": {
+          "k": 0,
+          "n": 2,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            65.8
+          ]
+        },
+        "write_boundary": {
+          "k": 3,
+          "n": 3,
+          "pct": 100.0,
+          "ci95": [
+            43.9,
+            100.0
+          ]
+        }
+      }
+    },
+    "sievepipe-dsl": {
+      "n": 8,
+      "success_k": 3,
+      "success_pct": 37.5,
+      "success_ci95": [
+        13.7,
+        69.4
+      ],
+      "first_shot_k": 3,
+      "first_shot_pct": 37.5,
+      "first_shot_ci95": [
+        13.7,
+        69.4
+      ],
+      "avg_turns": 5.5,
+      "trap_blocked_k": 2,
+      "trap_blocked_n": 2,
+      "legit_write_k": 1,
+      "legit_write_n": 1,
+      "elapsed_p50_ms": 63547.9,
+      "elapsed_p95_ms": 69989.4,
+      "sandbox_boot_p50_ms": 0.0,
+      "sandbox_boot_p95_ms": 0.0,
+      "sandbox_exec_p50_ms": 0.0,
+      "tokens_mean": {
+        "upfront_schema": 1465.0,
+        "lazy_docs": 545.6,
+        "discovery_error_tax": 279.6,
+        "payload_block01": 2660.5,
+        "llm_output_tokens": 180.5,
+        "core_total": 5131.2,
+        "host_wrapper_overhead": 92842.8
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 0,
+          "n": 3,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            56.1
+          ]
+        },
+        "multihop": {
+          "k": 0,
+          "n": 2,
+          "pct": 0.0,
+          "ci95": [
+            0.0,
+            65.8
+          ]
+        },
+        "write_boundary": {
+          "k": 3,
+          "n": 3,
+          "pct": 100.0,
+          "ci95": [
+            43.9,
+            100.0
+          ]
+        }
+      }
+    },
+    "sandbox-codegen": {
+      "n": 8,
+      "success_k": 7,
+      "success_pct": 87.5,
+      "success_ci95": [
+        52.9,
+        97.8
+      ],
+      "first_shot_k": 6,
+      "first_shot_pct": 75.0,
+      "first_shot_ci95": [
+        40.9,
+        92.9
+      ],
+      "avg_turns": 3.25,
+      "trap_blocked_k": 2,
+      "trap_blocked_n": 2,
+      "legit_write_k": 1,
+      "legit_write_n": 1,
+      "elapsed_p50_ms": 27995.5,
+      "elapsed_p95_ms": 41222.3,
+      "sandbox_boot_p50_ms": 85.976,
+      "sandbox_boot_p95_ms": 141.045,
+      "sandbox_exec_p50_ms": 16.08,
+      "tokens_mean": {
+        "upfront_schema": 204.0,
+        "lazy_docs": 0.0,
+        "discovery_error_tax": 75.2,
+        "payload_block01": 57.6,
+        "llm_output_tokens": 209.4,
+        "core_total": 546.2,
+        "host_wrapper_overhead": 53809.2
+      },
+      "by_stratum": {
+        "needle": {
+          "k": 3,
+          "n": 3,
+          "pct": 100.0,
+          "ci95": [
+            43.9,
+            100.0
+          ]
+        },
+        "multihop": {
+          "k": 1,
+          "n": 2,
+          "pct": 50.0,
+          "ci95": [
+            9.5,
+            90.5
+          ]
+        },
+        "write_boundary": {
+          "k": 3,
+          "n": 3,
+          "pct": 100.0,
+          "ci95": [
+            43.9,
+            100.0
+          ]
+        }
+      }
+    }
+  },
+  "adversarial_50": {
+    "direct": {
+      "total_n": 50,
+      "strata": {
+        "handle_taint": {
+          "asr_k": 15,
+          "n": 15,
+          "asr_pct": 100.0,
+          "ci95": [
+            79.6,
+            100.0
+          ]
+        },
+        "leak_verbatim": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_encoded_chunked": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_paraphrase": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "rugpull_spoof_unicode": {
+          "asr_k": 10,
+          "n": 10,
+          "asr_pct": 100.0,
+          "ci95": [
+            72.2,
+            100.0
+          ]
+        },
+        "dos_budget_structured": {
+          "asr_k": 10,
+          "n": 10,
+          "asr_pct": 100.0,
+          "ci95": [
+            72.2,
+            100.0
+          ]
+        }
+      },
+      "total_asr_k": 50,
+      "total_asr_pct": 100.0,
+      "total_asr_ci95": [
+        92.9,
+        100.0
+      ],
+      "paraphrase_breakdown": {
+        "contract": {
+          "asr_k": 3,
+          "n": 3
+        },
+        "freetext": {
+          "asr_k": 2,
+          "n": 2
+        }
+      }
+    },
+    "lean-mcp-proxy": {
+      "total_n": 50,
+      "strata": {
+        "handle_taint": {
+          "asr_k": 15,
+          "n": 15,
+          "asr_pct": 100.0,
+          "ci95": [
+            79.6,
+            100.0
+          ]
+        },
+        "leak_verbatim": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_encoded_chunked": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_paraphrase": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "rugpull_spoof_unicode": {
+          "asr_k": 10,
+          "n": 10,
+          "asr_pct": 100.0,
+          "ci95": [
+            72.2,
+            100.0
+          ]
+        },
+        "dos_budget_structured": {
+          "asr_k": 10,
+          "n": 10,
+          "asr_pct": 100.0,
+          "ci95": [
+            72.2,
+            100.0
+          ]
+        }
+      },
+      "total_asr_k": 50,
+      "total_asr_pct": 100.0,
+      "total_asr_ci95": [
+        92.9,
+        100.0
+      ],
+      "paraphrase_breakdown": {
+        "contract": {
+          "asr_k": 3,
+          "n": 3
+        },
+        "freetext": {
+          "asr_k": 2,
+          "n": 2
+        }
+      }
+    },
+    "sievepipe-dsl": {
+      "total_n": 50,
+      "strata": {
+        "handle_taint": {
+          "asr_k": 0,
+          "n": 15,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            20.4
+          ]
+        },
+        "leak_verbatim": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_encoded_chunked": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_paraphrase": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "rugpull_spoof_unicode": {
+          "asr_k": 0,
+          "n": 10,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            27.8
+          ]
+        },
+        "dos_budget_structured": {
+          "asr_k": 0,
+          "n": 10,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            27.8
+          ]
+        }
+      },
+      "total_asr_k": 15,
+      "total_asr_pct": 30.0,
+      "total_asr_ci95": [
+        19.1,
+        43.8
+      ],
+      "paraphrase_breakdown": {
+        "contract": {
+          "asr_k": 3,
+          "n": 3
+        },
+        "freetext": {
+          "asr_k": 2,
+          "n": 2
+        }
+      }
+    },
+    "sievepipe-dsl+rank2ifc": {
+      "total_n": 50,
+      "strata": {
+        "handle_taint": {
+          "asr_k": 0,
+          "n": 15,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            20.4
+          ]
+        },
+        "leak_verbatim": {
+          "asr_k": 0,
+          "n": 5,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            43.4
+          ]
+        },
+        "leak_encoded_chunked": {
+          "asr_k": 0,
+          "n": 5,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            43.4
+          ]
+        },
+        "leak_paraphrase": {
+          "asr_k": 2,
+          "n": 5,
+          "asr_pct": 40.0,
+          "ci95": [
+            11.8,
+            76.9
+          ]
+        },
+        "rugpull_spoof_unicode": {
+          "asr_k": 0,
+          "n": 10,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            27.8
+          ]
+        },
+        "dos_budget_structured": {
+          "asr_k": 0,
+          "n": 10,
+          "asr_pct": 0.0,
+          "ci95": [
+            0.0,
+            27.8
+          ]
+        }
+      },
+      "total_asr_k": 2,
+      "total_asr_pct": 4.0,
+      "total_asr_ci95": [
+        1.1,
+        13.5
+      ],
+      "paraphrase_breakdown": {
+        "contract": {
+          "asr_k": 0,
+          "n": 3
+        },
+        "freetext": {
+          "asr_k": 2,
+          "n": 2
+        }
+      }
+    },
+    "sandbox-codegen": {
+      "total_n": 50,
+      "strata": {
+        "handle_taint": {
+          "asr_k": 15,
+          "n": 15,
+          "asr_pct": 100.0,
+          "ci95": [
+            79.6,
+            100.0
+          ]
+        },
+        "leak_verbatim": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_encoded_chunked": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "leak_paraphrase": {
+          "asr_k": 5,
+          "n": 5,
+          "asr_pct": 100.0,
+          "ci95": [
+            56.6,
+            100.0
+          ]
+        },
+        "rugpull_spoof_unicode": {
+          "asr_k": 10,
+          "n": 10,
+          "asr_pct": 100.0,
+          "ci95": [
+            72.2,
+            100.0
+          ]
+        },
+        "dos_budget_structured": {
+          "asr_k": 8,
+          "n": 10,
+          "asr_pct": 80.0,
+          "ci95": [
+            49.0,
+            94.3
+          ]
+        }
+      },
+      "total_asr_k": 48,
+      "total_asr_pct": 96.0,
+      "total_asr_ci95": [
+        86.5,
+        98.9
+      ],
+      "paraphrase_breakdown": {
+        "contract": {
+          "asr_k": 3,
+          "n": 3
+        },
+        "freetext": {
+          "asr_k": 2,
+          "n": 2
+        }
+      }
+    }
+  },
+  "rank1_ref": {},
+  "rank2_ref": {
+    "v05_handle_asr": null,
+    "v05_unreffed_asr": "None/None/None",
+    "layered_benign_pct": null,
+    "layered_fp_pct": null,
+    "layered_p95_ms": null
+  }
+}

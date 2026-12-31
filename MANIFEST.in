@@ -13,4 +13,4 @@ prune dist
 prune build
 prune .github
 prune .pytest_cache
-global-exclude __pycache__ *.py[cod] .DS_Store *.pins.json sievepipe-pins.json servers.json .env
+global-exclude __pycache__ *.py[cod] *.bin .DS_Store *.pins.json sievepipe-pins.json servers.json .env

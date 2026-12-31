@@ -1,0 +1,16 @@
+{
+  "source_model": "minishlab/potion-base-2M",
+  "source_safetensors_bytes": 7559256,
+  "source_tokenizer_bytes": 683666,
+  "output_asset": "potion2m_int8.bin",
+  "output_bytes": 2227613,
+  "output_mb": 2.124,
+  "compression_ratio_vs_raw": 3.7,
+  "vocab_size": 29528,
+  "dim": 64,
+  "special_count": 5,
+  "quant_cosine_mean": 0.999981,
+  "quant_cosine_min": 0.999951,
+  "quant_cosine_p5": 0.999968,
+  "sha256": "8f25881f6e546497dc3260fba76cbc7a4f5ab91e3928a9c242fa686c28bc630d"
+}

@@ -11,6 +11,7 @@ from typing import Any
 from .jcs import compact_json
 from .pins import PinStore, ToolPinRecord
 from .policy import ClassificationResult, PolicyEngine
+from .retrieval import BM25FIndex, VALID_RETRIEVAL_MODES, validate_retrieval_mode
 from .sanitize import strip_invisible_and_bidi, validate_identifier_or_error
 from .tokenizer import estimate_tokens
 
@@ -115,11 +116,13 @@ class CatalogIndex:
         pins: PinStore,
         names_budget: int = 3_000,
         server_summary_budget: int = 800,
+        retrieval_mode: str = "bm25",
     ) -> None:
         self.policy = policy
         self.pins = pins
         self.names_budget = names_budget
         self.server_summary_budget = server_summary_budget
+        self.retrieval_mode = validate_retrieval_mode(retrieval_mode)
         self.entries: dict[str, CatalogEntry] = {}
         self.quarantined: dict[str, str] = {}  # qname/raw -> error reason
         self.by_short_name: dict[str, list[str]] = defaultdict(list)
@@ -127,6 +130,7 @@ class CatalogIndex:
         self._df: Counter[str] = Counter()
         self._avg_dl: float = 1.0
         self._inverted: dict[str, list[tuple[str, int]]] = defaultdict(list)
+        self._bm25f_index: BM25FIndex | None = None
 
     def register(
         self,
@@ -231,6 +235,10 @@ class CatalogIndex:
                 self._inverted[tok].append((qn, cnt))
         active = max(1, sum(1 for e in self.entries.values() if e.classification.effective_class != "denied"))
         self._avg_dl = max(1.0, total_len / active)
+        if self.retrieval_mode == "bm25f_char_tags":
+            self._bm25f_index = BM25FIndex(list(self.entries.values()))
+        else:
+            self._bm25f_index = None
 
     def collisions_count(self) -> int:
         return sum(1 for qns in self.by_short_name.values() if len(qns) > 1)
@@ -319,6 +327,12 @@ class CatalogIndex:
         if not query or not query.strip():
             return sorted(candidates, key=lambda e: e.qualified_name)[:limit]
 
+        allowed_set = {e.qualified_name for e in candidates}
+        if self.retrieval_mode == "bm25f_char_tags":
+            if self._bm25f_index is None:
+                self._bm25f_index = BM25FIndex(list(self.entries.values()))
+            return self._bm25f_index.search(query, allowed_set=allowed_set, limit=limit)
+
         q_toks = tokenize_text(query)
         raw_lower = set(_TOKEN_RE.findall(query.lower()))
         has_mutating_verb = bool(raw_lower & _MUTATING_QUERY_VERBS)
@@ -339,7 +353,6 @@ class CatalogIndex:
         b = 0.75
         scores: dict[str, float] = defaultdict(float)
 
-        allowed_set = {e.qualified_name for e in candidates}
         for tok, qw in q_weights.items():
             postings = self._inverted.get(tok)
             if not postings:

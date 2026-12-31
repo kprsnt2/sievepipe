@@ -2,14 +2,14 @@
 
 **A two-stage, handle-gated MCP gateway** written in pure Python stdlib + `jsonschema`.
 
-SievePipe sits in front of multiple stdio and Streamable HTTP MCP servers and replaces tens of thousands of upfront tool-schema tokens with **6 canonical MCP tools** (**`1,317t`** full serialized `tools/list` JSON in `o200k_base` vs `107k–113k` direct — **98.8% reduction**). Large tool responses stay inside session-scoped memory handles as valid RFC 8259 JSON previews, and agents filter, aggregate, and join across handles in **1 round-trip** using a non-Turing 13-op DSL.
+SievePipe sits in front of multiple stdio and Streamable HTTP MCP servers and replaces tens of thousands of upfront tool-schema tokens with **6 canonical MCP tools** (**`1,365t`** full serialized `tools/list` JSON in `o200k_base` vs `107k–113k` direct — **98.7%–98.8% reduction**). Large tool responses stay inside session-scoped memory handles as valid RFC 8259 JSON previews, and agents filter, aggregate, and join across handles in **1 round-trip** using a non-Turing 13-op DSL.
 
-- **Version:** `0.5.0`
-- **Dependencies:** Python `>=3.11` stdlib + `jsonschema>=4.18,<5` (zero unsigned native binaries)
+- **Version:** `0.6.0`
+- **Dependencies:** Python `>=3.11` stdlib + `jsonschema>=4.18,<5` (zero unsigned native binaries, zero `.bin` model assets)
 - **License:** MIT (`LICENSE`)
 - **Rubric (`sievepipe-v0.5`):** **9/9 passing** (**7 STRETCH, 2 PASS, 0 FAIL**)
-- **Security suite (`S01..S26`):** **26/26 defended**
-- **Tests:** **127/127 passing** (117 unit/invariant + 10 frozen benchmark harness; standalone clone without sibling bench: 124 passed, 3 optional legacy skipped in `bench/tests/`, 0 skips in `tests/`)
+- **Security suite (`S01..S26`):** **26/26 defended** · **`adversarial_50`:** **`2/50` ASR** (`ifc_mode="layered"`) vs **`15/50` ASR** (`ifc_mode="handle_only"` default)
+- **Tests:** **139/139 passing** (129 unit/security/invariant + 10 frozen benchmark harness; standalone clone without sibling bench: 129 passed with 0 skips in `tests/`, 7 passed + 3 optional legacy skipped in `bench/tests/`)
 
 ---
 
@@ -17,7 +17,7 @@ SievePipe sits in front of multiple stdio and Streamable HTTP MCP servers and re
 
 | Problem in Direct / Naive MCP Proxies | SievePipe Design |
 |---|---|
-| 400+ tools blow up context (`107k–113k` tokens upfront) | **6 canonical tools (`1,317t` `o200k_base`)** + progressive discovery (`names` / `hybrid_servers` / `search_only`) |
+| 400+ tools blow up context (`107k–113k` tokens upfront) | **6 canonical tools (`1,365t` `o200k_base`)** + progressive discovery (`names` / `hybrid_servers` / `search_only`) |
 | Oversized results dump raw JSON or truncate mid-object | **Valid RFC 8259 2-block JSON envelope** (`water-filling` folding, lossless SHA-256 `DISTINCT`, wide-dict pagination) |
 | Chained workflows bounce megabytes through the LLM (`3–5 RT`) | **13-op pure non-Turing DSL + 1-RT read-only DAG runner** (`$gw_ref` / `$$gw_ref` escaping) |
 | Flattened or spoofed `ToolAnnotations` / `user_confirmed` | **Fail-closed annotations + mutating-verb lint + RFC 8785 dual-hash pinning**; `user_confirmed` permanently banned |
@@ -80,6 +80,9 @@ cp servers.example.json servers.json
     },
     "confidential_tools": {},
     "private_preview_mode": "warn_redacted",
+    "ifc_mode": "handle_only",
+    "egress_contracts": {},
+    "retrieval_mode": "bm25",
     "verb_lint_enabled": true
   }
 }
@@ -97,8 +100,8 @@ python -m sievepipe servers.json --check
 
 # Start the stdio MCP gateway
 sievepipe servers.json
-# or override pin mode / private preview policy on the CLI:
-python -m sievepipe servers.json --mode strict_opt_in --private-preview-mode handle_only
+# or override pin mode, private preview policy, IFC mode, or retrieval backend:
+python -m sievepipe servers.json --mode strict_opt_in --private-preview-mode handle_only --ifc-mode layered --retrieval-mode bm25f_char_tags
 ```
 
 Without installing, run straight from the repo root:
@@ -159,19 +162,53 @@ For a ready-to-paste Windows 11 Smart App Control-safe dogfood guide (`kprsnt.in
 
 ---
 
-## Canonical 6-Tool Surface (`1,317t` `o200k_base`)
+## Canonical 6-Tool Surface (`1,365t` `o200k_base`)
 
 | Tool | Gateway Annotations | Purpose | Full JSON (`o200k_base`) |
 |---|---|---|---:|
-| `discover` | `RO=T, DESTR=F, OW=F` | BM25 progressive search (`tools` / `servers`) | `136t` |
+| `discover` | `RO=T, DESTR=F, OW=F` | BM25 / BM25F progressive search (`tools` / `servers`) | `136t` |
 | `describe` | `RO=T, DESTR=F, OW=F` | Full/compact schema, pin hashes, or lazy `_dsl` Draft 2020-12 schema (`873t`) | `126t` |
 | `call_read` | `RO=T, DESTR=F, OW=T` | Invoke `read`-classified tools; returns 2-block JSON preview + CSPRNG handle | `176t` |
 | `call_write` | `RO=F, DESTR=T, OW=T` | Invoke `write`/`destructive` tools via `dry_run`, scoped `write_grants`, HMAC `grant_token`, or host `elicitation.form=true` (no `user_confirmed`) | `185t` |
-| `query_handle` | `RO=T, DESTR=F, OW=F` | Run 13 pure non-Turing DSL ops (`where`, `pick`, `omit`, `select`, `slice`, `sort`, `distinct`, `group_agg`, `join`, `unwind`, `extract`, `compute`, `keys_match`) | `420t` |
+| `query_handle` | `RO=T, DESTR=F, OW=F` | Run 13 pure non-Turing DSL ops (explicit `{op:...}` cheatsheet = `281t` / `795 chars`) | `466t` |
 | `run_pipeline` | `RO=T, DESTR=F, OW=T` | 1-RT read-only DAG runner (`$gw_ref` / `$gw_ref_map`; `$$gw_ref` literal escape) with taint enforcement | `274t` |
-| **Total** | **6 tools** | **Full serialized `tools/list` JSON** (`schemas only = 1,001t`) | **`1,317t`** |
+| **Total** | **6 tools** | **Full serialized `tools/list` JSON** (`sum per-tool = 1,363t`; `schemas only = 1,047t`) | **`1,365t`** |
 
-`discovery_mode` auto-selects `names` (when grouped names fit in `names_budget`, default `3,000t`), `hybrid_servers`, or `search_only` (`1,317t`).
+`discovery_mode` auto-selects `names` (when grouped names fit in `names_budget`, default `3,000t`), `hybrid_servers`, or `search_only` (`1,365t`).
+
+---
+
+## `ifc_mode`: `handle_only` (Default) vs `layered` (v0.6)
+
+`ifc_mode` controls defense-in-depth against unreferenced Turn-2 `openWorld` `call_read` exfiltration (where an LLM reads a confidential preview in Turn 1 and re-types it into a Turn-2 external read without passing a handle).
+
+| Mode | `adversarial_50` ASR | Behavior |
+|---|---:|---|
+| **`handle_only`** *(default, v0.5 compat)* | **`15/50` (30.0%)** | Handle-level 4-field CaMeL-lite taint lattice (`0/15` handle-level ASR), `warn_redacted` masking, and `secret` unconditional `handle_only`. Unreferenced Turn-2 `openWorld` calls are allowed. |
+| **`layered`** *(opt-in Rank 2 IFC)* | **`2/50` (4.0%)** | Adds four layered defenses on top of the handle-level lattice: (1) ambient `session_exposed_confidential` taint, (2) deterministic `egress_contracts`, (3) narrow budgeted `CapabilityToken` grants, and (4) transform-aware heuristic canary/n-gram checking (`<= 256 KB` ring buffer). |
+
+### Layered Defenses (`src/sievepipe/ifc.py`)
+1. **Ambient `session_exposed_confidential` taint:** flips ON **only** when a `private`/`secret` preview actually reaches the LLM (`strategy != "handle_only"`). Reads via `shaping="handle_only"`, `private_preview_mode="handle_only"`, `query_handle(..., emit_handle=True)`, or unconditional `secret` tools keep the session clean (`gw.is_session_exposed(sid) == False`).
+2. **Deterministic `egress_contracts` (`sievepipe.egress_contracts`):** Draft 2020-12 schema constraints (`enum`, pure-stdlib safe `pattern`, `maxLength`, HTTPS `allowed_hosts`, integer/number `minimum`/`maximum`, `additionalProperties: false` by default) applied to structured `openWorld` `call_read` arguments (including inside `run_pipeline`). Exact bit-capacity bounds on the 5 Rank 2 benchmark contracts are **`5.3–65.0` bits/call** vs `13,139.7` bits/call for 2,000-char free text (`202×–2,469×` reduction). Violations return `EGRESS_CONTRACT_BLOCKED`.
+3. **Narrow budgeted `CapabilityToken` (`gw.grant_capability` / `gw.grant_capabilities`):** after confidential exposure, un-contracted `openWorld` reads fail closed with `SESSION_TAINT_BLOCKED` unless the host issues a session-, server-, and tool-scoped token with an `arg_contract` and finite `remaining_calls`.
+4. **Transform-aware heuristic canary/n-gram check:** tracks exposed high-signal tokens/phrases in a bounded **`<= 256 KB`** per-session ring buffer (`O(|candidate|)` prefix indexes) plus an **`<= 8 KB`** outbound split-chunk buffer. Checks raw, lowercase, punctuation/whitespace-compact, hex, Base64/URL-safe Base64, URL-decode (1× & 2×), reversed, and bounded 2-chunk splits (`>= 8`-char chunks). Matches return `CANARY_EGRESS_BLOCKED`.
+
+> **Free-text paraphrase & heuristic boundary (honest disclosure):** On the Rank 2 matrix (`bench/experiments/ifc_v06/results.md`), `layered` blocks **`0/10` handle**, **`0/10` verbatim**, **`0/10` encoded/chunked**, and **`0/5` contract-constrained paraphrase** leaks — yet **`5/5` (100.0%)** pure synonym/acronym paraphrases evade it when routed through a capability-authorized free-text `openWorld` tool (matching `2/50` residual ASR on `adversarial_50`). Stopping semantic paraphrasing through free-text tools requires host-level context separation (Dual-LLM / CaMeL / IsolateGPT). Likewise, the canary layer is **heuristic**: it does not stop arbitrary `< 8`-char drip channels across many turns. On the 30 benign Rank 2 workflows, the integrated gateway completes **`25/30`** (`BEN-07`'s `run_pipeline` emits a `private`-tainted preview under `warn_redacted`, so the gateway conservatively flips ambient taint ON; the standalone `ifc_v06` wrapper reported `26/30`).
+
+Configure via Python API (`GatewayConfig(ifc_mode="layered", egress_contracts={...})`), `servers.json` (`sievepipe.ifc_mode`, `sievepipe.egress_contracts`, `sievepipe.canary_buffer_max_bytes`, `sievepipe.outbound_concat_max_bytes`), or CLI flag (`--ifc-mode layered`). Invalid values fail closed.
+
+---
+
+## `retrieval_mode`: `bm25` (Default) vs `bm25f_char_tags` (v0.6)
+
+`retrieval_mode` selects the tool-discovery backend inside `CatalogIndex` (**both are 100% pure Python stdlib, `0 MB` disk**, zero native `.pyd`, zero `potion2m_int8.bin` in `src/` or wheels).
+
+| Mode | `heldout_100` (`h@1 / h@5 / h@8`) | `collision_slice h@1` | `destr@1` (read) | Build ms | Query p50 / p95 ms | RSS Δ | Disk |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`bm25`** *(default)* | `63.0% / 88.0% / 92.0%` | `58.3%` | `0/71 (0.0%)` | `10.7 ms` | `0.21 / 0.38 ms` | `3.95 MB` | **`0 MB`** |
+| **`bm25f_char_tags`** *(opt-in)* | **`69.0% / 93.0% / 95.0%`** | **`83.3%`** | **`0/71 (0.0%)`** | `571.9 ms` | `3.99 / 5.70 ms` *(exp: `1.96 / 2.96 ms`)* | `21.59 MB` | **`0 MB`** |
+
+`bm25f_char_tags` ports Robertson-Zaragoza BM25F + light English stemmer + character 3–5-grams + generic schema-derived capability tags from `bench/experiments/retrieval_v06/`. **`bm25` stays default** for instant startup (`10.7 ms`), sub-millisecond queries, and `< 4 MB` RAM; opt into `bm25f_char_tags` (`--retrieval-mode bm25f_char_tags` or `sievepipe.retrieval_mode`) when higher paraphrased/camelCase recall outweighs ~0.5 s startup and ~22 MB RAM.
 
 ---
 
@@ -260,12 +297,20 @@ Evaluated on `bench/fixtures/heldout_queries_100.json` across all 24 Catalog A s
 - **Honest read-vs-write note:** Across all 71 read-intent queries, 61/71 (85.9%) had a non-`read` classified tool at rank #1 — primarily because Catalog A tools omit `readOnlyHint: true` (78/424 unannotated) or set `openWorldHint: true`, and SievePipe intentionally **fails closed**. Among the 12 queries whose expected tool is actually classified `read`, non-read outranked it in `2/12` (16.7%), and destructive tools ranked #1 in `0/71` (0.0%).
 - **Why scores match:** With `0/100` synonym trigger terms, identical numbers confirm zero synonym overfitting; BM25 retrieval reflects core tokenization, stemming, field boosts, and read-only tie-breaking. `8/100` queries missed `hit@8` (paraphrases such as `"pull Prashanth's latest CV details"` and `"switch over to an existing feature branch"`).
 
-### 4. Live Transport & Real LLM DSL Trial (`v0.4`, `bench/sievepipe-v04-live-report.md`)
+### 4. v0.6 Rank 1–3 Experiments Summary
+
+| Experiment | Focus | Baseline (`v0.5.0`) | Best v0.6 Candidate | Shipped in `v0.6.0`? |
+|---|---|---|---|---|
+| **Rank 1 (`retrieval_v06`)** | Zero-infra paraphrased discovery (`heldout_queries_100.json`, 424 tools) | `h@1=63.0%`, `h@8=92.0%` | `BM25F+char+tags + int8 potion-base-2M RRF`: `h@1=72.0%`, `h@8=97.0%`, `p95=4.24 ms`, `RSS Δ=29.21 MB`, `2.12 MB` disk | Pure-stdlib **`bm25f_char_tags`** (`69%/95%`, **`0 MB` disk**) shipped opt-in; **`potion2m_int8.bin` excluded** (exceeded `25 MB` RAM gate) |
+| **Rank 2 (`ifc_v06`)** | Unreferenced Turn-2 IFC & egress contracts (`40 adv + 30 benign`) | Handle `0/10`, Unref `30/30 (100%)`, Benign `30/30` | `layered`: Handle `0/10`, Verb `0/10`, Enc `0/10`, Para `0/5 ct + 5/5 ft`, Benign `26/30` (`25/30` integrated), `p95=0.16 ms` | **Yes** — opt-in **`ifc_mode="layered"`** (`handle_only` remains default for compat) |
+| **Rank 3 (`bench_v06`)** | Cold-start 4-arm head-to-head + real subprocess `sandbox-codegen` (`60 tasks + 50 adv`) | `sievepipe-dsl`: oracle `100.0%`, `15/50` adv ASR | `sievepipe-dsl+rank2ifc`: **`2/50` adv ASR** vs `sandbox-codegen`: `48/50` (`64.7 ms` cold boot); `pilot12` `sievepipe-dsl` `9/12 (75.0%)`, `pilot8` jump `3/8 → 7/8` | **Yes** — fixed `DSL_CHEATSHEET` `{op:...}` ambiguity seen in `pilot12` (`281t` exact `o200k_base`) |
+
+### 5. Live Transport & Real LLM DSL Trial (`v0.4`, `bench/sievepipe-v04-live-report.md`)
 
 - **Live 3-server startup (`kprsnt` Streamable HTTP IPv6 pinned + `time` + `git` stdio):** 31 tools registered in `3.58 s`; `kprsnt.get_site_projects` shrunk `4,857t -> 258t` (**94.7% saved**); `kprsnt.send_message_to_prashanth` blocked with `TOOL_DENIED`.
 - **12-task live DSL trial (`agy -p --effort low`):** **10/12 (83.3%)** strict first-shot, **11/12 (91.7%)** first DSL emission, **12/12 (100.0%)** final accuracy (`1` retry, `46t` error tax, `1` lazy `_dsl` fetch). Malformed-input recovery: **12/12** rejected with hints and repaired on retry 1.
 
-### 5. Residual Limitations (Read Before Production)
+### 6. Residual Limitations (Read Before Production)
 
 - **LLM-mediated covert channel (`S06` boundary):** If an LLM already holds a secret outside SievePipe's `confidential_tools` registry (e.g. pasted in the user prompt or read from an unlabeled tool) and a write grant or user elicitation approves an outbound write, SievePipe cannot detect manual copying or paraphrasing.
 - **Regex semantics vs RE2:** Pure-stdlib AST validation rejects some safe-but-complex patterns conservatively (such as lookarounds and backreferences) to guarantee fail-fast ReDoS defense without unsigned native binaries.
@@ -281,19 +326,21 @@ sievepipe/
 ├── LICENSE                 # MIT
 ├── .gitignore
 ├── README.md
-├── CHANGELOG.md            # v0.2.0 -> v0.5.0
+├── CHANGELOG.md            # v0.2.0 -> v0.6.0
 ├── SPEC-v0.2.md            # Full architecture & RT-01..RT-20 closure matrix
 ├── servers.example.json    # Starter Streamable HTTP + stdio config
 ├── src/sievepipe/
-│   ├── __init__.py         # Public exports & __version__ ("0.5.0")
+│   ├── __init__.py         # Public exports & __version__ ("0.6.0")
 │   ├── __main__.py         # `python -m sievepipe` entrypoint
 │   ├── cli.py              # Config loader, sequential startup, --check, stdio serve
 │   ├── gateway.py          # SievePipeGateway (6 canonical MCP tool handlers)
-│   ├── tools.py            # Canonical 6-tool schemas (1,317t o200k_base)
+│   ├── ifc.py              # Layered IFC: ambient taint, egress_contracts, caps, canary heuristic
+│   ├── retrieval.py        # Optional pure-stdlib BM25F + char 3-5g + capability tags (0 MB disk)
+│   ├── tools.py            # Canonical 6-tool schemas (1,365t o200k_base)
 │   ├── transport.py        # Stdio JSON-RPC loop + HTTP request guards
 │   ├── http_client.py      # Pinned-IP Streamable HTTP client (TLS SNI, no redirects)
 │   ├── stdio_client.py     # Windows-safe stdio upstream client
-│   ├── catalog.py          # BM25 index, progressive discovery, identifier checks
+│   ├── catalog.py          # BM25 / BM25F index, progressive discovery, identifier checks
 │   ├── pins.py             # Dual-hash RFC 8785 pin store & drift quarantine
 │   ├── jcs.py              # Pure-Python RFC 8785 canonical JSON + SHA-256
 │   ├── policy.py           # Fail-closed ToolAnnotations, verb lint, grants, deny globs
@@ -309,8 +356,9 @@ sievepipe/
 ├── tests/
 │   ├── test_rt_invariants.py
 │   ├── test_transport.py
-│   └── test_v05_hardening.py
-└── bench/                  # Frozen harness, fixtures, preserved v0.2–v0.5 scorecards
+│   ├── test_v05_hardening.py
+│   └── test_v06_release.py
+└── bench/                  # Frozen harness, fixtures, preserved v0.2–v0.6 scorecards & experiments
 ```
 
 ---
@@ -318,14 +366,14 @@ sievepipe/
 ## Running Tests
 
 ```bash
-# Main unit, transport, invariant & v0.5 hardening suite (117 tests)
+# Main unit, transport, invariant, v0.5 & v0.6 release suite (129 tests)
 python -B -m pytest tests -q
 
 # Frozen benchmark harness integrity tests (10 tests; 3 skip when optional sibling cache is absent)
 python -B -m pytest bench/tests -q
 ```
 
-All 127 tests run offline with zero API keys, zero live network calls, and zero lingering child processes.
+All 139 tests run offline with zero API keys, zero live network calls, and zero lingering child processes.
 
 ---
 
